@@ -18,13 +18,14 @@ export default function CTASection({ onRequestQuote, onContactClick }) {
 
             <div className="relative z-10 w-full p-5 sm:p-10 lg:p-14">
               <div className="max-w-2xl bg-white/95 backdrop-blur-xs rounded-2xl p-7 sm:p-10 lg:p-12 shadow-xl border border-white">
-                <span className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-bold tracking-[0.18em] uppercase text-[#0D7A8A]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#20B34B]" />
+                <span className="inline-flex items-center gap-2 text-sm sm:text-[15px] font-bold tracking-[0.18em] uppercase text-[#16865B]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#16865B]" />
                   <span>{CTA_DATA.eyebrow}</span>
                 </span>
 
-                <h2 className="mt-3 text-3xl sm:text-5xl lg:text-[52px] font-bold text-[#073B8C] tracking-tight leading-[1.1] uppercase">
-                  {CTA_DATA.heading}
+                <h2 className="mt-3 text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight leading-[1.1] uppercase">
+                  <span className="text-[#16865B]">LOOKING FOR RELIABLE </span>
+                  <span className="text-[#123B68]">ISO TANK SPARE PARTS?</span>
                 </h2>
 
                 <p className="mt-4 text-lg sm:text-xl text-[#3B4C63] leading-relaxed font-medium">

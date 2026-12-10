@@ -52,8 +52,9 @@ export default function HeroSlider({ onRequestQuote }) {
     if (isPaused) return undefined;
 
     let lastTick = performance.now();
-    const interval = setInterval(() => {
-      const now = performance.now();
+    let rafId = 0;
+
+    const frame = (now) => {
       const delta = now - lastTick;
       lastTick = now;
 
@@ -68,9 +69,12 @@ export default function HeroSlider({ onRequestQuote }) {
         }
         return next;
       });
-    }, 50);
 
-    return () => clearInterval(interval);
+      rafId = requestAnimationFrame(frame);
+    };
+
+    rafId = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(rafId);
   }, [isPaused, total]);
 
   const handleKeyDown = (e) => {
@@ -97,9 +101,9 @@ export default function HeroSlider({ onRequestQuote }) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[580px] sm:min-h-[630px] lg:min-h-[640px] xl:min-h-[690px]">
+      <div className="relative z-10 w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[600px] sm:min-h-[650px] lg:min-h-[670px] xl:min-h-[720px]">
         {/* LEFT COLUMN: Editorial Typography, Controls & Progress */}
-        <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-between px-4 sm:px-8 lg:pl-10 xl:pl-16 lg:pr-6 pt-8 pb-7 sm:py-11 lg:py-12">
+        <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between px-4 sm:px-8 lg:pl-10 xl:pl-16 lg:pr-8 pt-8 pb-7 sm:py-11 lg:py-12">
           {/* Top Slide Telemetry Bar */}
           <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#DCE4EF]">
             <AnimatePresence mode="wait">
@@ -108,10 +112,10 @@ export default function HeroSlider({ onRequestQuote }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.38, ease: INDUSTRIAL_EASE }}
-                className="inline-flex items-center gap-3 text-[13px] sm:text-sm font-bold tracking-[0.16em] uppercase text-[#123B68]"
+                transition={{ duration: 0.48, ease: INDUSTRIAL_EASE }}
+                className="inline-flex items-center gap-3 text-sm sm:text-[15px] font-bold tracking-[0.16em] uppercase text-[#123B68]"
               >
-                <span className="h-[3px] w-7 bg-[#16865B] rounded-full" />
+                <span className="h-[3.5px] w-8 bg-[#16865B] rounded-full" />
                 <span>{activeSlide.eyebrow}</span>
               </motion.div>
             </AnimatePresence>
@@ -127,13 +131,13 @@ export default function HeroSlider({ onRequestQuote }) {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3, ease: INDUSTRIAL_EASE }}
-                  className="text-xl sm:text-2xl text-[#073B8C]"
+                  transition={{ duration: 0.4, ease: INDUSTRIAL_EASE }}
+                  className="text-2xl sm:text-[28px] text-[#16865B]"
                 >
                   {activeSlide.number}
                 </motion.span>
               </AnimatePresence>
-              <span className="text-xs sm:text-sm text-[#4A5B70]">
+              <span className="text-sm sm:text-base text-[#123B68]">
                 / {totalLabel}
               </span>
             </div>
@@ -143,26 +147,28 @@ export default function HeroSlider({ onRequestQuote }) {
           <div className="my-auto py-7 sm:py-9 lg:py-6">
             <AnimatePresence mode="wait">
               <motion.div key={`copy-${activeSlide.id}`}>
-                {/* Masked Line-by-Line Editorial Headline */}
-                <h1 className="text-[36px] sm:text-5xl lg:text-[48px] xl:text-[58px] font-bold text-[#052459] leading-[1.06] tracking-tight uppercase">
+                {/* Masked Line-by-Line Editorial Headline: Brand Green + Deep Navy */}
+                <h1 className="text-[40px] sm:text-[54px] lg:text-[52px] xl:text-[62px] 2xl:text-[66px] font-bold leading-[1.04] tracking-[-0.02em] uppercase">
                   {activeSlide.headlineLines.map((line, lineIdx) => (
                     <span key={line} className="block overflow-hidden pb-0.5">
                       <motion.span
-                        className="block"
+                        className={`block ${
+                          lineIdx === 0 ? 'text-[#16865B]' : 'text-[#123B68]'
+                        }`}
                         initial={{ y: '105%', opacity: 0 }}
                         animate={{
                           y: '0%',
                           opacity: 1,
                           transition: {
-                            duration: 0.52,
-                            delay: 0.05 + lineIdx * 0.08,
+                            duration: 0.7,
+                            delay: 0.05 + lineIdx * 0.09,
                             ease: INDUSTRIAL_EASE,
                           },
                         }}
                         exit={{
-                          y: '-60%',
+                          y: '-55%',
                           opacity: 0,
-                          transition: { duration: 0.2, delay: 0 },
+                          transition: { duration: 0.24, delay: 0, ease: INDUSTRIAL_EASE },
                         }}
                       >
                         {line}
@@ -173,20 +179,20 @@ export default function HeroSlider({ onRequestQuote }) {
 
                 {/* Supporting Description */}
                 <motion.p
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{
                     opacity: 1,
                     y: 0,
                     transition: {
-                      duration: 0.46,
-                      delay: 0.22,
+                      duration: 0.64,
+                      delay: 0.24,
                       ease: INDUSTRIAL_EASE,
                     },
                   }}
                   exit={{
                     opacity: 0,
                     y: -6,
-                    transition: { duration: 0.18, delay: 0 },
+                    transition: { duration: 0.2, delay: 0 },
                   }}
                   className="mt-5 text-lg sm:text-xl xl:text-[21px] text-[#3B4C63] leading-relaxed font-medium max-w-xl"
                 >
@@ -245,11 +251,13 @@ export default function HeroSlider({ onRequestQuote }) {
 
           {/* Bottom Controls: Progress Line, Indicators & Arrows */}
           <div className="pt-5 border-t border-[#DCE4EF]">
-            {/* Thin Teal Animated Progress Track */}
+            {/* Smooth GPU-Accelerated Progress Track */}
             <div className="w-full h-[3px] bg-[#DCE4EF] rounded-full overflow-hidden mb-4">
               <div
-                className="h-full bg-gradient-to-r from-[#073B8C] to-[#0D7A8A] transition-[width] duration-75 ease-linear"
-                style={{ width: `${Math.min(progress, 100)}%` }}
+                className="h-full w-full origin-left bg-[#16865B] will-change-transform"
+                style={{
+                  transform: `scaleX(${Math.min(progress, 100) / 100})`,
+                }}
               />
             </div>
 
@@ -321,7 +329,7 @@ export default function HeroSlider({ onRequestQuote }) {
         </div>
 
         {/* RIGHT COLUMN: Asymmetric Diagonal Masked Industrial Photographic Stage */}
-        <div className="lg:col-span-7 xl:col-span-7 relative flex items-stretch">
+        <div className="lg:col-span-6 xl:col-span-6 relative flex items-stretch">
           <div className="relative w-full h-[320px] sm:h-[420px] lg:h-full overflow-hidden">
             {/* Subtle Teal/Navy Diagonal Structural Seam on Desktop */}
             <div
@@ -337,7 +345,7 @@ export default function HeroSlider({ onRequestQuote }) {
                   key={`prev-${prevSlide.id}`}
                   initial={{ x: 0, scale: 1 }}
                   animate={{ x: 18, scale: 1 }}
-                  transition={{ duration: 0.85, ease: INDUSTRIAL_EASE }}
+                  transition={{ duration: 1.05, ease: INDUSTRIAL_EASE }}
                   className="absolute inset-0 z-0 pointer-events-none"
                   aria-hidden="true"
                 >
@@ -358,15 +366,15 @@ export default function HeroSlider({ onRequestQuote }) {
                 animate={{
                   clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
                 }}
-                transition={{ duration: 0.85, ease: INDUSTRIAL_EASE }}
+                transition={{ duration: 1.05, ease: INDUSTRIAL_EASE }}
                 className="absolute inset-0 z-10 overflow-hidden"
               >
                 <motion.img
                   src={activeSlide.image}
                   alt={activeSlide.imageAlt}
-                  initial={{ scale: 1.07, x: -24 }}
+                  initial={{ scale: 1.06, x: -18 }}
                   animate={{ scale: 1, x: 0 }}
-                  transition={{ duration: 1.0, ease: INDUSTRIAL_EASE }}
+                  transition={{ duration: 1.25, ease: INDUSTRIAL_EASE }}
                   className="w-full h-full object-cover object-center"
                   loading="eager"
                   fetchPriority="high"

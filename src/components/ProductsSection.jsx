@@ -102,10 +102,10 @@ export default function ProductsSection({ onEnquireProduct }) {
       <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Centered Heading: OUR (Green) PRODUCTS (Navy) + Centered Green Underline */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.48, ease: INDUSTRIAL_EASE }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.72, ease: INDUSTRIAL_EASE }}
           className="text-center mb-12 sm:mb-14 lg:mb-16"
         >
           <h2 className="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.08] uppercase sm:whitespace-nowrap">
@@ -126,14 +126,14 @@ export default function ProductsSection({ onEnquireProduct }) {
 
             return (
               <StaggerItem key={product.id}>
-                <article className="group h-full flex flex-col bg-white rounded-[14px] border border-[#DCE5F0] overflow-hidden shadow-[0_6px_22px_rgba(18,59,104,0.06)] hover:shadow-[0_18px_40px_rgba(18,59,104,0.12)] hover:-translate-y-1 transition-all duration-300">
+                <article className="group h-full flex flex-col bg-white rounded-[14px] border border-[#DCE5F0] overflow-hidden shadow-[0_6px_22px_rgba(18,59,104,0.06)] hover:shadow-[0_20px_44px_rgba(18,59,104,0.13)] hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
                   {/* A. Top Product Image (~55% Card Height) + B. Diagonal Upper-Left Accent */}
                   <div className="relative h-[220px] sm:h-[235px] xl:h-[245px] w-full overflow-hidden bg-[#F4F7FB]">
                     <img
                       src={product.image}
                       alt={product.imageAlt}
                       loading="lazy"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
 
                     {/* Geometric Upper-Left Diagonal Corner Accent */}
@@ -176,7 +176,7 @@ export default function ProductsSection({ onEnquireProduct }) {
                       <button
                         type="button"
                         onClick={() => setSelectedCategory(product)}
-                        className={`group/btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm sm:text-[15px] font-bold uppercase tracking-[0.03em] text-white transition-all duration-200 cursor-pointer shadow-xs min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                        className={`group/btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm sm:text-[15px] font-bold uppercase tracking-[0.03em] text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer shadow-xs min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                           isGreen
                             ? 'bg-[#16865B] hover:bg-[#123B68] focus-visible:ring-[#16865B]'
                             : 'bg-[#123B68] hover:bg-[#16865B] focus-visible:ring-[#123B68]'

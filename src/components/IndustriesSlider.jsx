@@ -3,13 +3,13 @@ import { HeadingReveal } from './Reveal';
 
 function IndustryCard({ item }) {
   return (
-    <article className="group w-[330px] sm:w-[400px] lg:w-[440px] shrink-0 bg-white rounded-2xl border border-[#D4E6E8] overflow-hidden shadow-[0_6px_22px_rgba(7,59,140,0.06)] hover:shadow-[0_18px_40px_rgba(7,59,140,0.13)] transition-all duration-300 mx-3.5">
+    <article className="group w-[330px] sm:w-[400px] lg:w-[440px] shrink-0 bg-white rounded-2xl border border-[#D4E6E8] overflow-hidden shadow-[0_6px_22px_rgba(7,59,140,0.06)] hover:shadow-[0_18px_40px_rgba(7,59,140,0.13)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] mx-3.5">
       <div className="aspect-[16/10] bg-[#EEF3F8] overflow-hidden">
         <img
           src={item.image}
           alt={item.imageAlt}
           loading="lazy"
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
         />
       </div>
       <div className="p-6 sm:p-7">
@@ -34,6 +34,8 @@ export default function IndustriesSlider() {
         <HeadingReveal
           eyebrow={INDUSTRIES_DATA.eyebrow}
           heading={INDUSTRIES_DATA.heading}
+          headingAccent="BUILT FOR"
+          headingMain="ISO TANK OPERATIONS & LOGISTICS"
           subtitle={INDUSTRIES_DATA.subtitle}
           align="center"
         />

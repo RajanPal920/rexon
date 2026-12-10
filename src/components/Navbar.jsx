@@ -70,6 +70,20 @@ export default function Navbar({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileOpen]);
+
   const handleItemClick = (e, link) => {
     setMobileOpen(false);
     if (link.type === 'contact') {
@@ -100,13 +114,14 @@ export default function Navbar({
   };
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full bg-[#052459] transition-shadow duration-300 border-b border-white/15 ${
-        scrolled
-          ? 'shadow-[0_10px_30px_rgba(4,22,58,0.28)]'
-          : 'shadow-[0_4px_16px_rgba(4,22,58,0.12)]'
-      }`}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-50 w-full bg-[#052459] transition-shadow duration-300 border-b border-white/15 ${
+          scrolled
+            ? 'shadow-[0_10px_30px_rgba(4,22,58,0.28)]'
+            : 'shadow-[0_4px_16px_rgba(4,22,58,0.12)]'
+        }`}
+      >
       <div className="relative w-full h-[80px] sm:h-[88px] lg:h-[96px] flex items-center justify-between">
         {/* Left Side: White Logo Zone with Sharp Diagonal Right Cut */}
         <div className="rexon-navbar-logo-zone relative z-10 h-full bg-white flex items-center pl-4 sm:pl-8 lg:pl-8 xl:pl-14 pr-14 sm:pr-20 lg:pr-20 xl:pr-28 shrink-0">
@@ -222,63 +237,113 @@ export default function Navbar({
         )}
       </AnimatePresence>
 
-      {/* Mobile Navigation Drawer */}
+      </header>
+
+      {/* Off-Canvas Mobile Side Navigation Drawer (Right-to-Left) */}
       <AnimatePresence>
         {mobileOpen && (
+          <motion.div
+            key="mobile-drawer-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-[60] lg:hidden bg-[#041634]/65 backdrop-blur-[2px] cursor-pointer"
+            aria-hidden="true"
+          />
+        )}
+
+        {mobileOpen && (
           <motion.nav
+            key="mobile-drawer-panel"
             id="mobile-nav-drawer"
             aria-label="Mobile Navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden bg-[#052459] border-t border-white/15"
+            role="dialog"
+            aria-modal="true"
+            initial={{ x: '100%' }}
+            animate={{ x: '0%' }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed top-0 right-0 z-[70] lg:hidden h-[100dvh] w-[84vw] max-w-[360px] bg-[#052459] border-l border-white/15 shadow-[-16px_0_48px_rgba(4,22,58,0.45)] flex flex-col"
           >
-            <div className="px-4 py-4 space-y-1">
-              {NAV_LINKS.map((link) => {
-                const isActive =
-                  currentPage === 'about'
-                    ? link.label === 'About Us'
-                    : link.type === 'section' && activeNav === link.href;
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => handleItemClick(e, link)}
-                    className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-lg sm:text-xl font-bold uppercase tracking-wide transition-colors ${
-                      isActive
-                        ? 'bg-white/15 text-white'
-                        : 'text-white/90 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    {isActive && (
-                      <span
-                        className="w-2 h-2 rounded-full bg-[#20B34B]"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </a>
-                );
-              })}
+              {/* Drawer Top Header with Logo & Close (X) Button */}
+              <div className="flex items-center justify-between gap-3 px-5 py-4 bg-white border-b-[3px] border-[#20B34B]">
+                <a
+                  href="#home"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileOpen(false);
+                    onNavigatePage?.('home', '#home');
+                    setActiveNav('#home');
+                  }}
+                  className="inline-flex items-center py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#073B8C] rounded"
+                  aria-label="REXON Homepage"
+                >
+                  <img
+                    src={rexonLogo}
+                    alt="REXON Logo"
+                    className="h-11 w-auto object-contain select-none"
+                  />
+                </a>
 
-              <div className="pt-3 mt-2 border-t border-white/15">
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#052459] hover:bg-[#16865B] text-white transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#052459] focus-visible:ring-offset-2"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Tap-Friendly Navigation Links */}
+              <div className="flex-1 overflow-y-auto px-5 py-6 space-y-2">
+                {NAV_LINKS.map((link) => {
+                  const isActive =
+                    currentPage === 'about'
+                      ? link.label === 'About Us'
+                      : link.type === 'section' && activeNav === link.href;
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={(e) => handleItemClick(e, link)}
+                      className={`flex items-center justify-between px-4 py-4 rounded-xl text-lg font-bold uppercase tracking-wide transition-colors ${
+                        isActive
+                          ? 'bg-white/15 text-white border-l-4 border-[#20B34B]'
+                          : 'text-white/90 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      {isActive && (
+                        <span
+                          className="w-2.5 h-2.5 rounded-full bg-[#20B34B] shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+
+              {/* Drawer Bottom CTA */}
+              <div className="p-5 border-t border-white/15 bg-[#041D48] shrink-0">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileOpen(false);
                     onQuoteClick();
                   }}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#EAF6EE] text-[#052459] text-lg font-bold uppercase tracking-wide transition-colors cursor-pointer shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-white hover:bg-[#EAF6EE] text-[#052459] text-base font-bold uppercase tracking-wide transition-colors cursor-pointer shadow-sm"
                 >
                   <span>Get Quote</span>
-                  <ArrowRight className="w-4 h-4 text-[#073B8C]" />
+                  <ArrowRight className="w-4 h-4 text-[#16865B]" />
                 </button>
               </div>
-            </div>
-          </motion.nav>
+            </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

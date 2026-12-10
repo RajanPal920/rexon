@@ -90,7 +90,7 @@
 .marquee-track-ltr {
   display: flex;
   width: max-content;
-  animation: rexon-marquee-ltr 42s linear infinite;
+  animation: rexon-marquee-ltr 48s linear infinite;
   will-change: transform;
 }
 
@@ -102,7 +102,7 @@
 .industries-track-rtl {
   display: flex;
   width: max-content;
-  animation: rexon-industries-rtl 42s linear infinite;
+  animation: rexon-industries-rtl 50s linear infinite;
   will-change: transform;
 }
 

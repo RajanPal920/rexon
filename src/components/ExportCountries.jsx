@@ -1,5 +1,5 @@
 import { EXPORT_COUNTRIES_LIST } from '../data/exportCountries';
-import { HeadingReveal, StaggerGrid, StaggerItem } from './Reveal';
+import { HeadingReveal, SectionReveal } from './Reveal';
 
 export default function ExportCountries() {
   return (
@@ -11,27 +11,32 @@ export default function ExportCountries() {
         <HeadingReveal
           eyebrow="GLOBAL EXPORT READINESS"
           heading="Countries We Export To"
+          headingAccent="COUNTRIES WE"
+          headingMain="EXPORT TO"
           subtitle="Supporting international ISO tank container depots, chemical operators, and industrial procurement teams across major global logistics hubs."
           align="center"
         />
 
-        <StaggerGrid className="mt-14 sm:mt-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5">
-          {EXPORT_COUNTRIES_LIST.map((country) => (
-            <StaggerItem key={country.code}>
-              <div className="h-full bg-white border border-[#DCE4EF] rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 shadow-[0_4px_14px_rgba(7,59,140,0.04)] hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(7,59,140,0.10)] hover:border-[#0D7A8A]/45 transition-all duration-300">
+        <SectionReveal delay={0.08} className="mt-14 sm:mt-16">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 sm:gap-4">
+            {EXPORT_COUNTRIES_LIST.map((country) => (
+              <div
+                key={country.code}
+                className="h-full bg-white border border-[#DCE4EF] rounded-xl p-4 sm:p-5 flex flex-col items-center justify-start text-center gap-3.5 shadow-[0_3px_12px_rgba(7,59,140,0.04)] hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(7,59,140,0.10)] hover:border-[#16865B]/50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              >
                 <img
                   src={country.flagSrc}
                   alt={`${country.name} flag`}
                   loading="lazy"
-                  className="w-24 h-[72px] sm:w-[104px] sm:h-[78px] object-cover rounded-lg shadow-xs border border-[#E2E8F0]"
+                  className="w-24 h-[72px] sm:w-[112px] sm:h-[84px] object-cover rounded-lg shadow-xs border border-[#E2E8F0] shrink-0"
                 />
-                <span className="text-base sm:text-[18px] font-bold text-[#073B8C] uppercase tracking-wide leading-snug">
+                <span className="min-h-[44px] flex items-center justify-center text-sm sm:text-base font-bold text-[#123B68] uppercase tracking-wide leading-tight">
                   {country.name}
                 </span>
               </div>
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
+            ))}
+          </div>
+        </SectionReveal>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 /**
- * EXPORT COUNTRIES SHOWCASE (36 COUNTRIES WITH AUTHENTIC 4:3 SVG FLAGS)
+ * EXPORT COUNTRIES SHOWCASE (35 COUNTRIES WITH AUTHENTIC 4:3 SVG FLAGS)
  * ----------------------------------------------------------------------
  * Editable list of target and serviceable international markets for ISO tank
  * container spare parts and maintenance chemicals.
@@ -19,7 +19,7 @@ function resolveFlag(code) {
 }
 
 const TARGET_MARKET_ENTRIES = [
-  { code: 'in', name: 'India' },
+  { code: 'my', name: 'Malaysia' },
   { code: 'ae', name: 'United Arab Emirates' },
   { code: 'sa', name: 'Saudi Arabia' },
   { code: 'qa', name: 'Qatar' },
@@ -27,7 +27,7 @@ const TARGET_MARKET_ENTRIES = [
   { code: 'kw', name: 'Kuwait' },
   { code: 'bh', name: 'Bahrain' },
   { code: 'sg', name: 'Singapore' },
-  { code: 'my', name: 'Malaysia' },
+  { code: 'au', name: 'Australia' },
   { code: 'th', name: 'Thailand' },
   { code: 'vn', name: 'Vietnam' },
   { code: 'id', name: 'Indonesia' },
@@ -54,7 +54,6 @@ const TARGET_MARKET_ENTRIES = [
   { code: 'eg', name: 'Egypt' },
   { code: 'ng', name: 'Nigeria' },
   { code: 'ke', name: 'Kenya' },
-  { code: 'au', name: 'Australia' },
 ];
 
 export const EXPORT_COUNTRIES_LIST = TARGET_MARKET_ENTRIES.map((country) => ({

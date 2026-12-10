@@ -34,7 +34,7 @@ export default function WhyChooseUs() {
                   src={WHY_CHOOSE_DATA.collage.main.src}
                   alt={WHY_CHOOSE_DATA.collage.main.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 />
               </div>
 
@@ -43,7 +43,7 @@ export default function WhyChooseUs() {
                   src={WHY_CHOOSE_DATA.collage.topRight.src}
                   alt={WHY_CHOOSE_DATA.collage.topRight.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 />
               </div>
 
@@ -52,7 +52,7 @@ export default function WhyChooseUs() {
                   src={WHY_CHOOSE_DATA.collage.bottomRight.src}
                   alt={WHY_CHOOSE_DATA.collage.bottomRight.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 />
               </div>
             </div>
@@ -63,6 +63,8 @@ export default function WhyChooseUs() {
             <HeadingReveal
               eyebrow={WHY_CHOOSE_DATA.eyebrow}
               heading={WHY_CHOOSE_DATA.heading}
+              headingAccent="WHY CHOOSE"
+              headingMain="REXON?"
               subtitle={WHY_CHOOSE_DATA.subtitle}
             />
 
@@ -71,8 +73,8 @@ export default function WhyChooseUs() {
                 const IconComponent = ICON_MAP[point.icon] || Package;
                 return (
                   <StaggerItem key={point.number}>
-                    <div className="group flex items-start gap-4 sm:gap-5 bg-[#F5F8FC] hover:bg-white border border-[#DCE4EF] rounded-2xl p-5 sm:p-6 shadow-[0_3px_12px_rgba(7,59,140,0.03)] hover:shadow-[0_14px_32px_rgba(7,59,140,0.09)] hover:border-[#0D7A8A]/45 transition-all duration-300">
-                      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white border border-[#DCE4EF] text-[#073B8C] group-hover:bg-[#0D7A8A] group-hover:border-[#0D7A8A] group-hover:text-white transition-colors duration-300 shrink-0 shadow-2xs">
+                    <div className="group flex items-start gap-4 sm:gap-5 bg-[#F5F8FC] hover:bg-white border border-[#DCE4EF] rounded-2xl p-5 sm:p-6 shadow-[0_3px_12px_rgba(7,59,140,0.03)] hover:shadow-[0_14px_32px_rgba(7,59,140,0.09)] hover:border-[#0D7A8A]/45 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white border border-[#DCE4EF] text-[#073B8C] group-hover:bg-[#0D7A8A] group-hover:border-[#0D7A8A] group-hover:text-white transition-colors duration-300 ease-out shrink-0 shadow-2xs">
                         <IconComponent className="w-7 h-7" />
                       </div>
 

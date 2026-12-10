@@ -16,16 +16,17 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Company Introduction */}
           <SectionReveal className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 text-sm sm:text-[15px] font-bold tracking-[0.18em] uppercase text-[#0D7A8A] mb-3.5">
+            <div className="inline-flex items-center gap-2.5 text-sm sm:text-[15px] font-bold tracking-[0.18em] uppercase text-[#16865B] mb-3.5">
               <span
-                className="h-0.5 w-7 rounded-full bg-[#0D7A8A]"
+                className="h-0.5 w-7 rounded-full bg-[#16865B]"
                 aria-hidden="true"
               />
               <span>{ABOUT_DATA.eyebrow}</span>
             </div>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#073B8C] tracking-tight leading-[1.1] uppercase">
-              {ABOUT_DATA.heading}
+            <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.1] uppercase">
+              <span className="text-[#16865B]">ABOUT </span>
+              <span className="text-[#123B68]">REXON</span>
             </h2>
 
             <p className="mt-5 text-lg sm:text-xl lg:text-[22px] font-bold text-[#142238] leading-relaxed">
@@ -110,7 +111,7 @@ export default function AboutSection() {
                     src={ABOUT_DATA.collage.primary.src}
                     alt={ABOUT_DATA.collage.primary.alt}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </div>
               </div>
@@ -122,7 +123,7 @@ export default function AboutSection() {
                     src={ABOUT_DATA.collage.secondaryTop.src}
                     alt={ABOUT_DATA.collage.secondaryTop.alt}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </div>
 
@@ -131,7 +132,7 @@ export default function AboutSection() {
                     src={ABOUT_DATA.collage.secondaryBottom.src}
                     alt={ABOUT_DATA.collage.secondaryBottom.alt}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </div>
               </div>

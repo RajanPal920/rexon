@@ -109,7 +109,10 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
+    >
       <div className="min-h-screen flex flex-col bg-white text-[#142238]">
         <Navbar
           currentPage={currentPage}
