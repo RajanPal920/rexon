@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #073B8C;
+  --color-navy-deep: #062963;
+  --color-corporate: #0756B5;
+  --color-teal: #0D7A8A;
+  --color-teal-light: #1396A8;
+  --color-brand-green: #20B34B;
+  --color-steel: #4A5B70;
+  --color-surface: #F5F7FA;
+  --color-ink: #142238;
+  --font-sans: "Bai Jamjuree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bai Jamjuree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-weight-extrabold: 700;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    font-family: var(--font-sans);
+    color: #142238;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  nav a,
+  button {
+    font-family: var(--font-display);
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #142238;
+    overflow-x: clip;
+  }
+}
+
+/* Navbar: Crisp Diagonal Cut for White Logo Zone */
+.rexon-navbar-logo-zone {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 100%, 0 100%);
+}
+
+@media (min-width: 1024px) {
+  .rexon-navbar-logo-zone {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 54px) 100%, 0 100%);
+  }
+
+  .rexon-hero-diagonal-stage {
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .rexon-hero-diagonal-accent {
+    clip-path: polygon(10% 0, 11.6% 0, 1.6% 100%, 0% 100%);
+  }
+}
+
+.rexon-hero-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(7, 59, 140, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 59, 140, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Marquee: Continuous LEFT TO RIGHT */
+@keyframes rexon-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Industries Carousel: Continuous RIGHT TO LEFT */
+@keyframes rexon-industries-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  animation: rexon-marquee-ltr 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track-ltr,
+.marquee-container:focus-within .marquee-track-ltr {
+  animation-play-state: paused;
+}
+
+.industries-track-rtl {
+  display: flex;
+  width: max-content;
+  animation: rexon-industries-rtl 42s linear infinite;
+  will-change: transform;
+}
+
+.industries-container:hover .industries-track-rtl,
+.industries-container:focus-within .industries-track-rtl {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track-ltr,
+  .industries-track-rtl {
+    animation: none;
+  }
+}

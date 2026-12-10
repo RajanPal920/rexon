@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#FFFFFF" />
+  <path d="M12 22C22 10 42 10 52 22" stroke="url(#rexonArc)" stroke-width="5" stroke-linecap="round" />
+  <text x="32" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#073B8C">R</text>
+  <defs>
+    <linearGradient id="rexonArc" x1="12" y1="22" x2="52" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20B34B" />
+      <stop offset="55%" stop-color="#0756B5" />
+      <stop offset="100%" stop-color="#073B8C" />
+    </linearGradient>
+  </defs>
+</svg>
