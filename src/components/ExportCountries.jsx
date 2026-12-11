@@ -5,7 +5,7 @@ export default function ExportCountries() {
   return (
     <section
       id="exports"
-      className="py-22 sm:py-28 bg-[#F0F5FA] border-t border-[#DCE6F2]"
+      className="py-22 sm:py-28 bg-[#052459] text-white border-y border-white/15"
     >
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
         <HeadingReveal
@@ -15,6 +15,7 @@ export default function ExportCountries() {
           headingMain="EXPORT TO"
           subtitle="Supporting international ISO tank container depots, chemical operators, and industrial procurement teams across major global logistics hubs."
           align="center"
+          dark
         />
 
         <SectionReveal delay={0.08} className="mt-14 sm:mt-16">
@@ -22,7 +23,7 @@ export default function ExportCountries() {
             {EXPORT_COUNTRIES_LIST.map((country) => (
               <div
                 key={country.code}
-                className="h-full bg-white border border-[#DCE4EF] rounded-xl p-4 sm:p-5 flex flex-col items-center justify-start text-center gap-3.5 shadow-[0_3px_12px_rgba(7,59,140,0.04)] hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(7,59,140,0.10)] hover:border-[#16865B]/50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="h-full bg-white border border-white/25 rounded-xl p-4 sm:p-5 flex flex-col items-center justify-start text-center gap-3.5 shadow-[0_14px_34px_rgba(2,14,38,0.34)] hover:-translate-y-1 hover:shadow-[0_22px_46px_rgba(2,14,38,0.48)] hover:border-[#4ADE80] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 <img
                   src={country.flagSrc}

@@ -42,12 +42,12 @@ export const BRAND_IDENTITY = {
 };
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '#home', type: 'section' },
-  { label: 'About Us', href: '#about', type: 'section' },
-  { label: 'Product', href: '#products', type: 'section' },
-  { label: 'Material', href: '#why-rexon', type: 'future-page', note: 'Material guide & compatibility page scheduled for Phase 2.' },
-  { label: 'Certificate', href: '#why-rexon', type: 'future-page', note: 'Certificates & documentation hub scheduled for Phase 2.' },
-  { label: 'Contact Us', href: '#cta', type: 'contact' },
+  { label: 'Home', to: '/', type: 'route' },
+  { label: 'About Us', to: '/about', type: 'route' },
+  { label: 'Products', to: '/products', type: 'route' },
+  { label: 'Material', to: '/material', type: 'route' },
+  { label: 'Certificates', to: '/certificates', type: 'route' },
+  { label: 'Contact Us', to: '/contact', type: 'route' },
 ];
 
 export const HERO_SLIDES = [
@@ -385,7 +385,14 @@ export const CONTACT_PLACEHOLDERS = {
   whatsapp: 'WhatsApp Number (Pending final confirmation)',
 };
 
+export const QUICK_CONTACT_CHANNELS = {
+  phoneHref: '',
+  phoneDisplay: CONTACT_PLACEHOLDERS.phone,
+  whatsappHref: '',
+  whatsappDisplay: CONTACT_PLACEHOLDERS.whatsapp,
+};
+
 export const FOOTER_PRODUCTS = PRODUCTS_SECTION.items.map((item) => ({
   label: item.title,
-  href: '#products',
+  to: `/products?category=${item.id}`,
 }));

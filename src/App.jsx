@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import HeroSlider from './components/HeroSlider';
 import Marquee from './components/Marquee';
@@ -13,23 +13,48 @@ import ExportCountries from './components/ExportCountries';
 import CTASection from './components/CTASection';
 import Footer from './components/Footer';
 import QuoteModal from './components/QuoteModal';
-import AboutUsPage from './pages/AboutUsPage';
+import FloatingQuickActions from './components/FloatingQuickActions';
 
-function resolvePageFromLocation() {
-  const path = window.location.pathname.toLowerCase();
-  if (
-    path === '/about' ||
-    path === '/about-us' ||
-    path.startsWith('/about/') ||
-    window.location.hash === '#about-page'
-  ) {
-    return 'about';
-  }
-  return 'home';
+const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
+const ProductsPage = lazy(() => import('./pages/ProductsPage'));
+const MaterialPage = lazy(() => import('./pages/MaterialPage'));
+const CertificatePage = lazy(() => import('./pages/CertificatePage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+
+function HomePage({ onOpenQuote, onOpenContact }) {
+  return (
+    <>
+      <HeroSlider onRequestQuote={() => onOpenQuote()} />
+      <Marquee />
+      <ProductsSection
+        onEnquireProduct={(categoryTitle) => onOpenQuote(categoryTitle)}
+      />
+      <AboutSection />
+      <WhyChooseUs />
+      <IndustriesSlider />
+      <ClientsSection />
+      <ExportCountries />
+      <CTASection
+        onRequestQuote={() => onOpenQuote()}
+        onContactClick={onOpenContact}
+      />
+    </>
+  );
 }
 
+const ROUTE_TITLES = {
+  '/about': 'REXON | About Us — ISO Tank Spare Parts & Industrial Solutions',
+  '/products': 'REXON | Our Products — ISO Tank Container Spare Parts & Chemicals',
+  '/material': 'REXON | Material & Compatibility Guide — ISO Tank Equipment',
+  '/certificates':
+    'REXON | Certificates — Statutory GST Registration Documentation',
+  '/contact': 'REXON | Contact Us — Enquiry Desk & Registered Office',
+};
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(resolvePageFromLocation);
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [modalState, setModalState] = useState({
     isOpen: false,
     category: '',
@@ -37,52 +62,38 @@ export default function App() {
   });
   const [showTopBtn, setShowTopBtn] = useState(false);
 
+  const normalizedPath = location.pathname.toLowerCase();
+
+  // Preserve legacy #about-page bookmarks cleanly
   useEffect(() => {
-    document.title =
-      currentPage === 'about'
-        ? 'REXON | About Us — ISO Tank Spare Parts & Industrial Solutions'
-        : 'REXON | ISO Tank Container Spare Parts & Industrial Chemicals';
-  }, [currentPage]);
+    if (location.hash === '#about-page') {
+      navigate('/about', { replace: true });
+    }
+  }, [location.hash, navigate]);
 
+  // Keep browser tab titles aligned with active route
   useEffect(() => {
-    const onPopState = () => {
-      setCurrentPage(resolvePageFromLocation());
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+    const matchedPrefix = Object.keys(ROUTE_TITLES).find((prefix) =>
+      normalizedPath.startsWith(prefix)
+    );
+    document.title = matchedPrefix
+      ? ROUTE_TITLES[matchedPrefix]
+      : 'REXON | ISO Tank Container Spare Parts & Industrial Chemicals';
+  }, [normalizedPath]);
 
-  const navigateTo = useCallback((page, targetHash = '') => {
-    if (page === 'about') {
-      if (window.location.pathname !== '/about') {
-        window.history.pushState({ page: 'about' }, '', '/about');
-      }
-      setCurrentPage('about');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
+  // Synchronize scroll position and same-page section anchors cleanly
+  useEffect(() => {
+    if (location.hash && location.hash !== '#home') {
+      const targetId = location.hash.slice(1);
+      const timer = setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+      return () => clearTimeout(timer);
     }
 
-    const nextUrl =
-      targetHash && targetHash !== '#home' ? `/${targetHash}` : '/';
-    if (window.location.pathname !== '/' || targetHash) {
-      window.history.pushState({ page: 'home' }, '', nextUrl);
-    }
-    setCurrentPage('home');
-
-    if (!targetHash || targetHash === '#home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const targetId = targetHash.replace('#', '');
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          document.getElementById(targetId)?.scrollIntoView({
-            behavior: 'smooth',
-          });
-        }, 60);
-      });
-    }
-  }, []);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return undefined;
+  }, [location.pathname, location.hash, location.search]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -114,46 +125,98 @@ export default function App() {
       transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="min-h-screen flex flex-col bg-white text-[#142238]">
-        <Navbar
-          currentPage={currentPage}
-          onNavigatePage={navigateTo}
-          onQuoteClick={() => openQuoteModal()}
-          onContactClick={openContactModal}
-        />
+        <Navbar onQuoteClick={() => openQuoteModal()} />
 
         <main className="flex-1">
-          {currentPage === 'about' ? (
-            <AboutUsPage
-              onNavigateHome={() => navigateTo('home', '#home')}
-              onExploreProducts={() => navigateTo('home', '#products')}
-              onRequestQuote={(categoryTitle) => openQuoteModal(categoryTitle)}
-            />
-          ) : (
-            <>
-              <HeroSlider onRequestQuote={() => openQuoteModal()} />
-              <Marquee />
-              <ProductsSection
-                onEnquireProduct={(categoryTitle) => openQuoteModal(categoryTitle)}
+          <Suspense
+            fallback={
+              <div
+                className="min-h-[65vh] bg-[#F4F8FC] flex items-center justify-center px-4"
+                aria-busy="true"
+                aria-label="Loading page"
+              >
+                <div className="w-9 h-9 rounded-full border-3 border-[#DCE5F0] border-t-[#123B68] animate-spin" />
+              </div>
+            }
+          >
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <HomePage
+                    onOpenQuote={openQuoteModal}
+                    onOpenContact={openContactModal}
+                  />
+                }
               />
-              <AboutSection />
-              <WhyChooseUs />
-              <IndustriesSlider />
-              <ClientsSection />
-              <ExportCountries />
-              <CTASection
-                onRequestQuote={() => openQuoteModal()}
-                onContactClick={openContactModal}
+              <Route
+                path="/about"
+                element={
+                  <AboutUsPage
+                    onNavigateHome={() => navigate('/')}
+                    onExploreProducts={() => navigate('/products')}
+                    onRequestQuote={(categoryTitle) =>
+                      openQuoteModal(categoryTitle)
+                    }
+                  />
+                }
               />
-            </>
-          )}
+              <Route path="/about-us" element={<Navigate to="/about" replace />} />
+              <Route
+                path="/products"
+                element={
+                  <ProductsPage
+                    onRequestQuote={(categoryTitle) =>
+                      openQuoteModal(categoryTitle)
+                    }
+                  />
+                }
+              />
+              <Route
+                path="/products/*"
+                element={<Navigate to="/products" replace />}
+              />
+              <Route
+                path="/material"
+                element={
+                  <MaterialPage
+                    onRequestQuote={(categoryTitle) =>
+                      openQuoteModal(categoryTitle)
+                    }
+                  />
+                }
+              />
+              <Route
+                path="/materials"
+                element={<Navigate to="/material" replace />}
+              />
+              <Route
+                path="/certificates"
+                element={
+                  <CertificatePage
+                    onRequestQuote={(categoryTitle) =>
+                      openQuoteModal(categoryTitle)
+                    }
+                  />
+                }
+              />
+              <Route
+                path="/certificate"
+                element={<Navigate to="/certificates" replace />}
+              />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route
+                path="/contact-us"
+                element={<Navigate to="/contact" replace />}
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </main>
 
-        <Footer
-          onContactClick={openContactModal}
-          onNavigatePage={navigateTo}
-        />
+        <Footer />
 
-        {/* Integration-ready RFQ / Contact Modal */}
+        {/* Integration-ready RFQ / Quick Quote Modal */}
         <QuoteModal
           isOpen={modalState.isOpen}
           initialCategory={modalState.category}
@@ -161,24 +224,12 @@ export default function App() {
           onClose={closeModal}
         />
 
-        {/* Floating Back-to-Top Button */}
-        <AnimatePresence>
-          {showTopBtn && (
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
-              transition={{ duration: 0.2 }}
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              title="Back to top"
-              className="fixed bottom-6 right-6 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#073B8C] hover:bg-[#0D7A8A] text-white shadow-lg border border-white/20 transition-colors cursor-pointer"
-            >
-              <ArrowUp className="w-5 h-5" />
-            </motion.button>
-          )}
-        </AnimatePresence>
+        {/* Persistent Floating WhatsApp, Call & Back-to-Top Controls Across All Pages */}
+        <FloatingQuickActions
+          showTopBtn={showTopBtn}
+          onScrollTop={scrollToTop}
+          onOpenContact={openContactModal}
+        />
       </div>
     </MotionConfig>
   );

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|documents/|pdf-standard-fonts/|favicon\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

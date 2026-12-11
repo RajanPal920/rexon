@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   motion,
   useScroll,
@@ -119,14 +120,14 @@ export default function AboutUsPage({
               transition={{ duration: 0.42, ease: INDUSTRIAL_EASE }}
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-[0.12em] uppercase"
             >
-              <button
-                type="button"
+              <Link
+                to="/"
                 onClick={onNavigateHome}
-                className="inline-flex items-center gap-1.5 text-[#3D4E65] hover:text-[#123B68] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#3D4E65] hover:text-[#123B68] transition-colors"
               >
                 <Home className="w-3.5 h-3.5" />
                 <span>Home</span>
-              </button>
+              </Link>
               <ChevronRight className="w-3.5 h-3.5 text-[#8A9BB0]" aria-hidden="true" />
               <span className="text-[#16865B]">About Us</span>
             </motion.nav>
