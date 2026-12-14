@@ -1,6 +1,4 @@
-import heroIsoTerminalImg from '../assets/images/hero-iso-terminal.jpg';
 import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.jpg';
-import heroIndiaMaintenanceImg from '../assets/images/hero-india-maintenance.jpg';
 import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.jpg';
 
 import catGasketsImg from '../assets/images/cat-gaskets.jpg';
@@ -8,18 +6,21 @@ import catFlangesImg from '../assets/images/cat-flanges.jpg';
 import catSiphonImg from '../assets/images/cat-siphon.jpg';
 import catGaugesImg from '../assets/images/cat-gauges.jpg';
 
-import collageIsoTankImg from '../assets/images/collage-iso-tank.jpg';
-import collageComponentsImg from '../assets/images/collage-components.jpg';
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
+
+import aboutStoryTankImg from '../assets/images/about-story-tank.webp';
+import aboutStoryComponentsImg from '../assets/images/about-story-components.webp';
+import aboutStoryOperationsImg from '../assets/images/about-story-operations.webp';
 
 import whyIsoTankImg from '../assets/images/why-iso-tank.jpg';
 import whyValveDetailImg from '../assets/images/why-valve-detail.jpg';
 import whyGaugeDetailImg from '../assets/images/why-gauge-detail.jpg';
 
-import indDepotsImg from '../assets/images/ind-depots.jpg';
-import indShippingImg from '../assets/images/ind-shipping.jpg';
-import indWorkshopsImg from '../assets/images/ind-workshops.jpg';
-import indChemicalLogisticsImg from '../assets/images/ind-chemical-logistics.jpg';
+import indDepotYardImg from '../assets/images/ind-depot-yard.webp';
+import indOperatorsYardImg from '../assets/images/ind-operators-yard.webp';
+import indShippingPortImg from '../assets/images/ind-shipping-port.webp';
+import indRepairWorkshopImg from '../assets/images/ind-repair-workshop.webp';
+import indChemicalStorageImg from '../assets/images/ind-chemical-storage.webp';
 import ctaTerminalImg from '../assets/images/cta-terminal.jpg';
 
 export const ABOUT_PAGE_HERO = {
@@ -46,17 +47,23 @@ export const ABOUT_STORY = {
   body:
     'Built for procurement teams, fleet managers, and workshop engineers, our sourcing workflow emphasizes part clarity—capturing tank configuration, nominal sizes, elastomers, and valve models cleanly so buyers can source compatible replacement hardware with confidence.',
   leadImage: {
-    src: collageIsoTankImg,
-    alt: '30,000-liter ISO portable tank container prepared for logistics service',
+    src: aboutStoryTankImg,
+    width: 1024,
+    height: 708,
+    alt: 'ISO portable tank container staged at depot operations yard',
     caption: 'ISO Tank Container Fleet Focus',
   },
   supportTop: {
-    src: collageComponentsImg,
+    src: aboutStoryComponentsImg,
+    width: 1024,
+    height: 682,
     alt: 'Machined stainless steel flange seals NW50, NW25, and NW10',
     caption: 'Precision Machined Hardware',
   },
   supportBottom: {
-    src: heroIndiaMaintenanceImg,
+    src: aboutStoryOperationsImg,
+    width: 1200,
+    height: 800,
     alt: 'Indian industrial engineering team inspecting heavy vessel infrastructure',
     caption: 'Industrial Operations Support',
   },
@@ -172,8 +179,10 @@ export const ABOUT_INDUSTRIES = {
       number: '01',
       title: 'ISO Tank Depots & Cleaning Facilities',
       note: 'Routine wash-bay cleaning supplies, manlid gaskets, seals, and turnaround spares.',
-      image: indDepotsImg,
-      alt: 'ISO tank container staged at depot transport corridor',
+      image: indDepotYardImg,
+      width: 1024,
+      height: 768,
+      alt: 'ISO tank containers arranged at an industrial cleaning and depot yard',
       span: 'lg:col-span-6',
     },
     {
@@ -181,8 +190,10 @@ export const ABOUT_INDUSTRIES = {
       number: '02',
       title: 'ISO Tank Operators & Leasing Companies',
       note: 'Consistent fleet maintenance spares, gauges, valves, and global component sourcing.',
-      image: heroIsoTerminalImg,
-      alt: 'Intermodal ISO tank container stacks at commercial depot terminal',
+      image: indOperatorsYardImg,
+      width: 1200,
+      height: 900,
+      alt: 'Intermodal ISO tank container fleet stacked in commercial storage terminal',
       span: 'lg:col-span-6',
     },
     {
@@ -190,8 +201,10 @@ export const ABOUT_INDUSTRIES = {
       number: '03',
       title: 'Shipping Lines & Logistics Companies',
       note: 'Intermodal tank equipment fittings, adapters, and operational maintenance consumables.',
-      image: indShippingImg,
-      alt: 'Deep-sea container port cranes and bulk intermodal terminal operations',
+      image: indShippingPortImg,
+      width: 1200,
+      height: 735,
+      alt: 'Deep-sea container port cranes and bulk intermodal freight logistics terminal',
       span: 'lg:col-span-4',
     },
     {
@@ -199,8 +212,10 @@ export const ABOUT_INDUSTRIES = {
       number: '04',
       title: 'Tank Repair & Maintenance Workshops',
       note: 'Valve assemblies, flange hardware, siphon piping, and workshop overhaul kits.',
-      image: indWorkshopsImg,
-      alt: 'Indian industrial port technician conducting equipment inspection',
+      image: indRepairWorkshopImg,
+      width: 1040,
+      height: 779,
+      alt: 'Industrial tank depot inspection and maintenance workflow with safety personnel',
       span: 'lg:col-span-4',
     },
     {
@@ -208,8 +223,10 @@ export const ABOUT_INDUSTRIES = {
       number: '05',
       title: 'Chemical Logistics & Industrial Service Providers',
       note: 'Chemical-resistant PTFE/FKM sealing products and residue cleaning agents.',
-      image: indChemicalLogisticsImg,
-      alt: 'Indian specialty chemical facility and stainless plant pipework',
+      image: indChemicalStorageImg,
+      width: 1200,
+      height: 691,
+      alt: 'Industrial chemical storage tanks, IBC totes, and process handling piping',
       span: 'lg:col-span-4',
     },
   ],

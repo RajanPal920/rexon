@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
@@ -8,15 +8,17 @@ import {
   CircleDot,
   Cog,
   Cylinder,
+  Disc,
   FlaskConical,
   Gauge,
   Home,
   Package,
   Search,
+  ShieldAlert,
   SlidersHorizontal,
-  X,
 } from 'lucide-react';
 import { INDUSTRIAL_EASE, SectionReveal } from '../components/Reveal';
+import { CATEGORY_PRODUCTS_BY_ID } from '../data/productCatalog';
 import { PRODUCTS_SECTION } from '../data/siteContent';
 
 const CATEGORY_ICONS = {
@@ -26,6 +28,8 @@ const CATEGORY_ICONS = {
   'siphon-tubes': Cylinder,
   'instruments-gauges': Gauge,
   'cleaning-chemicals': FlaskConical,
+  'prv-valves': ShieldAlert,
+  'rupture-disks': Disc,
 };
 
 const OTHER_ISO_SPARES = [
@@ -36,34 +40,28 @@ const OTHER_ISO_SPARES = [
 ];
 
 export default function ProductsPage({ onRequestQuote }) {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialCat = searchParams.get('category') || 'all';
-  const [activeFilter, setActiveFilter] = useState(initialCat);
+  const navigate = useNavigate();
+  const { categoryId: routeCategoryId } = useParams();
+  const [searchParams] = useSearchParams();
+  const requestedCategory =
+    routeCategoryId || searchParams.get('category') || 'all';
+  const [activeFilter, setActiveFilter] = useState(requestedCategory);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(null);
 
   useEffect(() => {
-    const paramCat = searchParams.get('category') || 'all';
+    const paramCat = routeCategoryId || searchParams.get('category') || 'all';
     const isKnown =
       paramCat === 'all' ||
       PRODUCTS_SECTION.items.some((item) => item.id === paramCat);
     setActiveFilter(isKnown ? paramCat : 'all');
-  }, [searchParams]);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') setSelectedCategory(null);
-    };
-    if (selectedCategory) window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [selectedCategory]);
+  }, [routeCategoryId, searchParams]);
 
   const handleFilterChange = (categoryId) => {
     setActiveFilter(categoryId);
     if (categoryId === 'all') {
-      setSearchParams({});
+      navigate('/products');
     } else {
-      setSearchParams({ category: categoryId });
+      navigate(`/products/${categoryId}`);
     }
   };
 
@@ -81,11 +79,6 @@ export default function ProductsPage({ onRequestQuote }) {
       return inTitle || inDesc || inSubs;
     });
   }, [activeFilter, searchQuery]);
-
-  const handleRequestCategoryQuote = (category) => {
-    setSelectedCategory(null);
-    onRequestQuote?.(category.title);
-  };
 
   return (
     <div className="bg-white text-[#142238]">
@@ -137,18 +130,12 @@ export default function ProductsPage({ onRequestQuote }) {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
-                onClick={() => onRequestQuote?.('')}
+                onClick={() => onRequestQuote?.('', '')}
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-sm sm:text-base font-bold uppercase tracking-wide transition-colors cursor-pointer shadow-sm min-h-[50px]"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <Link
-                to="/material"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#EAF6EE] border border-[#DCE5F0] text-[#123B68] text-sm sm:text-base font-bold uppercase tracking-wide transition-colors min-h-[50px]"
-              >
-                <span>Material Guide</span>
-              </Link>
             </div>
           </div>
         </div>
@@ -164,7 +151,7 @@ export default function ProductsPage({ onRequestQuote }) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search gaskets, flanges, valves, siphon, gauges..."
+                placeholder="Search gaskets, PRV, rupture disks, flanges, valves..."
                 aria-label="Search product categories and items"
                 className="w-full pl-11 pr-4 py-3 rounded-full border border-[#CBD5E1] bg-[#F8FAFD] text-sm sm:text-base text-[#142238] placeholder:text-[#7E8CA0] focus:outline-none focus:border-[#123B68] focus:ring-2 focus:ring-[#123B68]/15"
               />
@@ -241,11 +228,18 @@ export default function ProductsPage({ onRequestQuote }) {
               {filteredItems.map((product, idx) => {
                 const isGreen = idx % 2 === 0;
                 const CategoryIcon = CATEGORY_ICONS[product.id] || CircleDot;
+                const catalogEntry = CATEGORY_PRODUCTS_BY_ID[product.id];
+                const detailPath = `/product/${product.slug}`;
+                const subItems = catalogEntry?.subItems || [];
 
                 return (
                   <SectionReveal key={product.id} delay={(idx % 3) * 0.06}>
                     <article className="group h-full flex flex-col bg-white rounded-[16px] border border-[#DCE5F0] overflow-hidden shadow-[0_6px_22px_rgba(18,59,104,0.06)] hover:shadow-[0_20px_44px_rgba(18,59,104,0.12)] hover:-translate-y-1 transition-all duration-300">
-                      <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-[#F4F7FB]">
+                      <Link
+                        to={detailPath}
+                        aria-label={product.title}
+                        className="relative h-56 sm:h-60 w-full overflow-hidden bg-[#F4F7FB] block"
+                      >
                         <img
                           src={product.image}
                           alt={product.imageAlt}
@@ -261,7 +255,7 @@ export default function ProductsPage({ onRequestQuote }) {
                           }}
                           aria-hidden="true"
                         />
-                      </div>
+                      </Link>
 
                       <div className="relative px-6 pb-6 pt-0 flex flex-col flex-1">
                         <div
@@ -276,41 +270,48 @@ export default function ProductsPage({ onRequestQuote }) {
                         </div>
 
                         <h2 className="mt-4 text-xl font-bold text-[#123B68] leading-snug uppercase">
-                          {product.title}
+                          <Link
+                            to={detailPath}
+                            className="hover:text-[#16865B] transition-colors"
+                          >
+                            {product.title}
+                          </Link>
                         </h2>
 
                         <p className="mt-2.5 text-sm sm:text-[15px] text-[#4A5568] leading-relaxed font-medium">
                           {product.shortDescription}
                         </p>
 
-                        <ul className="mt-4 pt-4 border-t border-[#EDF2F7] space-y-1.5 flex-1">
-                          {product.subcategories.slice(0, 4).map((sub) => (
-                            <li
-                              key={sub}
-                              className="flex items-start gap-2 text-xs sm:text-[13px] font-semibold text-[#2D3B4E]"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#16865B] shrink-0 mt-0.5" />
-                              <span>{sub}</span>
+                        {/* Individual Sub-Product Links */}
+                        <ul className="mt-4 pt-4 border-t border-[#EDF2F7] space-y-2 flex-1">
+                          {subItems.map((sub) => (
+                            <li key={sub.slug}>
+                              <Link
+                                to={`/product/${sub.slug}`}
+                                className="flex items-start gap-2 text-xs sm:text-[13px] font-semibold text-[#2D3B4E] hover:text-[#16865B] transition-colors"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#16865B] shrink-0 mt-0.5" />
+                                <span>{sub.name}</span>
+                              </Link>
                             </li>
                           ))}
                         </ul>
 
                         <div className="mt-6 pt-2 flex flex-wrap items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedCategory(product)}
-                            className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide text-white transition-colors cursor-pointer min-h-[44px] ${
+                          <Link
+                            to={detailPath}
+                            className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide text-white transition-colors min-h-[44px] ${
                               isGreen
                                 ? 'bg-[#16865B] hover:bg-[#123B68]'
                                 : 'bg-[#123B68] hover:bg-[#16865B]'
                             }`}
                           >
-                            <span>View Items</span>
+                            <span>Explore Products</span>
                             <ArrowRight className="w-4 h-4" />
-                          </button>
+                          </Link>
                           <button
                             type="button"
-                            onClick={() => onRequestQuote?.(product.title)}
+                            onClick={() => onRequestQuote?.(product.title, '')}
                             className="inline-flex items-center justify-center px-4 py-3 rounded-full border border-[#DCE5F0] hover:border-[#123B68] text-[#123B68] text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer min-h-[44px]"
                           >
                             Quote
@@ -363,7 +364,7 @@ export default function ProductsPage({ onRequestQuote }) {
                   <button
                     type="button"
                     onClick={() =>
-                      onRequestQuote?.('Other ISO Tank Spares / Custom Item')
+                      onRequestQuote?.('Other ISO Tank Spares / Custom Item', '')
                     }
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#EAF6EE] text-[#052459] text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer"
                   >
@@ -376,96 +377,6 @@ export default function ProductsPage({ onRequestQuote }) {
           </SectionReveal>
         </div>
       </section>
-
-      {/* Category Details Modal */}
-      <AnimatePresence>
-        {selectedCategory && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123B68]/65 backdrop-blur-xs"
-            onClick={() => setSelectedCategory(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="products-page-modal-title"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: INDUSTRIAL_EASE }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl border border-[#DCE5F0] shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedCategory(null)}
-                aria-label="Close category overview"
-                className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-[#EAF2FA] text-[#123B68] border border-[#DCE5F0] shadow-sm cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="aspect-[16/8] w-full overflow-hidden bg-[#EEF3F8]">
-                <img
-                  src={selectedCategory.image}
-                  alt={selectedCategory.imageAlt}
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-
-              <div className="p-6 sm:p-8">
-                <h3
-                  id="products-page-modal-title"
-                  className="text-2xl sm:text-3xl font-bold text-[#123B68]"
-                >
-                  {selectedCategory.title}
-                </h3>
-                <p className="mt-3 text-base sm:text-[17px] text-[#3D4E65] leading-relaxed font-medium">
-                  {selectedCategory.shortDescription}
-                </p>
-
-                <div className="mt-6 pt-5 border-t border-[#E6EEF6]">
-                  <h4 className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#123B68] mb-3.5">
-                    Included Product Lines
-                  </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {selectedCategory.subcategories.map((sub) => (
-                      <li
-                        key={sub}
-                        className="flex items-start gap-2.5 text-sm sm:text-[15px] text-[#142238] font-medium"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#16865B] shrink-0 mt-1" />
-                        <span>{sub}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() => handleRequestCategoryQuote(selectedCategory)}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-sm sm:text-[15px] font-semibold transition-colors cursor-pointer"
-                  >
-                    <span>Request a Quote</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCategory(null)}
-                    className="px-6 py-3.5 rounded-full border border-[#DCE5F0] text-[#123B68] hover:bg-[#EAF2FA] text-sm sm:text-[15px] font-semibold transition-colors cursor-pointer"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

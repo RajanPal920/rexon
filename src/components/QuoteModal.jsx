@@ -4,7 +4,13 @@ import { X } from 'lucide-react';
 import { INDUSTRIAL_EASE } from './Reveal';
 import RfqForm from './RfqForm';
 
-export default function QuoteModal({ isOpen, initialCategory, mode, onClose }) {
+export default function QuoteModal({
+  isOpen,
+  initialCategory,
+  initialProductName,
+  mode,
+  onClose,
+}) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape' && isOpen) onClose();
@@ -71,7 +77,9 @@ export default function QuoteModal({ isOpen, initialCategory, mode, onClose }) {
 
               <RfqForm
                 initialCategory={initialCategory}
+                initialProductName={initialProductName}
                 idPrefix="modal-rfq"
+                sourceLabel={mode === 'contact' ? 'contact-modal' : 'quote-modal'}
                 resetKey={isOpen ? 1 : 0}
                 onCancel={onClose}
               />

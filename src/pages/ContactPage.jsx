@@ -4,15 +4,20 @@ import {
   ArrowRight,
   Building2,
   ChevronRight,
+  ExternalLink,
   Globe,
   Home,
   Mail,
-  MessageSquare,
+  MapPin,
   Phone,
 } from 'lucide-react';
 import { INDUSTRIAL_EASE, SectionReveal } from '../components/Reveal';
 import RfqForm from '../components/RfqForm';
-import { BRAND_IDENTITY, CONTACT_PLACEHOLDERS } from '../data/siteContent';
+import {
+  BRAND_IDENTITY,
+  CONTACT_PLACEHOLDERS,
+  MAP_LOCATION,
+} from '../data/siteContent';
 
 export default function ContactPage() {
   return (
@@ -65,21 +70,93 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Main Content: Registered Office & Form */}
+      {/* Main Content: Registered Office, Official Contact Details & Form */}
       <section className="py-16 sm:py-20 bg-[#F8FAFD]">
         <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Info Cards */}
             <SectionReveal className="lg:col-span-5 space-y-6">
+              {/* Official Direct Phone & Email Contact Card */}
+              <div className="rounded-2xl bg-white border border-[#DCE5F0] p-6 sm:p-8 shadow-[0_12px_34px_rgba(18,59,104,0.07)] space-y-6">
+                <div>
+                  <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#16865B]">
+                    OFFICIAL CONTACT DETAILS
+                  </span>
+                  <h2 className="mt-1.5 text-2xl font-bold text-[#123B68] uppercase">
+                    Direct Communication
+                  </h2>
+                </div>
+
+                {/* Clickable Phone Number */}
+                <a
+                  href={CONTACT_PLACEHOLDERS.phoneHref}
+                  className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#16865B] hover:bg-[#EAF6EF]/60 transition-colors"
+                >
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#123B68] group-hover:bg-[#16865B] text-white shrink-0 transition-colors">
+                    <Phone className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
+                      Phone Number
+                    </span>
+                    <span className="mt-1 block text-lg sm:text-xl font-bold text-[#123B68] tracking-wide">
+                      {CONTACT_PLACEHOLDERS.phone}
+                    </span>
+                  </div>
+                </a>
+
+                {/* Sales Enquiries Email */}
+                <a
+                  href={CONTACT_PLACEHOLDERS.salesEmailHref}
+                  className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#16865B] hover:bg-[#EAF6EF]/60 transition-colors"
+                >
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#16865B] group-hover:bg-[#123B68] text-white shrink-0 transition-colors">
+                    <Mail className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
+                      Sales Enquiries Email
+                    </span>
+                    <span className="mt-1 block text-base sm:text-lg font-bold text-[#123B68] break-all">
+                      {CONTACT_PLACEHOLDERS.salesEmail}
+                    </span>
+                  </div>
+                </a>
+
+                {/* Management Enquiries Email */}
+                <a
+                  href={CONTACT_PLACEHOLDERS.managementEmailHref}
+                  className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#123B68] hover:bg-[#EDF4FC] transition-colors"
+                >
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#123B68] group-hover:bg-[#16865B] text-white shrink-0 transition-colors">
+                    <Mail className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
+                      Management Enquiries Email
+                    </span>
+                    <span className="mt-1 block text-base sm:text-lg font-bold text-[#123B68] break-all">
+                      {CONTACT_PLACEHOLDERS.managementEmail}
+                    </span>
+                  </div>
+                </a>
+
+                {/* Website Line */}
+                <div className="pt-2 border-t border-[#E6EDF5] flex items-center gap-3 text-sm sm:text-base text-[#3D4E65] font-semibold">
+                  <Globe className="w-5 h-5 text-[#16865B] shrink-0" />
+                  <span>Website: {BRAND_IDENTITY.domain}</span>
+                </div>
+              </div>
+
               {/* Verified Registered Address Card */}
               <div className="rounded-2xl bg-[#052459] text-white p-6 sm:p-8 shadow-[0_14px_38px_rgba(5,36,89,0.22)]">
                 <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#6EE7B7]">
                   <Building2 className="w-4 h-4" />
                   <span>REGISTERED ENTITY &amp; ADDRESS</span>
                 </div>
-                <h2 className="mt-2.5 text-xl sm:text-2xl font-bold uppercase">
+                <h3 className="mt-2.5 text-xl sm:text-2xl font-bold uppercase">
                   OPTIMUS INNOVATIONS IND PRIVATE LIMITED
-                </h2>
+                </h3>
                 <p className="mt-3 text-sm sm:text-base text-[#D4E2F4] leading-relaxed font-medium">
                   Shop No 2, Ground floor, Sudarshan Villa, Plot No A-60, Sector
                   13, Near Maharashtra school, Kalamboli, Navi Mumbai, Raigad,
@@ -99,31 +176,6 @@ export default function ContactPage() {
                   </Link>
                 </div>
               </div>
-
-              {/* Direct Communication Channels */}
-              <div className="rounded-2xl bg-white border border-[#DCE5F0] p-6 sm:p-7 shadow-[0_10px_28px_rgba(18,59,104,0.06)] space-y-5">
-                <h3 className="text-lg sm:text-xl font-bold text-[#123B68] uppercase">
-                  Communication Channels
-                </h3>
-                <ul className="space-y-4 text-sm sm:text-base text-[#3D4E65] font-medium">
-                  <li className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-[#16865B] shrink-0 mt-0.5" />
-                    <span>{CONTACT_PLACEHOLDERS.phone}</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-[#16865B] shrink-0 mt-0.5" />
-                    <span>{CONTACT_PLACEHOLDERS.email}</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <MessageSquare className="w-5 h-5 text-[#16865B] shrink-0 mt-0.5" />
-                    <span>{CONTACT_PLACEHOLDERS.whatsapp}</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Globe className="w-5 h-5 text-[#16865B] shrink-0 mt-0.5" />
-                    <span>Website: {BRAND_IDENTITY.domain}</span>
-                  </li>
-                </ul>
-              </div>
             </SectionReveal>
 
             {/* Right Enquiry Form */}
@@ -142,11 +194,52 @@ export default function ContactPage() {
                     material, and quantity where known.
                   </p>
 
-                  <RfqForm idPrefix="contact-rfq" />
+                  <RfqForm idPrefix="contact-rfq" sourceLabel="contact-page" />
                 </div>
               </div>
             </SectionReveal>
           </div>
+        </div>
+      </section>
+
+      {/* Full-Width Location Map Section Below Form */}
+      <section className="w-full bg-white border-t border-[#DCE5F0]">
+        <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#16865B]">
+                <MapPin className="w-4 h-4" />
+                <span>LOCATION MAP</span>
+              </div>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#123B68] uppercase">
+                Registered Office Location
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#3D4E65] font-medium max-w-3xl leading-relaxed">
+                {MAP_LOCATION.address}
+              </p>
+            </div>
+
+            <a
+              href={MAP_LOCATION.openUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-sm font-bold uppercase tracking-wide transition-colors shrink-0 self-start lg:self-auto"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        <div className="w-full border-t border-[#DCE5F0] bg-[#EDF2F7]">
+          <iframe
+            title="REXON Registered Office Map — Kalamboli, Navi Mumbai"
+            src={MAP_LOCATION.embedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-[360px] sm:h-[420px] lg:h-[480px] border-0 block"
+            allowFullScreen
+          />
         </div>
       </section>
     </div>

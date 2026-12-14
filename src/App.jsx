@@ -14,9 +14,12 @@ import CTASection from './components/CTASection';
 import Footer from './components/Footer';
 import QuoteModal from './components/QuoteModal';
 import FloatingQuickActions from './components/FloatingQuickActions';
+import { usePageSeo } from './utils/seo';
 
 const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage'));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const MaterialPage = lazy(() => import('./pages/MaterialPage'));
 const CertificatePage = lazy(() => import('./pages/CertificatePage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
@@ -26,9 +29,7 @@ function HomePage({ onOpenQuote, onOpenContact }) {
     <>
       <HeroSlider onRequestQuote={() => onOpenQuote()} />
       <Marquee />
-      <ProductsSection
-        onEnquireProduct={(categoryTitle) => onOpenQuote(categoryTitle)}
-      />
+      <ProductsSection />
       <AboutSection />
       <WhyChooseUs />
       <IndustriesSlider />
@@ -42,13 +43,32 @@ function HomePage({ onOpenQuote, onOpenContact }) {
   );
 }
 
-const ROUTE_TITLES = {
-  '/about': 'REXON | About Us — ISO Tank Spare Parts & Industrial Solutions',
-  '/products': 'REXON | Our Products — ISO Tank Container Spare Parts & Chemicals',
-  '/material': 'REXON | Material & Compatibility Guide — ISO Tank Equipment',
-  '/certificates':
-    'REXON | Certificates — Statutory GST Registration Documentation',
-  '/contact': 'REXON | Contact Us — Enquiry Desk & Registered Office',
+const ROUTE_SEO = {
+  '/about': {
+    title: 'REXON | About Us — ISO Tank Spare Parts & Industrial Solutions',
+    description:
+      'Learn about REXON, your B2B sourcing partner for ISO tank container spare parts, industrial valves, gaskets, gauges, and tank cleaning chemicals.',
+  },
+  '/products': {
+    title: 'REXON | Our Products — ISO Tank Container Spare Parts & Chemicals',
+    description:
+      'Browse REXON ISO tank container spare parts including gaskets, flanges, valves, siphon tubes, gauges, PRVs, rupture disks, and cleaning chemicals.',
+  },
+  '/material': {
+    title: 'REXON | Material & Compatibility Guide — ISO Tank Equipment',
+    description:
+      'Reference sealing materials (PTFE, EPDM, NBR, FKM), stainless steel fittings, and chemical cleaning SDS guidance for ISO tank equipment.',
+  },
+  '/certificates': {
+    title: 'REXON | Certificates — Statutory GST Registration Documentation',
+    description:
+      'View and download official Form GST REG-06 registration documentation for REXON (Optimus Innovations Ind Private Limited).',
+  },
+  '/contact': {
+    title: 'REXON | Contact Us — Enquiry Desk & Registered Office',
+    description:
+      'Contact REXON at 8369898158 or Sales@rexonglobal.in for ISO tank spare parts and chemical quotations from Kalamboli, Navi Mumbai.',
+  },
 };
 
 export default function App() {
@@ -58,11 +78,34 @@ export default function App() {
   const [modalState, setModalState] = useState({
     isOpen: false,
     category: '',
+    productName: '',
     mode: 'quote',
   });
   const [showTopBtn, setShowTopBtn] = useState(false);
 
   const normalizedPath = location.pathname.toLowerCase();
+  const isCustomSeoRoute =
+    normalizedPath.startsWith('/product/') ||
+    normalizedPath.startsWith('/services');
+  const matchedRouteKey = Object.keys(ROUTE_SEO).find((prefix) =>
+    normalizedPath.startsWith(prefix)
+  );
+  const currentSeo = matchedRouteKey
+    ? ROUTE_SEO[matchedRouteKey]
+    : {
+        title: 'REXON | ISO Tank Container Spare Parts & Industrial Chemicals',
+        description:
+          'REXON is your B2B sourcing partner for ISO tank container spare parts, gaskets, flanges, fittings, valves, PRVs, rupture disks, gauges, and industrial tank cleaning chemicals.',
+      };
+
+  usePageSeo({
+    enabled: !isCustomSeoRoute,
+    title: currentSeo.title,
+    description: currentSeo.description,
+    canonicalPath: normalizedPath || '/',
+    ogType: 'website',
+    structuredData: null,
+  });
 
   // Preserve legacy #about-page bookmarks cleanly
   useEffect(() => {
@@ -70,16 +113,6 @@ export default function App() {
       navigate('/about', { replace: true });
     }
   }, [location.hash, navigate]);
-
-  // Keep browser tab titles aligned with active route
-  useEffect(() => {
-    const matchedPrefix = Object.keys(ROUTE_TITLES).find((prefix) =>
-      normalizedPath.startsWith(prefix)
-    );
-    document.title = matchedPrefix
-      ? ROUTE_TITLES[matchedPrefix]
-      : 'REXON | ISO Tank Container Spare Parts & Industrial Chemicals';
-  }, [normalizedPath]);
 
   // Synchronize scroll position and same-page section anchors cleanly
   useEffect(() => {
@@ -103,12 +136,17 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const openQuoteModal = (category = '') => {
-    setModalState({ isOpen: true, category, mode: 'quote' });
+  const openQuoteModal = (category = '', productName = '') => {
+    setModalState({ isOpen: true, category, productName, mode: 'quote' });
   };
 
   const openContactModal = () => {
-    setModalState({ isOpen: true, category: '', mode: 'contact' });
+    setModalState({
+      isOpen: true,
+      category: '',
+      productName: '',
+      mode: 'contact',
+    });
   };
 
   const closeModal = () => {
@@ -166,8 +204,18 @@ export default function App() {
                 path="/products"
                 element={
                   <ProductsPage
-                    onRequestQuote={(categoryTitle) =>
-                      openQuoteModal(categoryTitle)
+                    onRequestQuote={(categoryTitle, productName) =>
+                      openQuoteModal(categoryTitle, productName)
+                    }
+                  />
+                }
+              />
+              <Route
+                path="/products/:categoryId"
+                element={
+                  <ProductsPage
+                    onRequestQuote={(categoryTitle, productName) =>
+                      openQuoteModal(categoryTitle, productName)
                     }
                   />
                 }
@@ -175,6 +223,30 @@ export default function App() {
               <Route
                 path="/products/*"
                 element={<Navigate to="/products" replace />}
+              />
+              <Route
+                path="/product/:slug"
+                element={
+                  <ProductDetailPage
+                    onRequestQuote={(categoryTitle, productName) =>
+                      openQuoteModal(categoryTitle, productName)
+                    }
+                  />
+                }
+              />
+              <Route
+                path="/services"
+                element={
+                  <ServicesPage
+                    onRequestQuote={(categoryTitle, productName) =>
+                      openQuoteModal(categoryTitle, productName)
+                    }
+                  />
+                }
+              />
+              <Route
+                path="/service"
+                element={<Navigate to="/services" replace />}
               />
               <Route
                 path="/material"
@@ -220,6 +292,7 @@ export default function App() {
         <QuoteModal
           isOpen={modalState.isOpen}
           initialCategory={modalState.category}
+          initialProductName={modalState.productName}
           mode={modalState.mode}
           onClose={closeModal}
         />

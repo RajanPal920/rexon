@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -201,8 +202,7 @@ export default function HeroSlider({ onRequestQuote }) {
 
                 {/* Staggered Primary & Secondary CTA Buttons */}
                 <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
-                  <motion.a
-                    href="#products"
+                  <motion.div
                     initial={{ opacity: 0, y: 12 }}
                     animate={{
                       opacity: 1,
@@ -217,11 +217,15 @@ export default function HeroSlider({ onRequestQuote }) {
                       opacity: 0,
                       transition: { duration: 0.16, delay: 0 },
                     }}
-                    className="group inline-flex items-center justify-center gap-2.5 px-7 xl:px-8 py-4 rounded-full bg-[#073B8C] hover:bg-[#052459] text-white text-base sm:text-[17px] font-bold uppercase tracking-[0.04em] transition-all duration-200 shadow-[0_8px_22px_rgba(7,59,140,0.20)] hover:-translate-y-0.5 min-h-[52px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#073B8C] focus-visible:ring-offset-2"
                   >
-                    <span>Explore Products</span>
-                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </motion.a>
+                    <Link
+                      to="/products"
+                      className="group inline-flex items-center justify-center gap-2.5 px-7 xl:px-8 py-4 rounded-full bg-[#073B8C] hover:bg-[#052459] text-white text-base sm:text-[17px] font-bold uppercase tracking-[0.04em] transition-all duration-200 shadow-[0_8px_22px_rgba(7,59,140,0.20)] hover:-translate-y-0.5 min-h-[52px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#073B8C] focus-visible:ring-offset-2"
+                    >
+                      <span>Explore Products</span>
+                      <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </motion.div>
 
                   <motion.button
                     type="button"

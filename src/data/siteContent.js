@@ -9,6 +9,8 @@ import catValvesImg from '../assets/images/cat-valves.jpg';
 import catSiphonImg from '../assets/images/cat-siphon.jpg';
 import catGaugesImg from '../assets/images/cat-gauges.jpg';
 import catChemicalsImg from '../assets/images/cat-chemicals.jpg';
+import catPrvImg from '../assets/images/cat-prv.webp';
+import catRuptureDisksImg from '../assets/images/cat-rupture-disks.webp';
 
 import collageIsoTankImg from '../assets/images/collage-iso-tank.jpg';
 import collageComponentsImg from '../assets/images/collage-components.jpg';
@@ -45,7 +47,7 @@ export const NAV_LINKS = [
   { label: 'Home', to: '/', type: 'route' },
   { label: 'About Us', to: '/about', type: 'route' },
   { label: 'Products', to: '/products', type: 'route' },
-  { label: 'Material', to: '/material', type: 'route' },
+  { label: 'Services', to: '/services', type: 'route' },
   { label: 'Certificates', to: '/certificates', type: 'route' },
   { label: 'Contact Us', to: '/contact', type: 'route' },
 ];
@@ -133,6 +135,7 @@ export const PRODUCTS_SECTION = {
   items: [
     {
       id: 'gaskets-seals',
+      slug: 'gaskets-sealing-products-suppliers-in-mumbai',
       code: 'CAT 01',
       title: 'Gaskets & Sealing Products',
       shortDescription:
@@ -150,6 +153,7 @@ export const PRODUCTS_SECTION = {
     },
     {
       id: 'flanges-fittings',
+      slug: 'flanges-fittings-connections-suppliers-in-mumbai',
       code: 'CAT 02',
       title: 'Flanges, Fittings & Connections',
       shortDescription:
@@ -166,6 +170,7 @@ export const PRODUCTS_SECTION = {
     },
     {
       id: 'valves-parts',
+      slug: 'valves-associated-parts-suppliers-in-mumbai',
       code: 'CAT 03',
       title: 'Valves & Associated Parts',
       shortDescription:
@@ -182,6 +187,7 @@ export const PRODUCTS_SECTION = {
     },
     {
       id: 'siphon-tubes',
+      slug: 'siphon-tubes-internal-components-suppliers-in-mumbai',
       code: 'CAT 04',
       title: 'Siphon Tubes & Internal Components',
       shortDescription:
@@ -196,6 +202,7 @@ export const PRODUCTS_SECTION = {
     },
     {
       id: 'instruments-gauges',
+      slug: 'instruments-gauges-suppliers-in-mumbai',
       code: 'CAT 05',
       title: 'Instruments & Gauges',
       shortDescription:
@@ -211,6 +218,7 @@ export const PRODUCTS_SECTION = {
     },
     {
       id: 'cleaning-chemicals',
+      slug: 'industrial-tank-cleaning-chemicals-suppliers-in-mumbai',
       code: 'CAT 06',
       title: 'Industrial & Tank Cleaning Chemicals',
       shortDescription:
@@ -222,6 +230,40 @@ export const PRODUCTS_SECTION = {
         'Degreasing and residue-removal products',
         'Specialty cleaning formulations',
         'Cargo-specific cleaning products (subject to compatibility and SDS review)',
+      ],
+    },
+    {
+      id: 'prv-valves',
+      slug: 'pressure-relief-valve-suppliers-in-mumbai',
+      code: 'CAT 07',
+      title: 'PRV (Pressure Relief Valve)',
+      shortDescription:
+        'Stainless steel spring-loaded pressure and vacuum relief valves, relief assemblies, flame arrestor gauze options, and maintenance kits for ISO tank containers.',
+      image: catPrvImg,
+      imageAlt:
+        'Brushed 316 stainless steel ISO tank spring-loaded Pressure Relief Valve (PRV)',
+      subcategories: [
+        'Spring-loaded pressure & vacuum relief valves',
+        'Super-maxi / standard tank relief assemblies',
+        'Flame arrestor gauze & protective accessories',
+        'Relief valve springs, seals & service repair kits',
+      ],
+    },
+    {
+      id: 'rupture-disks',
+      slug: 'rupture-disks-suppliers-in-mumbai',
+      code: 'CAT 08',
+      title: 'Rupture Disks',
+      shortDescription:
+        'Metallic bursting discs, machined mounting holders, and PTFE / elastomeric sealing gaskets engineered for ISO tank container overpressure protection.',
+      image: catRuptureDisksImg,
+      imageAlt:
+        'Stainless steel scored Rupture Disks with PTFE sealing gasket and holder flange',
+      subcategories: [
+        'Metallic bursting / rupture discs',
+        'Pre-assembled rupture discs with PTFE gaskets',
+        'Disc mounting holders & telltale accessories',
+        'Replacement gaskets & seals for PRV combinations',
       ],
     },
   ],
@@ -379,20 +421,35 @@ export const CTA_DATA = {
 };
 
 export const CONTACT_PLACEHOLDERS = {
-  address: 'Business Address (Pending final confirmation)',
-  phone: 'Phone Number (Pending final confirmation)',
-  email: 'Enquiry Email (Pending final confirmation)',
-  whatsapp: 'WhatsApp Number (Pending final confirmation)',
+  address:
+    'Shop No 2, Ground floor, Sudarshan Villa, Plot No A-60, Sector 13, Near Maharashtra school, Kalamboli, Navi Mumbai, Raigad, Maharashtra - 410218',
+  phone: '8369898158',
+  phoneHref: 'tel:8369898158',
+  salesEmail: 'Sales@rexonglobal.in',
+  salesEmailHref: 'mailto:Sales@rexonglobal.in',
+  managementEmail: 'Management@rexonglobal.in',
+  managementEmailHref: 'mailto:Management@rexonglobal.in',
+  email: 'Sales@rexonglobal.in • Management@rexonglobal.in',
+  whatsapp: '8369898158',
+};
+
+export const MAP_LOCATION = {
+  address: CONTACT_PLACEHOLDERS.address,
+  embedUrl:
+    'https://maps.google.com/maps?q=Sudarshan+Villa+Plot+No+A-60+Sector+13+Kalamboli+Navi+Mumbai+Maharashtra+410218&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  openUrl:
+    'https://www.google.com/maps/search/?api=1&query=Shop+No+2+Ground+floor+Sudarshan+Villa+Plot+No+A-60+Sector+13+Kalamboli+Navi+Mumbai+Maharashtra+410218',
 };
 
 export const QUICK_CONTACT_CHANNELS = {
-  phoneHref: '',
-  phoneDisplay: CONTACT_PLACEHOLDERS.phone,
-  whatsappHref: '',
-  whatsappDisplay: CONTACT_PLACEHOLDERS.whatsapp,
+  phoneHref: 'tel:8369898158',
+  phoneDisplay: '8369898158',
+  whatsappHref:
+    'https://wa.me/918369898158?text=Hello%20REXON%20Team%2C%20I%20would%20like%20to%20enquire%20about%20ISO%20tank%20container%20spare%20parts%20or%20industrial%20chemicals.',
+  whatsappDisplay: '8369898158',
 };
 
 export const FOOTER_PRODUCTS = PRODUCTS_SECTION.items.map((item) => ({
   label: item.title,
-  to: `/products?category=${item.id}`,
+  to: `/product/${item.slug}`,
 }));

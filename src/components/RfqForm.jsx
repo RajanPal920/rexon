@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Paperclip, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Mail, Paperclip, Send } from 'lucide-react';
 import { PRODUCTS_SECTION } from '../data/siteContent';
 import { submitRFQ } from '../services/enquiryService';
 
@@ -10,13 +10,16 @@ export const RFQ_CATEGORY_OPTIONS = [
   'Other ISO Tank Spares / Custom Item',
 ];
 
-const createInitialState = (initialCategory = '') => ({
+const createInitialState = (
+  initialCategory = '',
+  initialProductName = ''
+) => ({
   contactName: '',
   companyName: '',
   email: '',
   phoneOrWhatsapp: '',
   productCategory: initialCategory || RFQ_CATEGORY_OPTIONS[0],
-  productName: '',
+  productName: initialProductName || '',
   partNumberOrModel: '',
   specification: '',
   quantityAndUnit: '',
@@ -46,12 +49,16 @@ export function validateRfqForm(data) {
 
 export default function RfqForm({
   initialCategory = '',
+  initialProductName = '',
   idPrefix = 'rfq',
+  sourceLabel = 'website',
   resetKey = 0,
   onCancel,
   submitLabel = 'Submit Enquiry',
 }) {
-  const [form, setForm] = useState(() => createInitialState(initialCategory));
+  const [form, setForm] = useState(() =>
+    createInitialState(initialCategory, initialProductName)
+  );
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -64,8 +71,9 @@ export default function RfqForm({
     setForm((prev) => ({
       ...prev,
       productCategory: initialCategory || RFQ_CATEGORY_OPTIONS[0],
+      productName: initialProductName || '',
     }));
-  }, [initialCategory, resetKey]);
+  }, [initialCategory, initialProductName, resetKey]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -95,10 +103,13 @@ export default function RfqForm({
 
     setSubmitting(true);
     try {
-      const response = await submitRFQ(form);
+      const response = await submitRFQ({ ...form, sourcePage: sourceLabel });
       setResult(response);
+      if (response.mailtoUrl && typeof window !== 'undefined') {
+        window.location.href = response.mailtoUrl;
+      }
     } catch {
-      setSubmitError('Unable to validate RFQ right now. Please try again.');
+      setSubmitError('Unable to prepare email enquiry right now. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -121,12 +132,16 @@ export default function RfqForm({
           <CheckCircle2 className="w-6 h-6 text-[#20B34B] shrink-0 mt-0.5" />
           <div>
             <h4 className="text-base font-bold text-[#073B8C]">
-              RFQ Validated (Integration-Ready Preview)
+              Enquiry Prepared for {result.recipientEmail}
             </h4>
             <p className="mt-1.5 text-sm text-[#4A5B70] leading-relaxed">
               {result.message}
             </p>
             <div className="mt-4 bg-white rounded-xl border border-[#DCE4EF] p-4 text-xs text-[#4A5B70] space-y-1">
+              <div>
+                <strong className="text-[#073B8C]">To:</strong>{' '}
+                {result.recipientEmail}
+              </div>
               <div>
                 <strong className="text-[#073B8C]">Contact:</strong>{' '}
                 {result.payload.contactName} ({result.payload.companyName})
@@ -141,10 +156,19 @@ export default function RfqForm({
               </div>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href={result.mailtoUrl}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#16865B] hover:bg-[#126947] text-white text-sm font-bold transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Open Email App ({result.recipientEmail})</span>
+              </a>
               <button
                 type="button"
                 onClick={() => {
-                  setForm(createInitialState(initialCategory));
+                  setForm(
+                    createInitialState(initialCategory, initialProductName)
+                  );
                   setResult(null);
                 }}
                 className="px-5 py-2.5 rounded-full bg-[#073B8C] hover:bg-[#0D7A8A] text-white text-sm font-bold cursor-pointer"
@@ -453,12 +477,12 @@ export default function RfqForm({
           disabled={submitting}
           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0D7A8A] hover:bg-[#096573] disabled:opacity-65 text-white text-sm font-bold transition-colors cursor-pointer"
         >
-          <span>{submitting ? 'Validating RFQ...' : submitLabel}</span>
+          <span>{submitting ? 'Preparing Email...' : submitLabel}</span>
           <Send className="w-4 h-4" />
         </button>
 
         <span className="text-xs text-[#64748B]">
-          Integration-ready RFQ (connect live email routing before launch)
+          Opens your email app addressed directly to Sales@rexonglobal.in
         </span>
       </div>
     </form>

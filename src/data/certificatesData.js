@@ -1,6 +1,6 @@
 /**
  * Verified GST Registration Certificate metadata sourced verbatim
- * from the uploaded Form GST REG-06 document (3 pages).
+ * from Page 1 of the uploaded Form GST REG-06 document.
  */
 export const CERTIFICATES_PAGE_DATA = {
   breadcrumbLabel: 'Certificates',
@@ -15,13 +15,8 @@ export const CERTIFICATES_PAGE_DATA = {
     sectionHeading: 'GST REGISTRATION CERTIFICATE',
     formTitle: 'Government of India — Form GST REG-06 [See Rule 10(1)]',
     shortDescription:
-      'Official system-generated, digitally signed Goods and Services Tax Registration Certificate displaying verified registration details, principal place of business, and statutory annexures.',
-    totalPages: 3,
-    pageLabels: [
-      { pageNumber: 1, label: 'Page 1 — Form GST REG-06 (Registration Certificate)' },
-      { pageNumber: 2, label: 'Page 2 — Annexure A (Additional Places of Business)' },
-      { pageNumber: 3, label: 'Page 3 — Annexure B (Directors & Managerial Persons)' },
-    ],
+      'Official system-generated, digitally signed Goods and Services Tax Registration Certificate displaying verified registration details and principal place of business.',
+    previewLabel: 'Form GST REG-06 — Registration Certificate (Page 1)',
     visibleDetails: [
       {
         label: 'Registration Number (GSTIN)',
@@ -58,8 +53,7 @@ export const CERTIFICATES_PAGE_DATA = {
           'Shop No 2, Ground floor, Sudarshan Villa, Plot No A-60, Sector 13, Near Maharashtra school, Kalamboli, Navi Mumbai, Raigad, Maharashtra - 410218',
       },
     ],
-    directorsNote: '3 Directors listed in Annexure B (State of Residence: Maharashtra)',
     footnote:
-      'System generated digitally signed Registration Certificate issued on 18/04/2025 (Page 1, Annexure A & Annexure B).',
+      'System generated digitally signed Registration Certificate issued on 18/04/2025 by the jurisdictional authority.',
   },
 };

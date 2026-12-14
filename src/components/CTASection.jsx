@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight, Mail } from 'lucide-react';
 import { CTA_DATA } from '../data/siteContent';
 import { SectionReveal } from './Reveal';
 
-export default function CTASection({ onRequestQuote, onContactClick }) {
+export default function CTASection({ onRequestQuote }) {
   return (
     <section id="cta" className="py-20 sm:py-24 bg-[#073B8C]">
       <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -42,14 +43,13 @@ export default function CTASection({ onRequestQuote, onContactClick }) {
                     <ArrowRight className="w-5 h-5" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={onContactClick}
-                    className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white hover:bg-[#F5F7FA] border-2 border-[#073B8C] text-[#073B8C] text-base sm:text-[17px] font-bold uppercase tracking-[0.04em] transition-colors duration-200 cursor-pointer min-h-[54px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#073B8C] focus-visible:ring-offset-2"
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white hover:bg-[#F5F7FA] border-2 border-[#073B8C] text-[#073B8C] text-base sm:text-[17px] font-bold uppercase tracking-[0.04em] transition-colors duration-200 min-h-[54px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#073B8C] focus-visible:ring-offset-2"
                   >
                     <Mail className="w-5 h-5" />
                     <span>Contact Us</span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>

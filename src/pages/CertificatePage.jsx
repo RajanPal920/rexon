@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ChevronLeft,
   ChevronRight,
   Download,
   ExternalLink,
@@ -17,39 +16,18 @@ import { CERTIFICATES_PAGE_DATA } from '../data/certificatesData';
 
 export default function CertificatePage({ onRequestQuote }) {
   const { gstCertificate } = CERTIFICATES_PAGE_DATA;
-  const [lightboxState, setLightboxState] = useState(null);
+  const [lightboxPage, setLightboxPage] = useState(null);
 
   useEffect(() => {
-    if (!lightboxState) return undefined;
+    if (!lightboxPage) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        setLightboxState(null);
-      } else if (e.key === 'ArrowRight') {
-        setLightboxState((prev) => {
-          if (!prev) return null;
-          const nextIdx = (prev.index + 1) % prev.pages.length;
-          return { ...prev, index: nextIdx };
-        });
-      } else if (e.key === 'ArrowLeft') {
-        setLightboxState((prev) => {
-          if (!prev) return null;
-          const prevIdx =
-            (prev.index - 1 + prev.pages.length) % prev.pages.length;
-          return { ...prev, index: prevIdx };
-        });
+        setLightboxPage(null);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxState]);
-
-  const handleOpenPageLightbox = (page, allPages) => {
-    const idx = allPages.findIndex((p) => p.pageNumber === page.pageNumber);
-    setLightboxState({
-      pages: allPages,
-      index: idx >= 0 ? idx : 0,
-    });
-  };
+  }, [lightboxPage]);
 
   return (
     <div className="bg-white text-[#142238]">
@@ -151,11 +129,11 @@ export default function CertificatePage({ onRequestQuote }) {
         </div>
       </section>
 
-      {/* B, C, D. GST REGISTRATION CERTIFICATE SHOWCASE */}
+      {/* B, C, D. GST REGISTRATION CERTIFICATE SHOWCASE (FIRST PAGE PREVIEW ONLY) */}
       <section className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFD]">
         <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Primary Column: Full Original 3-Page GST Certificate Card */}
+            {/* Primary Column: First Page of Uploaded GST Certificate Card */}
             <SectionReveal className="lg:col-span-8">
               <div className="rounded-2xl bg-white border border-[#DCE5F0] shadow-[0_18px_46px_rgba(18,59,104,0.08)] overflow-hidden">
                 {/* Navy & Green Brand Top Strip */}
@@ -204,18 +182,18 @@ export default function CertificatePage({ onRequestQuote }) {
                   </div>
                 </div>
 
-                {/* Clean Full 3-Page Uncropped Original Document Preview */}
+                {/* First Page Only — Uncropped Original Document Preview */}
                 <div className="p-4 sm:p-6 lg:p-8 bg-[#F4F8FC]">
                   <GstPdfPreview
                     pdfUrl={gstCertificate.pdfUrl}
-                    pageLabels={gstCertificate.pageLabels}
-                    onSelectPageFullView={handleOpenPageLightbox}
+                    previewLabel={gstCertificate.previewLabel}
+                    onSelectPageFullView={setLightboxPage}
                   />
                 </div>
               </div>
             </SectionReveal>
 
-            {/* Right Column: Only Verified Details Visible on Uploaded GST Certificate */}
+            {/* Right Column: Verified Details Visible on Page 1 */}
             <SectionReveal delay={0.08} className="lg:col-span-4 lg:sticky lg:top-28">
               <div className="rounded-2xl bg-white border border-[#DCE5F0] shadow-[0_14px_38px_rgba(18,59,104,0.07)] overflow-hidden">
                 <div className="bg-[#052459] px-6 py-5 text-white border-b-4 border-[#16865B]">
@@ -248,14 +226,11 @@ export default function CertificatePage({ onRequestQuote }) {
                 </div>
 
                 <div className="px-6 py-5 bg-[#F4F8FC] border-t border-[#DCE5F0] space-y-4">
-                  <p className="text-xs sm:text-[13px] font-semibold text-[#3D4E65] leading-relaxed">
-                    {gstCertificate.directorsNote}
-                  </p>
-                  <p className="text-xs text-[#54657C] leading-relaxed">
+                  <p className="text-xs text-[#54657C] leading-relaxed font-medium">
                     {gstCertificate.footnote}
                   </p>
 
-                  <div className="pt-2 flex flex-col gap-2.5">
+                  <div className="pt-1 flex flex-col gap-2.5">
                     <a
                       href={gstCertificate.pdfUrl}
                       download={gstCertificate.downloadFilename}
@@ -279,19 +254,19 @@ export default function CertificatePage({ onRequestQuote }) {
         </div>
       </section>
 
-      {/* Full-Size Page Inspector Lightbox */}
+      {/* Full-Size First-Page Inspector Lightbox */}
       <AnimatePresence>
-        {lightboxState && (
+        {lightboxPage && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onClick={() => setLightboxState(null)}
+            onClick={() => setLightboxPage(null)}
             className="fixed inset-0 z-[80] bg-[#041634]/85 backdrop-blur-xs flex flex-col p-3 sm:p-6"
             role="dialog"
             aria-modal="true"
-            aria-label="Full-size GST Certificate page preview"
+            aria-label="Full-size GST Certificate preview"
           >
             {/* Top Toolbar */}
             <div
@@ -299,7 +274,7 @@ export default function CertificatePage({ onRequestQuote }) {
               onClick={(e) => e.stopPropagation()}
             >
               <span className="text-sm sm:text-base font-bold truncate">
-                {lightboxState.pages[lightboxState.index].label}
+                {lightboxPage.label}
               </span>
 
               <div className="flex items-center gap-2.5">
@@ -322,7 +297,7 @@ export default function CertificatePage({ onRequestQuote }) {
                 </a>
                 <button
                   type="button"
-                  onClick={() => setLightboxState(null)}
+                  onClick={() => setLightboxPage(null)}
                   aria-label="Close full-size certificate view"
                   className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer"
                 >
@@ -331,54 +306,18 @@ export default function CertificatePage({ onRequestQuote }) {
               </div>
             </div>
 
-            {/* Scrollable Full-Width Page Canvas */}
+            {/* Scrollable Full-Width First Page Canvas */}
             <div
               className="flex-1 overflow-auto bg-[#0C2147] rounded-b-2xl p-4 sm:p-8 flex flex-col items-center"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-full max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden">
                 <img
-                  src={lightboxState.pages[lightboxState.index].dataUrl}
-                  alt={lightboxState.pages[lightboxState.index].label}
+                  src={lightboxPage.dataUrl}
+                  alt={lightboxPage.label}
                   className="w-full h-auto block select-none"
                 />
               </div>
-
-              {lightboxState.pages.length > 1 && (
-                <div className="mt-5 flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxState((prev) => ({
-                        ...prev,
-                        index:
-                          (prev.index - 1 + prev.pages.length) %
-                          prev.pages.length,
-                      }))
-                    }
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#052459] text-xs font-bold uppercase cursor-pointer hover:bg-[#EAF6EF]"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    <span>Previous Page</span>
-                  </button>
-                  <span className="text-xs sm:text-sm font-bold text-white tabular-nums">
-                    Page {lightboxState.index + 1} of {lightboxState.pages.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxState((prev) => ({
-                        ...prev,
-                        index: (prev.index + 1) % prev.pages.length,
-                      }))
-                    }
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#052459] text-xs font-bold uppercase cursor-pointer hover:bg-[#EAF6EF]"
-                  >
-                    <span>Next Page</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
             </div>
           </motion.div>
         )}

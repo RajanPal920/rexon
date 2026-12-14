@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  CheckCircle2,
   CircleDot,
   Cog,
   Cylinder,
+  Disc,
   FlaskConical,
   Gauge,
+  ShieldAlert,
   SlidersHorizontal,
-  X,
 } from 'lucide-react';
 import heroIsoTerminalImg from '../assets/images/hero-iso-terminal.jpg';
 import { PRODUCTS_SECTION } from '../data/siteContent';
@@ -26,24 +26,11 @@ const CATEGORY_ICONS = {
   'siphon-tubes': Cylinder,
   'instruments-gauges': Gauge,
   'cleaning-chemicals': FlaskConical,
+  'prv-valves': ShieldAlert,
+  'rupture-disks': Disc,
 };
 
-export default function ProductsSection({ onEnquireProduct }) {
-  const [selectedCategory, setSelectedCategory] = useState(null);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') setSelectedCategory(null);
-    };
-    if (selectedCategory) window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [selectedCategory]);
-
-  const handleRequestCategoryQuote = (category) => {
-    setSelectedCategory(null);
-    onEnquireProduct(category.title);
-  };
-
+export default function ProductsSection() {
   return (
     <section
       id="products"
@@ -118,17 +105,22 @@ export default function ProductsSection({ onEnquireProduct }) {
           />
         </motion.div>
 
-        {/* Exactly Six Product Cards: 3x2 Desktop, 2 Tablet, 1 Mobile */}
+        {/* Homepage Showcase: Exactly Six Main Product Cards (3x2 Desktop Grid) */}
         <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-          {PRODUCTS_SECTION.items.map((product, idx) => {
+          {PRODUCTS_SECTION.items.slice(0, 6).map((product, idx) => {
             const isGreen = idx % 2 === 0;
             const CategoryIcon = CATEGORY_ICONS[product.id] || CircleDot;
+            const detailPath = `/product/${product.slug}`;
 
             return (
               <StaggerItem key={product.id}>
                 <article className="group h-full flex flex-col bg-white rounded-[14px] border border-[#DCE5F0] overflow-hidden shadow-[0_6px_22px_rgba(18,59,104,0.06)] hover:shadow-[0_20px_44px_rgba(18,59,104,0.13)] hover:-translate-y-1 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
                   {/* A. Top Product Image (~55% Card Height) + B. Diagonal Upper-Left Accent */}
-                  <div className="relative h-[220px] sm:h-[235px] xl:h-[245px] w-full overflow-hidden bg-[#F4F7FB]">
+                  <Link
+                    to={detailPath}
+                    aria-label={product.title}
+                    className="relative h-[220px] sm:h-[235px] xl:h-[245px] w-full overflow-hidden bg-[#F4F7FB] block"
+                  >
                     <img
                       src={product.image}
                       alt={product.imageAlt}
@@ -146,7 +138,7 @@ export default function ProductsSection({ onEnquireProduct }) {
                       }}
                       aria-hidden="true"
                     />
-                  </div>
+                  </Link>
 
                   {/* White Product Information Content Area */}
                   <div className="relative px-6 pb-6 pt-0 flex flex-col flex-1 bg-white">
@@ -164,19 +156,23 @@ export default function ProductsSection({ onEnquireProduct }) {
 
                     {/* D. Product Name & Short Concise Description */}
                     <h3 className="mt-4 text-[19px] sm:text-[21px] font-bold text-[#123B68] leading-snug uppercase">
-                      {product.title}
+                      <Link
+                        to={detailPath}
+                        className="hover:text-[#16865B] transition-colors"
+                      >
+                        {product.title}
+                      </Link>
                     </h3>
 
                     <p className="mt-2.5 text-[14.5px] sm:text-[15.5px] text-[#4A5568] leading-[1.55] font-medium line-clamp-2 flex-1">
                       {product.shortDescription}
                     </p>
 
-                    {/* E. Alternating Capsule/Pill Explore Products CTA Button */}
+                    {/* E. Alternating Capsule/Pill Explore Products CTA Link */}
                     <div className="mt-5 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedCategory(product)}
-                        className={`group/btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm sm:text-[15px] font-bold uppercase tracking-[0.03em] text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer shadow-xs min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                      <Link
+                        to={detailPath}
+                        className={`group/btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm sm:text-[15px] font-bold uppercase tracking-[0.03em] text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-xs min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                           isGreen
                             ? 'bg-[#16865B] hover:bg-[#123B68] focus-visible:ring-[#16865B]'
                             : 'bg-[#123B68] hover:bg-[#16865B] focus-visible:ring-[#123B68]'
@@ -184,7 +180,7 @@ export default function ProductsSection({ onEnquireProduct }) {
                       >
                         <span>Explore Products</span>
                         <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                      </button>
+                      </Link>
                     </div>
                   </div>
 
@@ -200,97 +196,18 @@ export default function ProductsSection({ onEnquireProduct }) {
             );
           })}
         </StaggerGrid>
-      </div>
 
-      {/* Category Sub-Items Modal */}
-      <AnimatePresence>
-        {selectedCategory && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#123B68]/65 backdrop-blur-xs"
-            onClick={() => setSelectedCategory(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="category-modal-title"
+        {/* Below-Grid View All Products CTA -> Navigates to /products */}
+        <div className="mt-12 sm:mt-14 text-center">
+          <Link
+            to="/products"
+            className="group/all inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-sm sm:text-base font-bold uppercase tracking-[0.05em] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-[0_10px_28px_rgba(18,59,104,0.18)] hover:-translate-y-0.5 min-h-[54px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#123B68] focus-visible:ring-offset-2"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: INDUSTRIAL_EASE }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl border border-[#DCE5F0] shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedCategory(null)}
-                aria-label="Close category overview"
-                className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white hover:bg-[#EAF2FA] text-[#123B68] border border-[#DCE5F0] shadow-sm cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="aspect-[16/8] w-full overflow-hidden bg-[#EEF3F8]">
-                <img
-                  src={selectedCategory.image}
-                  alt={selectedCategory.imageAlt}
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-
-              <div className="p-6 sm:p-8">
-                <h3
-                  id="category-modal-title"
-                  className="text-2xl sm:text-3xl font-bold text-[#123B68]"
-                >
-                  {selectedCategory.title}
-                </h3>
-                <p className="mt-3 text-base sm:text-[17px] text-[#3D4E65] leading-relaxed font-medium">
-                  {selectedCategory.shortDescription}
-                </p>
-
-                <div className="mt-6 pt-5 border-t border-[#E6EEF6]">
-                  <h4 className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#123B68] mb-3.5">
-                    Included Product Lines
-                  </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {selectedCategory.subcategories.map((sub) => (
-                      <li
-                        key={sub}
-                        className="flex items-start gap-2.5 text-sm sm:text-[15px] text-[#142238] font-medium"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#16865B] shrink-0 mt-1" />
-                        <span>{sub}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() => handleRequestCategoryQuote(selectedCategory)}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-sm sm:text-[15px] font-semibold transition-colors cursor-pointer"
-                  >
-                    <span>Request a Quote</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCategory(null)}
-                    className="px-6 py-3.5 rounded-full border border-[#DCE5F0] text-[#123B68] hover:bg-[#EAF2FA] text-sm sm:text-[15px] font-semibold transition-colors cursor-pointer"
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <span>View All Products</span>
+            <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover/all:translate-x-1" />
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

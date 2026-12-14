@@ -39,38 +39,26 @@ const COMMITMENT_ICONS = [
   ShieldCheck,
 ];
 
-function MaskImageReveal({
+function StoryImageFrame({
   src,
   alt,
+  width,
+  height,
   className = '',
   imgClassName = '',
-  delay = 0,
 }) {
   return (
-    <motion.div
-      initial={{
-        opacity: 0.4,
-        clipPath: 'polygon(0% 0%, 8% 0%, 0% 100%, 0% 100%)',
-      }}
-      whileInView={{
-        opacity: 1,
-        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-      }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.85, delay, ease: INDUSTRIAL_EASE }}
-      className={`overflow-hidden ${className}`}
-    >
-      <motion.img
+    <div className={`w-full h-full overflow-hidden bg-[#EEF3F8] ${className}`}>
+      <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading="lazy"
-        initial={{ scale: 1.08 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.18 }}
-        transition={{ duration: 1.0, delay, ease: INDUSTRIAL_EASE }}
-        className={`w-full h-full object-cover object-center ${imgClassName}`}
+        decoding="async"
+        className={`w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName}`}
       />
-    </motion.div>
+    </div>
   );
 }
 
@@ -293,35 +281,36 @@ export default function AboutUsPage({
             <div className="lg:col-span-7 grid grid-cols-12 gap-4 sm:gap-5 items-stretch">
               <div className="col-span-12">
                 <div className="relative rounded-[24px] overflow-hidden border border-[#DCE5F0] shadow-[0_18px_44px_rgba(18,59,104,0.10)] bg-[#F5F8FC] aspect-[16/9]">
-                  <MaskImageReveal
+                  <StoryImageFrame
                     src={ABOUT_STORY.leadImage.src}
+                    width={ABOUT_STORY.leadImage.width}
+                    height={ABOUT_STORY.leadImage.height}
                     alt={ABOUT_STORY.leadImage.alt}
-                    className="w-full h-full"
-                    imgClassName="hover:scale-105 transition-transform duration-700"
+                    imgClassName="hover:scale-105"
                   />
                 </div>
               </div>
 
               <div className="col-span-12 sm:col-span-6">
-                <div className="h-56 sm:h-64 rounded-[22px] overflow-hidden border border-[#DCE5F0] shadow-[0_12px_30px_rgba(18,59,104,0.08)] bg-[#F5F8FC]">
-                  <MaskImageReveal
+                <div className="aspect-[4/3] sm:h-64 w-full rounded-[22px] overflow-hidden border border-[#DCE5F0] shadow-[0_12px_30px_rgba(18,59,104,0.08)] bg-[#F5F8FC]">
+                  <StoryImageFrame
                     src={ABOUT_STORY.supportTop.src}
+                    width={ABOUT_STORY.supportTop.width}
+                    height={ABOUT_STORY.supportTop.height}
                     alt={ABOUT_STORY.supportTop.alt}
-                    delay={0.1}
-                    className="w-full h-full"
-                    imgClassName="hover:scale-105 transition-transform duration-700"
+                    imgClassName="hover:scale-105"
                   />
                 </div>
               </div>
 
               <div className="col-span-12 sm:col-span-6">
-                <div className="h-56 sm:h-64 rounded-[22px] overflow-hidden border border-[#DCE5F0] shadow-[0_12px_30px_rgba(18,59,104,0.08)] bg-[#F5F8FC]">
-                  <MaskImageReveal
+                <div className="aspect-[4/3] sm:h-64 w-full rounded-[22px] overflow-hidden border border-[#DCE5F0] shadow-[0_12px_30px_rgba(18,59,104,0.08)] bg-[#F5F8FC]">
+                  <StoryImageFrame
                     src={ABOUT_STORY.supportBottom.src}
+                    width={ABOUT_STORY.supportBottom.width}
+                    height={ABOUT_STORY.supportBottom.height}
                     alt={ABOUT_STORY.supportBottom.alt}
-                    delay={0.18}
-                    className="w-full h-full"
-                    imgClassName="hover:scale-105 transition-transform duration-700"
+                    imgClassName="hover:scale-105"
                   />
                 </div>
               </div>
@@ -545,11 +534,12 @@ export default function AboutUsPage({
               >
                 <div className="p-3.5 pb-0">
                   <div className="aspect-[16/10] w-full rounded-[18px] overflow-hidden bg-white">
-                    <MaskImageReveal
+                    <StoryImageFrame
                       src={sector.image}
+                      width={sector.width}
+                      height={sector.height}
                       alt={sector.alt}
-                      className="w-full h-full"
-                      imgClassName="group-hover:scale-105 transition-transform duration-600"
+                      imgClassName="group-hover:scale-105"
                     />
                   </div>
                 </div>
