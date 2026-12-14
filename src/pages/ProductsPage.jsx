@@ -1,25 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronRight,
   CircleDot,
   Cog,
   Cylinder,
   Disc,
   FlaskConical,
   Gauge,
-  Home,
   Package,
   Search,
   ShieldAlert,
   SlidersHorizontal,
 } from 'lucide-react';
-import { INDUSTRIAL_EASE, SectionReveal } from '../components/Reveal';
+import ChevronHeroBanner from '../components/ChevronHeroBanner';
+import { SectionReveal } from '../components/Reveal';
 import { CATEGORY_PRODUCTS_BY_ID } from '../data/productCatalog';
 import { PRODUCTS_SECTION } from '../data/siteContent';
+import indChemicalLogisticsBg from '../assets/images/ind-chemical-logistics.webp';
+import heroProductsSparesImg from '../assets/images/hero-products-spares.webp';
 
 const CATEGORY_ICONS = {
   'gaskets-seals': CircleDot,
@@ -82,67 +82,30 @@ export default function ProductsPage({ onRequestQuote }) {
 
   return (
     <div className="bg-white text-[#142238]">
-      {/* Page Hero */}
-      <section className="relative overflow-hidden bg-[#F4F8FC] border-b border-[#DCE5F0]">
-        <div
-          className="rexon-hero-blueprint absolute inset-0 pointer-events-none opacity-75"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <motion.nav
-            aria-label="Breadcrumb"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: INDUSTRIAL_EASE }}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-[0.12em] uppercase"
-          >
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-[#3D4E65] hover:text-[#123B68] transition-colors"
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8A9BB0]" aria-hidden="true" />
-            <span className="text-[#16865B]" aria-current="page">
-              Products
-            </span>
-          </motion.nav>
-
-          <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div>
-              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#16865B]">
-                <span className="h-[3px] w-7 rounded-full bg-[#16865B]" />
-                <span>{PRODUCTS_SECTION.eyebrow}</span>
-              </div>
-
-              <h1 className="mt-4 text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-[-0.02em] leading-[1.06] uppercase">
-                <span className="text-[#16865B]">OUR </span>
-                <span className="text-[#123B68]">PRODUCTS</span>
-              </h1>
-
-              <p className="mt-4 text-base sm:text-lg lg:text-xl text-[#3D4E65] leading-relaxed font-medium max-w-2xl">
-                {PRODUCTS_SECTION.subtitle}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => onRequestQuote?.('', '')}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-sm sm:text-base font-bold uppercase tracking-wide transition-colors cursor-pointer shadow-sm min-h-[50px]"
-              >
-                <span>Request a Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Page Hero — Exact Reference Chevron Banner Design */}
+      <ChevronHeroBanner
+        breadcrumbLabel="Products"
+        headingAccent="OUR"
+        headingMain="PRODUCTS"
+        description={PRODUCTS_SECTION.subtitle}
+        ctaLabel="Explore Our Products"
+        ctaHref="#products-catalogue"
+        onCtaClick={(e) => {
+          e.preventDefault();
+          document
+            .getElementById('products-catalogue')
+            ?.scrollIntoView({ behavior: 'smooth' });
+        }}
+        bgImage={indChemicalLogisticsBg}
+        heroImage={heroProductsSparesImg}
+        heroImageAlt="Unbranded stainless steel ISO tank butterfly valve, flanges, EPDM and PTFE gaskets, camlock coupling, and industrial pressure gauge"
+        heroImageWidth={1152}
+        heroImageHeight={864}
+        heroImagePosition="object-[36%_center]"
+      />
 
       {/* Interactive Search & Category Filters */}
-      <section className="py-8 bg-white border-b border-[#E6EDF5]">
+      <section id="products-catalogue" className="py-8 bg-white border-b border-[#E6EDF5]">
         <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="relative flex-1 max-w-md">

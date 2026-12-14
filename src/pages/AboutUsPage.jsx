@@ -90,10 +90,10 @@ export default function AboutUsPage({
       {/* 1. ABOUT HERO — ASYMMETRIC EDITORIAL SPLIT WITH PARALLAX */}
       <section
         ref={heroRef}
-        className="relative overflow-hidden bg-[#F7FAFC] border-b border-[#DCE5F0]"
+        className="relative overflow-hidden bg-[#123B68] text-white border-b border-white/15"
       >
         <div
-          className="rexon-hero-blueprint absolute inset-0 lg:w-[55%] pointer-events-none opacity-80"
+          className="rexon-hero-blueprint-dark absolute inset-0 pointer-events-none opacity-85"
           aria-hidden="true"
         />
 
@@ -111,13 +111,13 @@ export default function AboutUsPage({
               <Link
                 to="/"
                 onClick={onNavigateHome}
-                className="inline-flex items-center gap-1.5 text-[#3D4E65] hover:text-[#123B68] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#CFE0F5] hover:text-white transition-colors"
               >
                 <Home className="w-3.5 h-3.5" />
                 <span>Home</span>
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-[#8A9BB0]" aria-hidden="true" />
-              <span className="text-[#16865B]">About Us</span>
+              <ChevronRight className="w-3.5 h-3.5 text-[#7FA1C7]" aria-hidden="true" />
+              <span className="text-[#4ADE80]">About Us</span>
             </motion.nav>
 
             {/* Central Masked Editorial Statement */}
@@ -126,9 +126,9 @@ export default function AboutUsPage({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.06, ease: INDUSTRIAL_EASE }}
-                className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#16865B] mb-4"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#4ADE80] mb-4"
               >
-                <span className="h-[3px] w-7 rounded-full bg-[#16865B]" />
+                <span className="h-[3px] w-7 rounded-full bg-[#20B34B]" />
                 <span>{ABOUT_PAGE_HERO.eyebrow}</span>
               </motion.div>
 
@@ -138,8 +138,8 @@ export default function AboutUsPage({
                     <motion.span
                       className={`block ${
                         i === ABOUT_PAGE_HERO.headlineLines.length - 1
-                          ? 'text-[#16865B]'
-                          : 'text-[#123B68]'
+                          ? 'text-[#4ADE80]'
+                          : 'text-white'
                       }`}
                       initial={{ y: '105%', opacity: 0 }}
                       animate={{ y: '0%', opacity: 1 }}
@@ -163,7 +163,7 @@ export default function AboutUsPage({
                   delay: 0.34,
                   ease: INDUSTRIAL_EASE,
                 }}
-                className="mt-5 text-base sm:text-lg xl:text-[19px] text-[#3D4E65] leading-relaxed font-medium max-w-xl"
+                className="mt-5 text-base sm:text-lg xl:text-[19px] text-[#D4E2F4] leading-relaxed font-medium max-w-xl"
               >
                 {ABOUT_PAGE_HERO.description}
               </motion.p>
@@ -175,9 +175,9 @@ export default function AboutUsPage({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.45 }}
-              className="group inline-flex items-center gap-3 text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-[#123B68] hover:text-[#16865B] transition-colors w-fit"
+              className="group inline-flex items-center gap-3 text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-[#CFE0F5] hover:text-[#4ADE80] transition-colors w-fit"
             >
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#C6D5E6] bg-white group-hover:border-[#16865B] transition-colors">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/25 bg-[#0D2E54] text-white group-hover:border-[#4ADE80] transition-colors">
                 <ArrowDown className="w-4 h-4 animate-bounce" />
               </span>
               <span>Scroll to Explore</span>
@@ -195,7 +195,7 @@ export default function AboutUsPage({
                   clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
                 }}
                 transition={{ duration: 0.9, ease: INDUSTRIAL_EASE }}
-                className="relative w-full h-full min-h-[320px] sm:min-h-[420px] lg:rounded-[28px] overflow-hidden border border-[#DCE5F0] shadow-[0_24px_54px_rgba(18,59,104,0.14)] bg-[#E8EEF6]"
+                className="relative w-full h-full min-h-[320px] sm:min-h-[420px] lg:rounded-[28px] overflow-hidden border border-white/20 shadow-[0_24px_54px_rgba(4,16,38,0.45)] bg-[#0D2E54]"
               >
                 <motion.img
                   src={ABOUT_PAGE_HERO.primaryImage}

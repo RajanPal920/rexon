@@ -146,9 +146,9 @@ export default function ProductDetailPage({ onRequestQuote }) {
   return (
     <div className="bg-white text-[#142238]">
       {/* A. PRODUCT DETAIL HERO */}
-      <section className="relative overflow-hidden bg-[#F4F8FC] border-b border-[#DCE5F0]">
+      <section className="relative overflow-hidden bg-[#123B68] text-white border-b border-white/15">
         <div
-          className="rexon-hero-blueprint absolute inset-0 pointer-events-none opacity-75"
+          className="rexon-hero-blueprint-dark absolute inset-0 pointer-events-none opacity-85"
           aria-hidden="true"
         />
 
@@ -163,34 +163,34 @@ export default function ProductDetailPage({ onRequestQuote }) {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-[#3D4E65] hover:text-[#123B68] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#CFE0F5] hover:text-white transition-colors"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8A9BB0]" aria-hidden="true" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#7FA1C7]" aria-hidden="true" />
             <Link
               to="/products"
-              className="text-[#3D4E65] hover:text-[#123B68] transition-colors"
+              className="text-[#CFE0F5] hover:text-white transition-colors"
             >
               Products
             </Link>
             {product.isSubproduct && parentCategory && (
               <>
                 <ChevronRight
-                  className="w-3.5 h-3.5 text-[#8A9BB0]"
+                  className="w-3.5 h-3.5 text-[#7FA1C7]"
                   aria-hidden="true"
                 />
                 <Link
                   to={`/product/${parentCategory.slug}`}
-                  className="text-[#3D4E65] hover:text-[#123B68] transition-colors"
+                  className="text-[#CFE0F5] hover:text-white transition-colors"
                 >
                   {parentCategory.name}
                 </Link>
               </>
             )}
-            <ChevronRight className="w-3.5 h-3.5 text-[#8A9BB0]" aria-hidden="true" />
-            <span className="text-[#16865B]" aria-current="page">
+            <ChevronRight className="w-3.5 h-3.5 text-[#7FA1C7]" aria-hidden="true" />
+            <span className="text-[#4ADE80]" aria-current="page">
               {product.name}
             </span>
           </motion.nav>
@@ -198,18 +198,18 @@ export default function ProductDetailPage({ onRequestQuote }) {
           {/* Split Layout: Content + Large High-Resolution Product Photograph */}
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#16865B]">
-                <span className="h-[3px] w-7 rounded-full bg-[#16865B]" />
+              <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#4ADE80]">
+                <span className="h-[3px] w-7 rounded-full bg-[#20B34B]" />
                 <span>
                   {product.code} • ISO TANK SUPPLY
                 </span>
               </div>
 
-              <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-[-0.02em] leading-[1.08] text-[#123B68] uppercase">
+              <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-[-0.02em] leading-[1.08] text-white uppercase">
                 {product.name}
               </h1>
 
-              <p className="mt-4 text-base sm:text-lg lg:text-[19px] text-[#3D4E65] leading-relaxed font-medium">
+              <p className="mt-4 text-base sm:text-lg lg:text-[19px] text-[#D4E2F4] leading-relaxed font-medium">
                 {product.shortDescription}
               </p>
 
@@ -222,7 +222,7 @@ export default function ProductDetailPage({ onRequestQuote }) {
                       product.quoteProductName || product.name
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#16865B] hover:bg-[#126947] text-white text-sm sm:text-base font-bold uppercase tracking-wide transition-colors cursor-pointer shadow-sm min-h-[50px]"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#16865B] hover:bg-[#1E9D6B] text-white text-sm sm:text-base font-bold uppercase tracking-wide transition-colors cursor-pointer shadow-sm min-h-[50px]"
                 >
                   <span>Request a Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -230,7 +230,7 @@ export default function ProductDetailPage({ onRequestQuote }) {
 
                 <Link
                   to="/products"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#EAF2FA] border border-[#DCE5F0] text-[#123B68] text-sm sm:text-base font-bold uppercase tracking-wide transition-colors min-h-[50px]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#EAF2FA] border border-white/25 text-[#123B68] text-sm sm:text-base font-bold uppercase tracking-wide transition-colors min-h-[50px]"
                 >
                   <span>Explore More Products</span>
                 </Link>
@@ -239,7 +239,7 @@ export default function ProductDetailPage({ onRequestQuote }) {
 
             {/* Product Gallery Visual Stage */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-white p-2.5 sm:p-3 border border-[#DCE5F0] shadow-[0_18px_46px_rgba(18,59,104,0.10)]">
+              <div className="rounded-2xl bg-white p-2.5 sm:p-3 border border-white/20 shadow-[0_22px_50px_rgba(4,16,38,0.42)]">
                 <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#F4F7FB]">
                   <img
                     src={selectedImage.src}

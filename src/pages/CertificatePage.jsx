@@ -2,17 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ChevronRight,
   Download,
   ExternalLink,
   FileCheck2,
-  Home,
-  ShieldCheck,
   X,
 } from 'lucide-react';
+import ChevronHeroBanner from '../components/ChevronHeroBanner';
 import GstPdfPreview from '../components/GstPdfPreview';
-import { INDUSTRIAL_EASE, SectionReveal } from '../components/Reveal';
 import { CERTIFICATES_PAGE_DATA } from '../data/certificatesData';
+import heroIsoTerminalBg from '../assets/images/hero-iso-terminal.webp';
+import heroCertificateAssuranceImg from '../assets/images/hero-certificate-assurance.webp';
 
 export default function CertificatePage({ onRequestQuote }) {
   const { gstCertificate } = CERTIFICATES_PAGE_DATA;
@@ -31,110 +30,37 @@ export default function CertificatePage({ onRequestQuote }) {
 
   return (
     <div className="bg-white text-[#142238]">
-      {/* A. CERTIFICATE PAGE HERO HEADER */}
-      <section className="relative overflow-hidden bg-[#F4F8FC] border-b border-[#DCE5F0]">
-        <div
-          className="rexon-hero-blueprint absolute inset-0 pointer-events-none opacity-75"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          {/* Breadcrumb: Home / Certificates */}
-          <motion.nav
-            aria-label="Breadcrumb"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: INDUSTRIAL_EASE }}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-[0.12em] uppercase"
-          >
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-[#3D4E65] hover:text-[#123B68] transition-colors"
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8A9BB0]" aria-hidden="true" />
-            <span className="text-[#16865B]" aria-current="page">
-              {CERTIFICATES_PAGE_DATA.breadcrumbLabel}
-            </span>
-          </motion.nav>
-
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-8">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, delay: 0.05, ease: INDUSTRIAL_EASE }}
-                className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#16865B]"
-              >
-                <span className="h-[3px] w-7 rounded-full bg-[#16865B]" />
-                <span>{CERTIFICATES_PAGE_DATA.eyebrow}</span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1, ease: INDUSTRIAL_EASE }}
-                className="mt-4 text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-[-0.02em] leading-[1.06] uppercase"
-              >
-                <span className="text-[#16865B]">
-                  {CERTIFICATES_PAGE_DATA.headingAccent}{' '}
-                </span>
-                <span className="text-[#123B68]">
-                  {CERTIFICATES_PAGE_DATA.headingMain}
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.16, ease: INDUSTRIAL_EASE }}
-                className="mt-4 text-base sm:text-lg lg:text-xl text-[#3D4E65] leading-relaxed font-medium max-w-2xl"
-              >
-                {CERTIFICATES_PAGE_DATA.intro}
-              </motion.p>
-            </div>
-
-            {/* Right Header Document Summary Pill Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2, ease: INDUSTRIAL_EASE }}
-              className="lg:col-span-4"
-            >
-              <div className="rounded-2xl bg-white border border-[#DCE5F0] shadow-[0_10px_28px_rgba(18,59,104,0.08)] p-5 sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#EAF6EF] text-[#16865B] shrink-0">
-                    <ShieldCheck className="w-6 h-6" />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#16865B]">
-                      Official Statutory Record
-                    </span>
-                    <span className="block text-base sm:text-lg font-bold text-[#123B68] truncate">
-                      Form GST REG-06
-                    </span>
-                  </div>
-                </div>
-                <div className="mt-4 pt-3.5 border-t border-[#E6EDF5] flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-[#3D4E65]">
-                  <span>GSTIN</span>
-                  <span className="font-mono font-bold text-[#123B68]">
-                    27AAECO6612K1Z9
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* A. CERTIFICATE PAGE HERO HEADER — Exact Reference Chevron Banner Design */}
+      <ChevronHeroBanner
+        breadcrumbLabel={CERTIFICATES_PAGE_DATA.breadcrumbLabel}
+        headingAccent={CERTIFICATES_PAGE_DATA.headingAccent}
+        headingMain={CERTIFICATES_PAGE_DATA.headingMain}
+        description={CERTIFICATES_PAGE_DATA.intro}
+        ctaLabel="View Certificates"
+        ctaHref="#certificate-showcase"
+        onCtaClick={(e) => {
+          e.preventDefault();
+          document
+            .getElementById('certificate-showcase')
+            ?.scrollIntoView({ behavior: 'smooth' });
+        }}
+        bgImage={heroIsoTerminalBg}
+        heroImage={heroCertificateAssuranceImg}
+        heroImageAlt="Official corporate compliance presentation folder with blank assurance sheet on an executive desk"
+        heroImageWidth={1152}
+        heroImageHeight={864}
+        heroImagePosition="object-center"
+      />
 
       {/* B, C, D. GST REGISTRATION CERTIFICATE SHOWCASE (FIRST PAGE PREVIEW ONLY) */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFD]">
+      <section
+        id="certificate-showcase"
+        className="pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 bg-[#F8FAFD]"
+      >
         <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Primary Column: First Page of Uploaded GST Certificate Card */}
-            <SectionReveal className="lg:col-span-8">
+            {/* Primary Column: First Page of Uploaded GST Certificate Card (always visible on mount) */}
+            <div className="lg:col-span-8">
               <div className="rounded-2xl bg-white border border-[#DCE5F0] shadow-[0_18px_46px_rgba(18,59,104,0.08)] overflow-hidden">
                 {/* Navy & Green Brand Top Strip */}
                 <div className="h-1.5 w-full flex" aria-hidden="true">
@@ -191,10 +117,10 @@ export default function CertificatePage({ onRequestQuote }) {
                   />
                 </div>
               </div>
-            </SectionReveal>
+            </div>
 
-            {/* Right Column: Verified Details Visible on Page 1 */}
-            <SectionReveal delay={0.08} className="lg:col-span-4 lg:sticky lg:top-28">
+            {/* Right Column: Verified Details Visible on Page 1 (always visible on mount) */}
+            <div className="lg:col-span-4 lg:sticky lg:top-28">
               <div className="rounded-2xl bg-white border border-[#DCE5F0] shadow-[0_14px_38px_rgba(18,59,104,0.07)] overflow-hidden">
                 <div className="bg-[#052459] px-6 py-5 text-white border-b-4 border-[#16865B]">
                   <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#6EE7B7]">
@@ -249,7 +175,7 @@ export default function CertificatePage({ onRequestQuote }) {
                   </div>
                 </div>
               </div>
-            </SectionReveal>
+            </div>
           </div>
         </div>
       </section>

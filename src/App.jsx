@@ -124,7 +124,11 @@ export default function App() {
       return () => clearTimeout(timer);
     }
 
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
     return undefined;
   }, [location.pathname, location.hash, location.search]);
 

@@ -28,6 +28,12 @@ export const SERVICES_PAGE_DATA = {
     height: 864,
     imageAlt:
       'Unbranded stainless steel ISO tank containers staged in an intermodal container yard',
+    secondaryImage: heroFittingsValvesImg,
+    secondaryWidth: 1200,
+    secondaryHeight: 800,
+    secondaryAlt:
+      'Machined 316L stainless steel ISO tank butterfly valve and bolted flanges',
+    secondaryCaption: 'VALVES & FLANGE SUPPLY',
   },
   servicesSection: {
     eyebrow: 'HOW REXON SUPPORTS PROCUREMENT',

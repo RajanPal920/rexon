@@ -1,77 +1,50 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Building2,
-  ChevronRight,
   ExternalLink,
   Globe,
-  Home,
   Mail,
   MapPin,
   Phone,
 } from 'lucide-react';
-import { INDUSTRIAL_EASE, SectionReveal } from '../components/Reveal';
+import AboutStyleHero from '../components/AboutStyleHero';
+import { SectionReveal } from '../components/Reveal';
 import RfqForm from '../components/RfqForm';
 import {
   BRAND_IDENTITY,
   CONTACT_PLACEHOLDERS,
   MAP_LOCATION,
 } from '../data/siteContent';
+import heroContactDeskImg from '../assets/images/hero-contact-desk.webp';
+import contactTelephoneDeskImg from '../assets/images/contact-telephone-desk.webp';
 
 export default function ContactPage() {
   return (
     <div className="bg-white text-[#142238]">
-      {/* Page Hero */}
-      <section className="relative overflow-hidden bg-[#F4F8FC] border-b border-[#DCE5F0]">
-        <div
-          className="rexon-hero-blueprint absolute inset-0 pointer-events-none opacity-75"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <motion.nav
-            aria-label="Breadcrumb"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: INDUSTRIAL_EASE }}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-[0.12em] uppercase"
-          >
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-[#3D4E65] hover:text-[#123B68] transition-colors"
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#8A9BB0]" aria-hidden="true" />
-            <span className="text-[#16865B]" aria-current="page">
-              Contact Us
-            </span>
-          </motion.nav>
-
-          <div className="mt-8 max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#16865B]">
-              <span className="h-[3px] w-7 rounded-full bg-[#16865B]" />
-              <span>PROCUREMENT &amp; ENQUIRY DESK</span>
-            </div>
-
-            <h1 className="mt-4 text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-[-0.02em] leading-[1.06] uppercase">
-              <span className="text-[#16865B]">CONTACT </span>
-              <span className="text-[#123B68]">REXON</span>
-            </h1>
-
-            <p className="mt-4 text-base sm:text-lg lg:text-xl text-[#3D4E65] leading-relaxed font-medium">
-              Share your ISO tank spare part specifications, valve or flange
-              references, cleaning chemical needs, or custom sourcing enquiries
-              below.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* Page Hero — Replicated About Us Split & Parallax Animation */}
+      <AboutStyleHero
+        breadcrumbLabel="Contact Us"
+        eyebrow="PROCUREMENT & ENQUIRY DESK"
+        headlineLines={[
+          { text: 'CONTACT', accent: true },
+          { text: 'REXON', accent: false },
+        ]}
+        description="Share your ISO tank spare part specifications, valve or flange references, cleaning chemical needs, or custom sourcing enquiries below."
+        scrollTargetId="contact-direct"
+        primaryImage={heroContactDeskImg}
+        primaryAlt="Indian industrial procurement engineer reviewing stainless steel flange drawings beside unbranded ISO tank containers"
+        primaryWidth={1152}
+        primaryHeight={864}
+        secondaryImage={contactTelephoneDeskImg}
+        secondaryAlt="Unbranded corporate IP desk telephone at the REXON direct quotation desk"
+        secondaryWidth={800}
+        secondaryHeight={600}
+        secondaryCaption="DIRECT QUOTATION DESK"
+      />
 
       {/* Main Content: Registered Office, Official Contact Details & Form */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFD]">
+      <section id="contact-direct" className="py-16 sm:py-20 bg-[#F8FAFD]">
         <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Info Cards */}
