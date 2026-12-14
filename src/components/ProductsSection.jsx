@@ -11,7 +11,7 @@ import {
   ShieldAlert,
   SlidersHorizontal,
 } from 'lucide-react';
-import heroIsoTerminalImg from '../assets/images/hero-iso-terminal.jpg';
+import heroIsoTerminalImg from '../assets/images/hero-iso-terminal.webp';
 import { PRODUCTS_SECTION } from '../data/siteContent';
 import {
   INDUSTRIAL_EASE,

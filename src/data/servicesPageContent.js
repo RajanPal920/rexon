@@ -2,7 +2,7 @@ import indOperatorsYardImg from '../assets/images/ind-operators-yard.webp';
 import aboutStoryComponentsImg from '../assets/images/about-story-components.webp';
 import aboutStoryTankImg from '../assets/images/about-story-tank.webp';
 import catPrvImg from '../assets/images/cat-prv.webp';
-import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.jpg';
+import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.webp';
 import whyGaugeDetailImg from '../assets/images/why-gauge-detail.jpg';
 
 /**
@@ -24,10 +24,10 @@ export const SERVICES_PAGE_DATA = {
     description:
       'Reliable product sourcing and supply support for ISO tank container spare parts, fittings, instruments, and industrial requirements.',
     image: indOperatorsYardImg,
-    width: 1200,
-    height: 900,
+    width: 1152,
+    height: 864,
     imageAlt:
-      'ISO tank containers staged at a commercial intermodal logistics terminal',
+      'Unbranded stainless steel ISO tank containers staged in an intermodal container yard',
   },
   servicesSection: {
     eyebrow: 'HOW REXON SUPPORTS PROCUREMENT',

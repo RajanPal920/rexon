@@ -1,6 +1,6 @@
 import catGasketsImg from '../assets/images/cat-gaskets.jpg';
 import catFlangesImg from '../assets/images/cat-flanges.jpg';
-import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.jpg';
+import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.webp';
 import whyValveDetailImg from '../assets/images/why-valve-detail.jpg';
 
 /**

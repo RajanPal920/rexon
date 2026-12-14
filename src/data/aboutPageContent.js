@@ -1,10 +1,10 @@
-import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.jpg';
-import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.jpg';
+import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.webp';
+import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.webp';
 
 import catGasketsImg from '../assets/images/cat-gaskets.jpg';
 import catFlangesImg from '../assets/images/cat-flanges.jpg';
 import catSiphonImg from '../assets/images/cat-siphon.jpg';
-import catGaugesImg from '../assets/images/cat-gauges.jpg';
+import catGaugesImg from '../assets/images/cat-gauges.webp';
 
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
 
@@ -12,7 +12,7 @@ import aboutStoryTankImg from '../assets/images/about-story-tank.webp';
 import aboutStoryComponentsImg from '../assets/images/about-story-components.webp';
 import aboutStoryOperationsImg from '../assets/images/about-story-operations.webp';
 
-import whyIsoTankImg from '../assets/images/why-iso-tank.jpg';
+import whyIsoTankImg from '../assets/images/why-iso-tank.webp';
 import whyValveDetailImg from '../assets/images/why-valve-detail.jpg';
 import whyGaugeDetailImg from '../assets/images/why-gauge-detail.jpg';
 
@@ -21,7 +21,7 @@ import indOperatorsYardImg from '../assets/images/ind-operators-yard.webp';
 import indShippingPortImg from '../assets/images/ind-shipping-port.webp';
 import indRepairWorkshopImg from '../assets/images/ind-repair-workshop.webp';
 import indChemicalStorageImg from '../assets/images/ind-chemical-storage.webp';
-import ctaTerminalImg from '../assets/images/cta-terminal.jpg';
+import ctaTerminalImg from '../assets/images/cta-terminal.webp';
 
 export const ABOUT_PAGE_HERO = {
   eyebrow: 'ABOUT REXON',
@@ -48,9 +48,9 @@ export const ABOUT_STORY = {
     'Built for procurement teams, fleet managers, and workshop engineers, our sourcing workflow emphasizes part clarity—capturing tank configuration, nominal sizes, elastomers, and valve models cleanly so buyers can source compatible replacement hardware with confidence.',
   leadImage: {
     src: aboutStoryTankImg,
-    width: 1024,
-    height: 708,
-    alt: 'ISO portable tank container staged at depot operations yard',
+    width: 1080,
+    height: 720,
+    alt: 'Unbranded brushed stainless steel ISO portable tank container staged at depot operations yard',
     caption: 'ISO Tank Container Fleet Focus',
   },
   supportTop: {
@@ -62,9 +62,9 @@ export const ABOUT_STORY = {
   },
   supportBottom: {
     src: aboutStoryOperationsImg,
-    width: 1200,
-    height: 800,
-    alt: 'Indian industrial engineering team inspecting heavy vessel infrastructure',
+    width: 1080,
+    height: 720,
+    alt: 'Indian industrial engineering team inspecting unbranded stainless steel ISO tank discharge fittings',
     caption: 'Industrial Operations Support',
   },
 };
@@ -180,9 +180,9 @@ export const ABOUT_INDUSTRIES = {
       title: 'ISO Tank Depots & Cleaning Facilities',
       note: 'Routine wash-bay cleaning supplies, manlid gaskets, seals, and turnaround spares.',
       image: indDepotYardImg,
-      width: 1024,
-      height: 768,
-      alt: 'ISO tank containers arranged at an industrial cleaning and depot yard',
+      width: 1152,
+      height: 864,
+      alt: 'Unbranded stainless steel ISO tank containers staged under depot cleaning gantry',
       span: 'lg:col-span-6',
     },
     {
@@ -191,9 +191,9 @@ export const ABOUT_INDUSTRIES = {
       title: 'ISO Tank Operators & Leasing Companies',
       note: 'Consistent fleet maintenance spares, gauges, valves, and global component sourcing.',
       image: indOperatorsYardImg,
-      width: 1200,
-      height: 900,
-      alt: 'Intermodal ISO tank container fleet stacked in commercial storage terminal',
+      width: 1152,
+      height: 864,
+      alt: 'Rows of unbranded silver stainless steel ISO tank containers staged at commercial yard',
       span: 'lg:col-span-6',
     },
     {
@@ -202,9 +202,9 @@ export const ABOUT_INDUSTRIES = {
       title: 'Shipping Lines & Logistics Companies',
       note: 'Intermodal tank equipment fittings, adapters, and operational maintenance consumables.',
       image: indShippingPortImg,
-      width: 1200,
-      height: 735,
-      alt: 'Deep-sea container port cranes and bulk intermodal freight logistics terminal',
+      width: 940,
+      height: 705,
+      alt: 'Deep-sea container port gantry cranes and vessel loading terminal without third-party logos',
       span: 'lg:col-span-4',
     },
     {
@@ -213,9 +213,9 @@ export const ABOUT_INDUSTRIES = {
       title: 'Tank Repair & Maintenance Workshops',
       note: 'Valve assemblies, flange hardware, siphon piping, and workshop overhaul kits.',
       image: indRepairWorkshopImg,
-      width: 1040,
-      height: 779,
-      alt: 'Industrial tank depot inspection and maintenance workflow with safety personnel',
+      width: 1152,
+      height: 864,
+      alt: 'Indian technician inspecting unbranded stainless steel ISO tank fittings in workshop bay',
       span: 'lg:col-span-4',
     },
     {
@@ -224,9 +224,9 @@ export const ABOUT_INDUSTRIES = {
       title: 'Chemical Logistics & Industrial Service Providers',
       note: 'Chemical-resistant PTFE/FKM sealing products and residue cleaning agents.',
       image: indChemicalStorageImg,
-      width: 1200,
-      height: 691,
-      alt: 'Industrial chemical storage tanks, IBC totes, and process handling piping',
+      width: 1152,
+      height: 864,
+      alt: 'Unbranded vertical stainless steel bulk chemical storage tanks and process pipework',
       span: 'lg:col-span-4',
     },
   ],
@@ -270,7 +270,7 @@ export const ABOUT_COMMITMENT = {
   },
   bottomImage: {
     src: heroFittingsValvesImg,
-    alt: 'Stamped stainless steel 316 flanged valve assembly and fasteners',
+    alt: 'Machined 316L stainless steel ISO tank butterfly valve and bolted flange assembly',
   },
 };
 

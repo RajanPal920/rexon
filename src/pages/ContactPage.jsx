@@ -76,7 +76,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Info Cards */}
             <SectionReveal className="lg:col-span-5 space-y-6">
-              {/* Official Direct Phone & Email Contact Card */}
+              {/* Official Direct Phone, Email & Website Contact Card */}
               <div className="rounded-2xl bg-white border border-[#DCE5F0] p-6 sm:p-8 shadow-[0_12px_34px_rgba(18,59,104,0.07)] space-y-6">
                 <div>
                   <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#16865B]">
@@ -87,64 +87,87 @@ export default function ContactPage() {
                   </h2>
                 </div>
 
-                {/* Clickable Phone Number */}
-                <a
-                  href={CONTACT_PLACEHOLDERS.phoneHref}
-                  className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#16865B] hover:bg-[#EAF6EF]/60 transition-colors"
-                >
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#123B68] group-hover:bg-[#16865B] text-white shrink-0 transition-colors">
-                    <Phone className="w-5 h-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
-                      Phone Number
+                <div className="space-y-4">
+                  {/* Clickable Phone Number */}
+                  <a
+                    href={CONTACT_PLACEHOLDERS.phoneHref}
+                    className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#16865B] hover:bg-[#EAF6EF]/60 transition-colors"
+                  >
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#123B68] group-hover:bg-[#16865B] text-white shrink-0 transition-colors">
+                      <Phone className="w-5 h-5" />
                     </span>
-                    <span className="mt-1 block text-lg sm:text-xl font-bold text-[#123B68] tracking-wide">
-                      {CONTACT_PLACEHOLDERS.phone}
-                    </span>
-                  </div>
-                </a>
+                    <div className="min-w-0">
+                      <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
+                        Phone Number
+                      </span>
+                      <span className="mt-1 block text-lg sm:text-xl font-bold text-[#123B68] tracking-wide">
+                        {CONTACT_PLACEHOLDERS.phone}
+                      </span>
+                    </div>
+                  </a>
 
-                {/* Sales Enquiries Email */}
-                <a
-                  href={CONTACT_PLACEHOLDERS.salesEmailHref}
-                  className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#16865B] hover:bg-[#EAF6EF]/60 transition-colors"
-                >
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#16865B] group-hover:bg-[#123B68] text-white shrink-0 transition-colors">
-                    <Mail className="w-5 h-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
-                      Sales Enquiries Email
+                  {/* Sales Enquiries Email */}
+                  <a
+                    href={CONTACT_PLACEHOLDERS.salesEmailHref}
+                    className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#16865B] hover:bg-[#EAF6EF]/60 transition-colors"
+                  >
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#16865B] group-hover:bg-[#123B68] text-white shrink-0 transition-colors">
+                      <Mail className="w-5 h-5" />
                     </span>
-                    <span className="mt-1 block text-base sm:text-lg font-bold text-[#123B68] break-all">
-                      {CONTACT_PLACEHOLDERS.salesEmail}
-                    </span>
-                  </div>
-                </a>
+                    <div className="min-w-0">
+                      <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
+                        Sales Enquiries Email
+                      </span>
+                      <span className="mt-1 block text-base sm:text-lg font-bold text-[#123B68] break-all">
+                        {CONTACT_PLACEHOLDERS.salesEmail}
+                      </span>
+                    </div>
+                  </a>
 
-                {/* Management Enquiries Email */}
-                <a
-                  href={CONTACT_PLACEHOLDERS.managementEmailHref}
-                  className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#123B68] hover:bg-[#EDF4FC] transition-colors"
-                >
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#123B68] group-hover:bg-[#16865B] text-white shrink-0 transition-colors">
-                    <Mail className="w-5 h-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
-                      Management Enquiries Email
+                  {/* Management Enquiries Email */}
+                  <a
+                    href={CONTACT_PLACEHOLDERS.managementEmailHref}
+                    className="group flex items-start gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#123B68] hover:bg-[#EDF4FC] transition-colors"
+                  >
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#123B68] group-hover:bg-[#16865B] text-white shrink-0 transition-colors">
+                      <Mail className="w-5 h-5" />
                     </span>
-                    <span className="mt-1 block text-base sm:text-lg font-bold text-[#123B68] break-all">
-                      {CONTACT_PLACEHOLDERS.managementEmail}
-                    </span>
-                  </div>
-                </a>
+                    <div className="min-w-0">
+                      <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
+                        Management Enquiries Email
+                      </span>
+                      <span className="mt-1 block text-base sm:text-lg font-bold text-[#123B68] break-all">
+                        {CONTACT_PLACEHOLDERS.managementEmail}
+                      </span>
+                    </div>
+                  </a>
 
-                {/* Website Line */}
-                <div className="pt-2 border-t border-[#E6EDF5] flex items-center gap-3 text-sm sm:text-base text-[#3D4E65] font-semibold">
-                  <Globe className="w-5 h-5 text-[#16865B] shrink-0" />
-                  <span>Website: {BRAND_IDENTITY.domain}</span>
+                  {/* Official Website */}
+                  <a
+                    href={BRAND_IDENTITY.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit official website ${BRAND_IDENTITY.domain}`}
+                    className="group flex items-center justify-between gap-4 p-4 rounded-xl bg-[#F4F8FC] border border-[#DCE5F0] hover:border-[#16865B] hover:bg-[#EAF6EF]/60 transition-colors"
+                  >
+                    <div className="flex items-start gap-4 min-w-0">
+                      <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#16865B] group-hover:bg-[#123B68] text-white shrink-0 transition-colors">
+                        <Globe className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#16865B]">
+                          Website
+                        </span>
+                        <span className="mt-1 block text-base sm:text-lg font-bold text-[#123B68] group-hover:text-[#16865B] underline decoration-[#16865B]/40 underline-offset-4 group-hover:decoration-[#16865B] transition-colors truncate">
+                          {BRAND_IDENTITY.domain}
+                        </span>
+                      </div>
+                    </div>
+                    <ExternalLink
+                      className="w-4 h-4 text-[#5D708A] group-hover:text-[#16865B] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
                 </div>
               </div>
 

@@ -1,32 +1,32 @@
-import heroIsoTerminalImg from '../assets/images/hero-iso-terminal.jpg';
-import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.jpg';
-import heroIndiaMaintenanceImg from '../assets/images/hero-india-maintenance.jpg';
-import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.jpg';
+import heroIsoTerminalImg from '../assets/images/hero-iso-terminal.webp';
+import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.webp';
+import heroIndiaMaintenanceImg from '../assets/images/hero-india-maintenance.webp';
+import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.webp';
 
 import catGasketsImg from '../assets/images/cat-gaskets.jpg';
 import catFlangesImg from '../assets/images/cat-flanges.jpg';
 import catValvesImg from '../assets/images/cat-valves.jpg';
 import catSiphonImg from '../assets/images/cat-siphon.jpg';
-import catGaugesImg from '../assets/images/cat-gauges.jpg';
+import catGaugesImg from '../assets/images/cat-gauges.webp';
 import catChemicalsImg from '../assets/images/cat-chemicals.jpg';
 import catPrvImg from '../assets/images/cat-prv.webp';
 import catRuptureDisksImg from '../assets/images/cat-rupture-disks.webp';
 
-import collageIsoTankImg from '../assets/images/collage-iso-tank.jpg';
+import collageIsoTankImg from '../assets/images/collage-iso-tank.webp';
 import collageComponentsImg from '../assets/images/collage-components.jpg';
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
 
-import whyIsoTankImg from '../assets/images/why-iso-tank.jpg';
+import whyIsoTankImg from '../assets/images/why-iso-tank.webp';
 import whyValveDetailImg from '../assets/images/why-valve-detail.jpg';
 import whyGaugeDetailImg from '../assets/images/why-gauge-detail.jpg';
 
-import indDepotsImg from '../assets/images/ind-depots.jpg';
-import indOperatorsImg from '../assets/images/why-iso-tank.jpg';
-import indShippingImg from '../assets/images/ind-shipping.jpg';
-import indWorkshopsImg from '../assets/images/ind-workshops.jpg';
-import indChemicalLogisticsImg from '../assets/images/ind-chemical-logistics.jpg';
+import indDepotsImg from '../assets/images/ind-depots.webp';
+import indOperatorsImg from '../assets/images/why-iso-tank.webp';
+import indShippingImg from '../assets/images/ind-shipping-port.webp';
+import indWorkshopsImg from '../assets/images/ind-repair-workshop.webp';
+import indChemicalLogisticsImg from '../assets/images/ind-chemical-logistics.webp';
 
-import ctaTerminalImg from '../assets/images/cta-terminal.jpg';
+import ctaTerminalImg from '../assets/images/cta-terminal.webp';
 
 /**
  * REXON HOMEPAGE CONTENT (DERIVED FROM REXON WEBSITE DEVELOPER GUIDE v1.1)
@@ -38,6 +38,7 @@ import ctaTerminalImg from '../assets/images/cta-terminal.jpg';
 export const BRAND_IDENTITY = {
   name: 'REXON',
   domain: 'rexonglobal.in',
+  websiteUrl: 'https://rexonglobal.in',
   positioning:
     'Your Sourcing Partner for ISO Tank Container Spares, Fittings, Instruments & Maintenance Chemicals.',
   copyrightYear: new Date().getFullYear(),
@@ -63,9 +64,11 @@ export const HERO_SLIDES = [
     description:
       'Your sourcing partner for ISO tank container spare parts, fittings and industrial maintenance solutions.',
     image: heroIsoTerminalImg,
-    imageAlt: 'ISO tank containers at an industrial logistics terminal',
+    imageAlt:
+      'Unbranded brushed stainless steel ISO tank containers stacked at a commercial port logistics terminal',
     detailImage: heroIndiaMaintenanceImg,
-    detailAlt: 'Industrial vessel maintenance and refinery inspection in India',
+    detailAlt:
+      'Indian technicians inspecting unbranded stainless steel ISO tank discharge valve fittings',
     detailLabel: 'DEPOT & FLEET SUPPORT',
   },
   {
@@ -108,7 +111,7 @@ export const HERO_SLIDES = [
     description:
       'Source tank cleaning chemicals and maintenance supplies for industrial requirements.',
     image: heroChemicalsWarehouseImg,
-    imageAlt: 'Industrial tank cleaning IBC chemical containers and maintenance drums',
+    imageAlt: 'Unbranded blue HDPE industrial chemical drums stacked on warehouse pallets',
     detailImage: catGasketsImg,
     detailAlt: 'Industrial sealing gaskets, PTFE rings, and elastomeric seals',
     detailLabel: 'CHEMICALS & SEALS',
@@ -399,14 +402,15 @@ export const INDUSTRIES_DATA = {
       code: '04',
       title: 'Tank Repair & Maintenance Workshops',
       image: indWorkshopsImg,
-      imageAlt: 'Indian port terminal operations inspector wearing hard hat and safety vest',
+      imageAlt:
+        'Indian engineer inspecting stainless steel ISO tank manway and valve assembly inside workshop',
     },
     {
       id: 'chemical-logistics',
       code: '05',
       title: 'Chemical Logistics & Industrial Service Providers',
       image: indChemicalLogisticsImg,
-      imageAlt: 'Indian specialty chemical processing facility and industrial pipework',
+      imageAlt: 'Stainless steel chemical processing facility and industrial overhead pipework',
     },
   ],
 };
