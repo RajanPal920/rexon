@@ -34,7 +34,7 @@ function HomePage({ onOpenQuote, onOpenContact }) {
       <WhyChooseUs />
       <IndustriesSlider />
       <ClientsSection />
-      <ExportCountries />
+      {/* <ExportCountries /> */}
       <CTASection
         onRequestQuote={() => onOpenQuote()}
         onContactClick={onOpenContact}
@@ -93,10 +93,10 @@ export default function App() {
   const currentSeo = matchedRouteKey
     ? ROUTE_SEO[matchedRouteKey]
     : {
-        title: 'REXON | ISO Tank Container Spare Parts & Industrial Chemicals',
-        description:
-          'REXON is your B2B sourcing partner for ISO tank container spare parts, gaskets, flanges, fittings, valves, PRVs, rupture disks, gauges, and industrial tank cleaning chemicals.',
-      };
+      title: 'REXON | ISO Tank Container Spare Parts & Industrial Chemicals',
+      description:
+        'REXON is your B2B sourcing partner for ISO tank container spare parts, gaskets, flanges, fittings, valves, PRVs, rupture disks, gauges, and industrial tank cleaning chemicals.',
+    };
 
   usePageSeo({
     enabled: !isCustomSeoRoute,
