@@ -134,7 +134,7 @@ export default function CategoryDetailPage({ onRequestQuote }) {
                         <div className="lg:col-span-6">
                             <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#4ADE80]">
                                 <span className="h-[3px] w-7 rounded-full bg-[#20B34B]" />
-                                <span>{product.code} • ISO TANK SUPPLY</span>
+                                <span>ISO TANK SUPPLY</span>
                             </div>
                             <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-[-0.02em] leading-[1.08] text-white uppercase">
                                 {product.name}

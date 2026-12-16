@@ -46,7 +46,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'gaskets-seals',
     slug: 'gaskets-sealing-products-suppliers-in-mumbai',
-    code: 'CAT 01',
+    // code: 'CAT 01',
     name: 'Gaskets & Sealing Products',
     quoteCategory: 'Gaskets & Sealing Products',
     image: catGasketsImg,
@@ -391,7 +391,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'flanges-fittings',
     slug: 'flanges-fittings-connections-suppliers-in-mumbai',
-    code: 'CAT 02',
+    // code: 'CAT 02',
     name: 'Flanges, Fittings & Connections',
     quoteCategory: 'Flanges, Fittings & Connections',
     image: catFlangesImg,
@@ -512,7 +512,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'valves-parts',
     slug: 'valves-associated-parts-suppliers-in-mumbai',
-    code: 'CAT 03',
+    // code: 'CAT 03',
     name: 'Valves & Associated Parts',
     quoteCategory: 'Valves & Associated Parts',
     image: catValvesImg,
@@ -633,7 +633,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'siphon-tubes',
     slug: 'siphon-tubes-internal-components-suppliers-in-mumbai',
-    code: 'CAT 04',
+    // code: 'CAT 04',
     name: 'Siphon Tubes & Internal Components',
     quoteCategory: 'Siphon Tubes & Internal Components',
     image: catSiphonImg,
@@ -728,7 +728,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'instruments-gauges',
     slug: 'instruments-gauges-suppliers-in-mumbai',
-    code: 'CAT 05',
+    // code: 'CAT 05',
     name: 'Instruments & Gauges',
     quoteCategory: 'Instruments & Gauges',
     image: catGaugesImg,
@@ -836,7 +836,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'cleaning-chemicals',
     slug: 'industrial-tank-cleaning-chemicals-suppliers-in-mumbai',
-    code: 'CAT 06',
+    // code: 'CAT 06',
     name: 'Industrial & Tank Cleaning Chemicals',
     quoteCategory: 'Industrial & Tank Cleaning Chemicals',
     image: catChemicalsImg,
@@ -944,7 +944,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'prv-valves',
     slug: 'pressure-relief-valve-suppliers-in-mumbai',
-    code: 'CAT 07',
+    // code: 'CAT 07',
     name: 'PRV (Pressure Relief Valve)',
     quoteCategory: 'PRV (Pressure Relief Valve)',
     image: catPrvImg,
@@ -1055,7 +1055,7 @@ const CATEGORY_BLUEPRINTS = [
   {
     id: 'rupture-disks',
     slug: 'rupture-disks-suppliers-in-mumbai',
-    code: 'CAT 08',
+    // code: 'CAT 08',
     name: 'Rupture Disks',
     quoteCategory: 'Rupture Disks',
     image: catRuptureDisksImg,

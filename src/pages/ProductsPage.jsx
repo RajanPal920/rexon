@@ -137,8 +137,8 @@ export default function ProductsPage({ onRequestQuote }) {
               aria-selected={activeFilter === 'all'}
               onClick={() => handleFilterChange('all')}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${activeFilter === 'all'
-                  ? 'bg-[#123B68] text-white'
-                  : 'bg-[#F4F8FC] text-[#123B68] hover:bg-[#E4EEF9]'
+                ? 'bg-[#123B68] text-white'
+                : 'bg-[#F4F8FC] text-[#123B68] hover:bg-[#E4EEF9]'
                 }`}
             >
               All Categories
@@ -153,8 +153,8 @@ export default function ProductsPage({ onRequestQuote }) {
                   aria-selected={isSelected}
                   onClick={() => handleFilterChange(cat.id)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${isSelected
-                      ? 'bg-[#16865B] text-white'
-                      : 'bg-[#F4F8FC] text-[#123B68] hover:bg-[#EAF6EF]'
+                    ? 'bg-[#16865B] text-white'
+                    : 'bg-[#F4F8FC] text-[#123B68] hover:bg-[#EAF6EF]'
                     }`}
                 >
                   {cat.title}
@@ -199,7 +199,7 @@ export default function ProductsPage({ onRequestQuote }) {
                       <Link
                         to={detailPath}
                         aria-label={product.title}
-                        className="relative h-56 sm:h-60 w-full overflow-hidden bg-[#F4F7FB] block"
+                        className="relative h-60 sm:h-65 w-full overflow-hidden bg-[#F4F7FB] block"
                       >
                         <img
                           src={product.image}
@@ -247,7 +247,7 @@ export default function ProductsPage({ onRequestQuote }) {
                             <li key={sub.slug}>
                               <Link
                                 to={`/sub-product/${sub.slug}`}
-                                className="flex items-start gap-2 text-xs sm:text-[13px] font-semibold text-[#2D3B4E] hover:text-[#16865B] transition-colors"
+                                className="flex items-start gap-2 text-xs sm:text-[13px] font-extrabold text-[#2D3B4E] hover:text-[#16865B] transition-colors"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5 text-[#16865B] shrink-0 mt-0.5" />
                                 <span>{sub.name}</span>
@@ -260,8 +260,8 @@ export default function ProductsPage({ onRequestQuote }) {
                           <Link
                             to={detailPath}
                             className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide text-white transition-colors min-h-[44px] ${isGreen
-                                ? 'bg-[#16865B] hover:bg-[#123B68]'
-                                : 'bg-[#123B68] hover:bg-[#16865B]'
+                              ? 'bg-[#16865B] hover:bg-[#123B68]'
+                              : 'bg-[#123B68] hover:bg-[#16865B]'
                               }`}
                           >
                             <span>Explore Products</span>
