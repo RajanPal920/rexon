@@ -199,7 +199,7 @@ export default function ProductsPage({ onRequestQuote }) {
                       <Link
                         to={detailPath}
                         aria-label={product.title}
-                        className="relative h-60 sm:h-65 w-full overflow-hidden bg-[#F4F7FB] block"
+                        className="relative h-64 sm:h-84 w-full overflow-hidden bg-[#F4F7FB] block"
                       >
                         <img
                           src={product.image}
