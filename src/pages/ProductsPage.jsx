@@ -136,11 +136,10 @@ export default function ProductsPage({ onRequestQuote }) {
               role="tab"
               aria-selected={activeFilter === 'all'}
               onClick={() => handleFilterChange('all')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${
-                activeFilter === 'all'
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${activeFilter === 'all'
                   ? 'bg-[#123B68] text-white'
                   : 'bg-[#F4F8FC] text-[#123B68] hover:bg-[#E4EEF9]'
-              }`}
+                }`}
             >
               All Categories
             </button>
@@ -153,11 +152,10 @@ export default function ProductsPage({ onRequestQuote }) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleFilterChange(cat.id)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${
-                    isSelected
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer ${isSelected
                       ? 'bg-[#16865B] text-white'
                       : 'bg-[#F4F8FC] text-[#123B68] hover:bg-[#EAF6EF]'
-                  }`}
+                    }`}
                 >
                   {cat.title}
                 </button>
@@ -210,9 +208,8 @@ export default function ProductsPage({ onRequestQuote }) {
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                         />
                         <div
-                          className={`absolute top-0 left-0 w-12 h-12 z-10 pointer-events-none ${
-                            isGreen ? 'bg-[#16865B]' : 'bg-[#123B68]'
-                          }`}
+                          className={`absolute top-0 left-0 w-12 h-12 z-10 pointer-events-none ${isGreen ? 'bg-[#16865B]' : 'bg-[#123B68]'
+                            }`}
                           style={{
                             clipPath: 'polygon(0 0, 100% 0, 0 100%)',
                           }}
@@ -226,9 +223,8 @@ export default function ProductsPage({ onRequestQuote }) {
                           aria-hidden="true"
                         >
                           <CategoryIcon
-                            className={`w-6 h-6 ${
-                              isGreen ? 'text-[#16865B]' : 'text-[#123B68]'
-                            }`}
+                            className={`w-6 h-6 ${isGreen ? 'text-[#16865B]' : 'text-[#123B68]'
+                              }`}
                           />
                         </div>
 
@@ -250,7 +246,7 @@ export default function ProductsPage({ onRequestQuote }) {
                           {subItems.map((sub) => (
                             <li key={sub.slug}>
                               <Link
-                                to={`/product/${sub.slug}`}
+                                to={`/sub-product/${sub.slug}`}
                                 className="flex items-start gap-2 text-xs sm:text-[13px] font-semibold text-[#2D3B4E] hover:text-[#16865B] transition-colors"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5 text-[#16865B] shrink-0 mt-0.5" />
@@ -263,11 +259,10 @@ export default function ProductsPage({ onRequestQuote }) {
                         <div className="mt-6 pt-2 flex flex-wrap items-center gap-2.5">
                           <Link
                             to={detailPath}
-                            className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide text-white transition-colors min-h-[44px] ${
-                              isGreen
+                            className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wide text-white transition-colors min-h-[44px] ${isGreen
                                 ? 'bg-[#16865B] hover:bg-[#123B68]'
                                 : 'bg-[#123B68] hover:bg-[#16865B]'
-                            }`}
+                              }`}
                           >
                             <span>Explore Products</span>
                             <ArrowRight className="w-4 h-4" />
@@ -283,9 +278,8 @@ export default function ProductsPage({ onRequestQuote }) {
                       </div>
 
                       <div
-                        className={`h-[4px] w-full shrink-0 ${
-                          isGreen ? 'bg-[#16865B]' : 'bg-[#123B68]'
-                        }`}
+                        className={`h-[4px] w-full shrink-0 ${isGreen ? 'bg-[#16865B]' : 'bg-[#123B68]'
+                          }`}
                         aria-hidden="true"
                       />
                     </article>

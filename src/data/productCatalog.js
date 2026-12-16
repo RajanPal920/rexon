@@ -13,6 +13,27 @@ import whyGaugeDetailImg from '../assets/images/why-gauge-detail.jpg';
 import collageComponentsImg from '../assets/images/collage-components.jpg';
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
 
+// subproduct images
+
+// Gaskets & Sealing Products — sub-product images
+import fvButterImg from '../assets/products/gaskets/fv-butter-gasket.jpg';
+import prlButterImg from '../assets/products/gaskets/prl-butter-gasket.jpg';
+import ptfeTop3Img from '../assets/products/gaskets/ptfe-top-3-inch.jpg';
+import ptfeBottom35Img from '../assets/products/gaskets/ptfe-bottom-3-5-inch.jpg';
+import ptfeBottom4Img from '../assets/products/gaskets/ptfe-bottom-4-inch.jpg';
+import dripCapImg from '../assets/products/gaskets/drip-cap.jpg';
+import prvPtfegImg from '../assets/products/gaskets/prv-ptfe-gasket.jpg';
+import fvAirlineImg from '../assets/products/gaskets/fv-airline-top.jpg';
+import prlAirlineImg from '../assets/products/gaskets/prl-top-airline.jpg';
+import ballValveBottomImg from '../assets/products/gaskets/ball-valve-bottom-gas.jpg';
+import ballValveTopImg from '../assets/products/gaskets/ball-valve-top-gas.jpg';
+import envelopPvrImg from '../assets/products/gaskets/envelop-prv-gasket.jpg';
+import tankValveEnvelopImg from '../assets/products/gaskets/tank-to-valve-envelop.jpg';
+import bottom4HoleImg from '../assets/products/gaskets/4-hole-bottom-envelop.jpg';
+import bottom6HoleImg from '../assets/products/gaskets/6-hole-bottom-envelop.jpg';
+import bottom8HoleImg from '../assets/products/gaskets/8-hole-bottom-envelop.jpg';
+import tankValveEnvelop3Img from "../assets/products/gaskets/tank-to-valve-envelop-3-inch.jpg"
+import tankValveEnvelop35Img from "../assets/products/gaskets/tank-to-valve-envelop-3.5-inch.jpg"
 const VERIFICATION_NOTE =
   'Final component selection, dimensional fit, and chemical suitability must be confirmed against equipment manufacturer specifications and actual operating conditions.';
 
@@ -86,82 +107,284 @@ const CATEGORY_BLUEPRINTS = [
     ],
     subProducts: [
       {
-        slug: 'manlid-manway-gaskets-suppliers-in-mumbai',
-        name: 'Manlid / Manway Gaskets',
-        image: catGasketsImg,
+        slug: 'fv-butter-gasket-suppliers-in-mumbai',
+        name: 'FV Butter Gasket',
+        image: fvButterImg,
+        imageAlt: 'Foot valve butter gasket for ISO tank bottom outlet assembly',
         shortHighlight:
-          'Replacement perimeter sealing rings for ISO tank top inspection hatches and swing-bolt manway covers.',
+          'Heavy-duty foot valve butter gasket engineered for ISO tank bottom outlet assemblies, ensuring leak-proof sealing during transit and discharge.',
         purpose:
-          'Maintains leak-free closure across primary top access manlids during intermodal liquid transit and testing.',
+          'Provides a reliable, chemically resistant seal at the foot valve butter connection, preventing cargo leakage and vapor escape during transit, loading, and discharge operations.',
         applicationFocus:
-          'Top manway covers on T11 and general chemical portable ISO tank fleets.',
+          'Bottom foot valve assemblies on T11, T14, and general chemical ISO tank containers.',
         seoDescription:
-          'Source ISO tank manlid and manway gaskets in Mumbai from REXON across PTFE envelope, EPDM, NBR, and FKM material requirements.',
+          'Buy high-quality FV Butter Gaskets for ISO tank containers in Mumbai from REXON. Available in PTFE, EPDM, NBR, and FKM materials for leak-proof bottom outlet sealing.',
       },
       {
-        slug: 'top-discharge-and-bottom-outlet-gaskets-suppliers-in-mumbai',
-        name: 'Top Discharge and Bottom Outlet Gaskets',
-        image: collageComponentsImg,
+        slug: 'prl-butter-gasket-suppliers-in-mumbai',
+        name: 'PRL Butter Gasket',
+        image: prlButterImg,
+        imageAlt: 'PRL butter gasket for ISO tank valve and discharge connections',
         shortHighlight:
-          'Sealing rings engineered for primary loading/unloading ports on top discharge and bottom outlet assemblies.',
+          'Precision-engineered PRL butter gasket designed for reliable sealing at pressure relief and discharge valve joints in ISO tank containers.',
         purpose:
-          'Supports tight joint mating during cargo transfer coupling and post-discharge cap closure.',
+          'Ensures tight, leak-free sealing at the PRL butter connection, protecting against cargo loss and maintaining system integrity during pressure relief and transfer operations.',
         applicationFocus:
-          'Bottom discharge spool flanges and top siphon discharge assemblies.',
+          'PRL valve and discharge connection joints on ISO tank containers.',
         seoDescription:
-          'Top discharge and bottom outlet ISO tank gaskets supplied in Mumbai by REXON for reliable loading and unloading manifold sealing.',
+          'Source PRL Butter Gaskets for ISO tank containers in Mumbai from REXON. Chemical-resistant sealing solutions for pressure relief and discharge valve assemblies.',
       },
       {
-        slug: 'butterfly-valve-gaskets-suppliers-in-mumbai',
-        name: 'Butterfly Valve Gaskets',
-        image: catGasketsImg,
+        slug: 'ptfe-top-3-inch-gasket-suppliers-in-mumbai',
+        name: 'PTFE Top Gasket - 3 Inch',
+        image: ptfeTop3Img,
+        imageAlt: 'PTFE top gasket 3 inch for ISO tank top connections',
         shortHighlight:
-          'Elastomeric and PTFE flange seats and body gaskets for tank container butterfly valves.',
+          'Chemical-resistant 3 inch PTFE top gasket for ISO tank top discharge and manway connections, offering superior sealing performance.',
         purpose:
-          'Restores disc-to-seat shutoff tightness and flange face sealing during butterfly valve servicing.',
+          'Provides an inert, non-reactive seal at 3 inch top connections, protecting cargo purity and preventing leakage during loading, unloading, and transit.',
         applicationFocus:
-          'Wash depots and workshops overhauling secondary closure butterfly valves.',
+          '3 inch top discharge and inspection port connections on ISO tank containers.',
         seoDescription:
-          'Butterfly valve gaskets and seat seals for ISO tank containers supplied in Mumbai by REXON.',
+          'Buy 3 inch PTFE Top Gaskets for ISO tank containers in Mumbai from REXON. High-performance chemical-resistant sealing for top discharge and manway ports.',
       },
       {
-        slug: 'ball-valve-and-foot-valve-gaskets-suppliers-in-mumbai',
-        name: 'Ball Valve and Foot-Valve Gaskets',
-        image: catValvesImg,
+        slug: 'ptfe-bottom-3-5-inch-gasket-suppliers-in-mumbai',
+        name: 'PTFE Bottom Gasket - 3.5 Inch',
+        image: ptfeBottom35Img,
+        imageAlt: 'PTFE bottom gasket 3.5 inch for ISO tank bottom outlet',
         shortHighlight:
-          'Body seals, seat rings, and mounting flange gaskets for foot valves and ball valves.',
+          'Durable 3.5 inch PTFE bottom gasket engineered for ISO tank bottom outlet flanges, delivering long-lasting chemical resistance.',
         purpose:
-          'Supports internal and external valve overhauls requiring chemical-resistant sealing seats.',
+          'Ensures leak-free sealing at 3.5 inch bottom outlet connections, preventing cargo leakage and vapor release under varying pressure and temperature conditions.',
         applicationFocus:
-          'Primary bottom foot-valve rebuilds and airline/discharge ball valve repairs.',
+          '3.5 inch bottom outlet flanges on ISO tank containers.',
         seoDescription:
-          'Ball valve and bottom foot-valve replacement gaskets supplied by REXON in Mumbai for ISO tank maintenance.',
+          'Source 3.5 inch PTFE Bottom Gaskets for ISO tank containers in Mumbai from REXON. Reliable chemical-resistant sealing for bottom outlet flange connections.',
       },
       {
-        slug: 'steam-heating-coil-gaskets-suppliers-in-mumbai',
-        name: 'Steam Heating / Heating Coil Gaskets',
-        image: collageComponentsImg,
+        slug: 'ptfe-bottom-4-inch-gasket-suppliers-in-mumbai',
+        name: 'PTFE Bottom Gasket - 4 Inch',
+        image: ptfeBottom4Img,
+        imageAlt: 'PTFE bottom gasket 4 inch for ISO tank bottom outlet',
         shortHighlight:
-          'Thermal-duty flange gaskets supporting ISO tank steam heating inlet and condensate outlet lines.',
+          'High-performance 4 inch PTFE bottom gasket for ISO tank bottom outlet flanges, designed for demanding chemical service.',
         purpose:
-          'Seals steam heating coil connection flanges used for warming viscous bulk cargoes.',
+          'Provides a robust, chemically inert seal at 4 inch bottom discharge connections, ensuring cargo containment and preventing hazardous leaks during transfer and transit.',
         applicationFocus:
-          'External steam coil inlet/outlet stubs on heated ISO tank containers.',
+          '4 inch bottom outlet flanges on ISO tank containers.',
         seoDescription:
-          'Steam heating and heating coil gaskets for ISO tank containers supplied in Mumbai by REXON.',
+          'Buy 4 inch PTFE Bottom Gaskets for ISO tank containers in Mumbai from REXON. Superior chemical-resistant sealing for bottom discharge flange connections.',
       },
       {
-        slug: 'flange-gaskets-ptfe-epdm-nbr-fkm-suppliers-in-mumbai',
-        name: 'Flange Gaskets (PTFE, EPDM, NBR, FKM)',
-        image: catGasketsImg,
+        slug: 'drip-cap-3-inch-x-1mm-suppliers-in-mumbai',
+        name: 'Drip Cap - 3 Inch x 1mm',
+        image: dripCapImg,
+        imageAlt: 'Drip cap 3 inch x 1mm gasket for ISO tank drip protection',
         shortHighlight:
-          'Multi-material bolted flange sealing gaskets supplied in PTFE, EPDM, NBR, and Viton/FKM options.',
+          'Compact 3 inch x 1mm drip cap gasket providing effective drip protection at ISO tank valve and connection points.',
         purpose:
-          'Provides media-matched sealing across blind flanges, spool connections, and instrument ports.',
+          'Prevents cargo drip and minor leakage at 3 inch tank container connections, protecting equipment and surroundings from chemical exposure.',
         applicationFocus:
-          'Bolted DN and ANSI/BS tank container flange interfaces.',
+          '3 inch valve and connection drip protection on ISO tank containers.',
         seoDescription:
-          'PTFE, EPDM, NBR, and FKM/Viton ISO tank flange gaskets supplied by REXON in Mumbai.',
+          'Order 3 inch x 1mm Drip Cap Gaskets for ISO tank containers in Mumbai from REXON. Effective drip protection for valve and connection points.',
+      },
+      {
+        slug: 'prv-ptfe-gasket-suppliers-in-mumbai',
+        name: 'PRV PTFE Gasket',
+        image: prvPtfegImg,
+        imageAlt: 'PRV PTFE gasket for pressure relief valve on ISO tank',
+        shortHighlight:
+          'High-integrity PTFE gasket specifically designed for pressure relief valve (PRV) assemblies on ISO tank containers.',
+        purpose:
+          'Provides chemical-resistant sealing for PRV mounting and maintenance, ensuring reliable pressure relief operation without leakage or vapor escape.',
+        applicationFocus:
+          'Pressure relief valve assemblies on ISO tank containers.',
+        seoDescription:
+          'Buy PRV PTFE Gaskets for ISO tank containers in Mumbai from REXON. High-integrity sealing for pressure relief valve mounting and maintenance.',
+      },
+      {
+        slug: 'drip-cap-1-2-inch-x-1mm-suppliers-in-mumbai',
+        name: 'Drip Cap - 1/2 Inch x 1mm',
+        image: dripCapImg,
+        imageAlt: 'Drip cap 1/2 inch x 1mm gasket for ISO tank connections',
+        shortHighlight:
+          'Small-diameter 1/2 inch x 1mm drip cap gasket for effective sealing and drip protection at ISO tank small connection points.',
+        purpose:
+          'Prevents leakage and drip formation at 1/2 inch tank container connections, ensuring clean and safe operation during loading, unloading, and transit.',
+        applicationFocus:
+          '1/2 inch connections and drip points on ISO tank containers.',
+        seoDescription:
+          'Source 1/2 inch x 1mm Drip Cap Gaskets for ISO tank containers in Mumbai from REXON. Reliable sealing for small connection points.',
+      },
+      {
+        slug: 'drip-cap-3-4-inch-x-1mm-suppliers-in-mumbai',
+        name: 'Drip Cap - 3/4 Inch x 1mm',
+        image: dripCapImg,
+        imageAlt: 'Drip cap 3/4 inch x 1mm gasket for ISO tank drip protection',
+        shortHighlight:
+          'Precision-fit 3/4 inch x 1mm drip cap gasket offering dependable drip protection at ISO tank connection points.',
+        purpose:
+          'Seals 3/4 inch drip points against cargo leakage, safeguarding tank components and the surrounding environment from minor spills and drips.',
+        applicationFocus:
+          '3/4 inch connections and drip points on ISO tank containers.',
+        seoDescription:
+          'Order 3/4 inch x 1mm Drip Cap Gaskets for ISO tank containers in Mumbai from REXON. Precision-fit sealing for drip protection.',
+      },
+      {
+        slug: 'fv-airline-top-gasket-suppliers-in-mumbai',
+        name: 'FV Airline Top Gasket',
+        image: fvAirlineImg,
+        imageAlt: 'FV airline top gasket for ISO tank foot valve assembly',
+        shortHighlight:
+          'Specialized foot valve airline top gasket ensuring airtight sealing for ISO tank aeration and discharge lines.',
+        purpose:
+          'Seals the airline top connection on foot valve assemblies, maintaining pressure integrity and preventing air or cargo leakage during operation.',
+        applicationFocus:
+          'Foot valve airline top connections on ISO tank containers.',
+        seoDescription:
+          'Buy FV Airline Top Gaskets for ISO tank containers in Mumbai from REXON. Airtight sealing for foot valve airline connections.',
+      },
+      {
+        slug: 'prl-top-airline-gasket-suppliers-in-mumbai',
+        name: 'PRL Top Airline Gasket',
+        image: prlAirlineImg,
+        imageAlt: 'PRL top airline gasket for ISO tank top airline connection',
+        shortHighlight:
+          'Reliable PRL top airline gasket engineered for airtight sealing at ISO tank top airline connections.',
+        purpose:
+          'Provides tight sealing at PRL top airline joints during cargo transfer, ensuring leak-free operation and maintaining pressure stability.',
+        applicationFocus:
+          'Top airline connections on PRL valve assemblies.',
+        seoDescription:
+          'Source PRL Top Airline Gaskets for ISO tank containers in Mumbai from REXON. Reliable sealing for top airline connections.',
+      },
+      {
+        slug: 'ball-valve-bottom-gas-gasket-suppliers-in-mumbai',
+        name: 'Ball Valve Bottom Gas Gasket',
+        image: ballValveBottomImg,
+        imageAlt: 'Ball valve bottom gas gasket for ISO tank gas discharge assembly',
+        shortHighlight:
+          'Durable bottom gas ball valve gasket designed for leak-proof sealing in ISO tank gas discharge assemblies.',
+        purpose:
+          'Seals bottom gas ball valve connections against leakage, ensuring safe and efficient gas discharge operations during tank unloading.',
+        applicationFocus:
+          'Bottom gas ball valve assemblies on ISO tank containers.',
+        seoDescription:
+          'Buy Ball Valve Bottom Gas Gaskets for ISO tank containers in Mumbai from REXON. Leak-proof sealing for bottom gas discharge assemblies.',
+      },
+      {
+        slug: 'ball-valve-top-gas-gasket-suppliers-in-mumbai',
+        name: 'Ball Valve Top Gas Gasket',
+        image: ballValveTopImg,
+        imageAlt: 'Ball valve top gas gasket for ISO tank gas venting connection',
+        shortHighlight:
+          'High-integrity top gas ball valve gasket providing reliable sealing for ISO tank gas venting connections.',
+        purpose:
+          'Ensures dependable sealing at top gas ball valve joints, preventing gas escape and maintaining safe venting operations.',
+        applicationFocus:
+          'Top gas ball valve assemblies on ISO tank containers.',
+        seoDescription:
+          'Source Ball Valve Top Gas Gaskets for ISO tank containers in Mumbai from REXON. Reliable sealing for top gas venting connections.',
+      },
+      {
+        slug: 'envelop-prv-gasket-suppliers-in-mumbai',
+        name: 'Envelop PRV Gasket',
+        image: envelopPvrImg,
+        imageAlt: 'Envelope PRV gasket for pressure relief valve on ISO tank',
+        shortHighlight:
+          'Enhanced envelope gasket engineered for superior sealing performance in pressure relief valve (PRV) connections on ISO tanks.',
+        purpose:
+          'Provides enhanced sealing for PRV envelope connections, offering improved chemical resistance and leak prevention for critical pressure relief systems.',
+        applicationFocus:
+          'Pressure relief valve envelope joints on ISO tank containers.',
+        seoDescription:
+          'Buy Envelop PRV Gaskets for ISO tank containers in Mumbai from REXON. Enhanced sealing for pressure relief valve envelope connections.',
+      },
+      {
+        slug: 'tank-to-valve-envelop-gasket-3-inch-suppliers-in-mumbai',
+        name: 'Tank to Valve Envelop Gasket - 3 Inch',
+        image: tankValveEnvelop3Img,
+        imageAlt: 'Tank to valve envelope gasket 3 inch for ISO tank connection',
+        shortHighlight:
+          'Reliable 3 inch envelope gasket designed for tank-to-valve connections, ensuring leak-proof sealing under demanding conditions.',
+        purpose:
+          'Seals 3 inch tank-to-valve joints against cargo leakage, maintaining system integrity during loading, unloading, and transit operations.',
+        applicationFocus:
+          '3 inch tank-to-valve connections on ISO tank containers.',
+        seoDescription:
+          'Order 3 inch Tank to Valve Envelop Gaskets for ISO tank containers in Mumbai from REXON. Leak-proof sealing for tank-to-valve joints.',
+      },
+      {
+        slug: 'tank-to-valve-envelop-gasket-4-inch-suppliers-in-mumbai',
+        name: 'Tank to Valve Envelop Gasket - 4 Inch',
+        image: tankValveEnvelopImg,
+        imageAlt: 'Tank to valve envelope gasket 4 inch for ISO tank connection',
+        shortHighlight:
+          'Heavy-duty 4 inch envelope gasket for tank-to-valve connections, providing robust sealing in ISO tank systems.',
+        purpose:
+          'Seals 4 inch tank-to-valve joints against cargo leakage, ensuring safe and efficient transfer operations with minimal maintenance.',
+        applicationFocus:
+          '4 inch tank-to-valve connections on ISO tank containers.',
+        seoDescription:
+          'Buy 4 inch Tank to Valve Envelop Gaskets for ISO tank containers in Mumbai from REXON. Robust sealing for tank-to-valve joints.',
+      },
+      {
+        slug: '4-hole-bottom-envelop-gasket-suppliers-in-mumbai',
+        name: '4 Hole Bottom Envelop Gasket',
+        image: bottom4HoleImg,
+        imageAlt: '4 hole bottom envelope gasket for ISO tank bottom outlet flange',
+        shortHighlight:
+          'Precision 4 hole bottom envelope gasket designed for ISO tank bottom outlet flanges, ensuring reliable sealing and leak prevention.',
+        purpose:
+          'Seals 4 hole bottom outlet flanges against leakage during discharge, providing dependable containment for cargo during transfer operations.',
+        applicationFocus:
+          '4 hole bottom outlet flange connections on ISO tank containers.',
+        seoDescription:
+          'Source 4 Hole Bottom Envelop Gaskets for ISO tank containers in Mumbai from REXON. Reliable sealing for bottom outlet flange connections.',
+      },
+      {
+        slug: '6-hole-bottom-envelop-gasket-suppliers-in-mumbai',
+        name: '6 Hole Bottom Envelop Gasket',
+        image: bottom6HoleImg,
+        imageAlt: '6 hole bottom envelope gasket for ISO tank bottom outlet flange',
+        shortHighlight:
+          'Robust 6 hole bottom envelope gasket for ISO tank bottom outlet flanges, offering superior leak prevention during discharge.',
+        purpose:
+          'Seals 6 hole bottom outlet flanges against leakage, ensuring safe and efficient cargo discharge with minimal maintenance.',
+        applicationFocus:
+          '6 hole bottom outlet flange connections on ISO tank containers.',
+        seoDescription:
+          'Buy 6 Hole Bottom Envelop Gaskets for ISO tank containers in Mumbai from REXON. Superior sealing for bottom outlet flange connections.',
+      },
+      {
+        slug: '8-hole-bottom-envelop-gasket-suppliers-in-mumbai',
+        name: '8 Hole Bottom Envelop Gasket',
+        image: bottom8HoleImg,
+        imageAlt: '8 hole bottom envelope gasket for ISO tank bottom outlet flange',
+        shortHighlight:
+          'Heavy-duty 8 hole bottom envelope gasket engineered for ISO tank bottom outlet flanges, delivering long-lasting sealing performance.',
+        purpose:
+          'Seals 8 hole bottom outlet flanges against leakage during discharge, providing reliable containment for high-volume cargo transfer operations.',
+        applicationFocus:
+          '8 hole bottom outlet flange connections on ISO tank containers.',
+        seoDescription:
+          'Order 8 Hole Bottom Envelop Gaskets for ISO tank containers in Mumbai from REXON. Heavy-duty sealing for bottom outlet flange connections.',
+      },
+      {
+        slug: 'tank-to-valve-envelop-gasket-3-5-inch-suppliers-in-mumbai',
+        name: 'Tank to Valve Envelop Gasket - 3.5 Inch',
+        image: tankValveEnvelop35Img,
+        imageAlt: 'Tank to valve envelope gasket 3.5 inch for ISO tank connection',
+        shortHighlight:
+          'Precision 3.5 inch envelope gasket for tank-to-valve connections, providing dependable sealing in ISO tank systems.',
+        purpose:
+          'Seals 3.5 inch tank-to-valve joints against cargo leakage, ensuring safe and efficient transfer operations with reliable performance.',
+        applicationFocus:
+          '3.5 inch tank-to-valve connections on ISO tank containers.',
+        seoDescription:
+          'Source 3.5 inch Tank to Valve Envelop Gaskets for ISO tank containers in Mumbai from REXON. Dependable sealing for tank-to-valve joints.',
       },
     ],
   },
@@ -968,6 +1191,8 @@ export const ALL_PRODUCTS_CATALOG = CATEGORY_BLUEPRINTS.flatMap((cat) => {
       name: sub.name,
       slug: sub.slug,
       shortHighlight: sub.shortHighlight,
+      image: sub.image, // ✅ ADDED
+      imageAlt: sub.imageAlt || sub.name, // ✅ ADDED
     })),
     relatedSlugs: cat.relatedSlugs,
     seo: cat.seo,
@@ -995,7 +1220,6 @@ export const ALL_PRODUCTS_CATALOG = CATEGORY_BLUEPRINTS.flatMap((cat) => {
       imageAlt: `${sub.name} — REXON ISO tank container spare component`,
       gallery: [
         { src: sub.image, alt: `${sub.name} for ISO tank equipment` },
-        ...cat.gallery.filter((g) => g.src !== sub.image).slice(0, 1),
       ],
       shortDescription: sub.shortHighlight,
       overview: {
@@ -1018,6 +1242,8 @@ export const ALL_PRODUCTS_CATALOG = CATEGORY_BLUEPRINTS.flatMap((cat) => {
           name: other.name,
           slug: other.slug,
           shortHighlight: other.shortHighlight,
+          image: other.image, // ✅ ADDED
+          imageAlt: other.imageAlt || other.name, // ✅ ADDED
         })),
       relatedSlugs,
       seo: {

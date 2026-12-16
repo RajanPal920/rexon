@@ -18,7 +18,8 @@ import { usePageSeo } from './utils/seo';
 
 const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage'));
-const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
+const CategoryDetailPage = lazy(() => import('./pages/CategoryDetailPage'));
+const SubProductDetailPage = lazy(() => import('./pages/SubProductDetailPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const MaterialPage = lazy(() => import('./pages/MaterialPage'));
 const CertificatePage = lazy(() => import('./pages/CertificatePage'));
@@ -86,7 +87,9 @@ export default function App() {
   const normalizedPath = location.pathname.toLowerCase();
   const isCustomSeoRoute =
     normalizedPath.startsWith('/product/') ||
+    normalizedPath.startsWith('/sub-product/') ||
     normalizedPath.startsWith('/services');
+
   const matchedRouteKey = Object.keys(ROUTE_SEO).find((prefix) =>
     normalizedPath.startsWith(prefix)
   );
@@ -228,16 +231,31 @@ export default function App() {
                 path="/products/*"
                 element={<Navigate to="/products" replace />}
               />
+
+              {/* Main Product Detail Page */}
               <Route
                 path="/product/:slug"
                 element={
-                  <ProductDetailPage
+                  <CategoryDetailPage
                     onRequestQuote={(categoryTitle, productName) =>
                       openQuoteModal(categoryTitle, productName)
                     }
                   />
                 }
               />
+
+              {/* Sub-Product Detail Page */}
+              <Route
+                path="/sub-product/:slug"
+                element={
+                  <SubProductDetailPage
+                    onRequestQuote={(categoryTitle, productName) =>
+                      openQuoteModal(categoryTitle, productName)
+                    }
+                  />
+                }
+              />
+
               <Route
                 path="/services"
                 element={
