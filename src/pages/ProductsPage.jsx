@@ -13,6 +13,7 @@ import {
   Search,
   ShieldAlert,
   SlidersHorizontal,
+  Wrench,
 } from 'lucide-react';
 import ChevronHeroBanner from '../components/ChevronHeroBanner';
 import { SectionReveal } from '../components/Reveal';
@@ -30,6 +31,7 @@ const CATEGORY_ICONS = {
   'cleaning-chemicals': FlaskConical,
   'prv-valves': ShieldAlert,
   'rupture-disks': Disc,
+  'wear-and-tear': Wrench,
 };
 
 const OTHER_ISO_SPARES = [

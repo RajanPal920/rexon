@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Mail, Paperclip, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Paperclip, Send } from 'lucide-react';
 import { PRODUCTS_SECTION } from '../data/siteContent';
-import { submitRFQ } from '../services/enquiryService';
+import {
+  MANAGEMENT_ENQUIRY_EMAIL,
+  SALES_ENQUIRY_EMAIL,
+  submitRFQ,
+} from '../services/enquiryService';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -18,6 +22,7 @@ const createInitialState = (
   companyName: '',
   email: '',
   phoneOrWhatsapp: '',
+  country: '',
   productCategory: initialCategory || RFQ_CATEGORY_OPTIONS[0],
   productName: initialProductName || '',
   partNumberOrModel: '',
@@ -27,22 +32,27 @@ const createInitialState = (
   equipmentDetails: '',
   attachmentName: '',
   additionalNotes: '',
+  website: '',
 });
 
 export function validateRfqForm(data) {
   const errs = {};
-  if (!data.contactName.trim()) errs.contactName = 'Contact name is required.';
+  if (!data.contactName.trim()) errs.contactName = 'Full name is required.';
   if (!data.companyName.trim()) errs.companyName = 'Company name is required.';
-  const hasEmail = Boolean(data.email.trim());
-  const hasPhone = Boolean(data.phoneOrWhatsapp.trim());
-  if (!hasEmail && !hasPhone) {
-    errs.email = 'Provide an email or phone / WhatsApp number.';
-    errs.phoneOrWhatsapp = 'Provide an email or phone / WhatsApp number.';
-  } else if (hasEmail && !EMAIL_RE.test(data.email.trim())) {
+  const emailTrim = data.email.trim();
+  if (!emailTrim) {
+    errs.email = 'Email address is required.';
+  } else if (!EMAIL_RE.test(emailTrim)) {
     errs.email = 'Enter a valid email address.';
   }
+  if (!data.phoneOrWhatsapp.trim()) {
+    errs.phoneOrWhatsapp = 'Phone number is required.';
+  }
+  if (!data.country.trim()) {
+    errs.country = 'Country is required.';
+  }
   if (!data.quantityAndUnit.trim()) {
-    errs.quantityAndUnit = 'Quantity and unit are required (e.g., 10 pcs).';
+    errs.quantityAndUnit = 'Required quantity is required (e.g., 10 pcs).';
   }
   return errs;
 }
@@ -94,22 +104,25 @@ export default function RfqForm({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
     const errs = validateRfqForm(form);
     setErrors(errs);
     if (Object.keys(errs).length > 0) {
-      setSubmitError('Please complete all required RFQ fields below.');
+      setSubmitError('Please complete all required fields highlighted below.');
       return;
     }
 
     setSubmitting(true);
+    setSubmitError('');
     try {
       const response = await submitRFQ({ ...form, sourcePage: sourceLabel });
       setResult(response);
-      if (response.mailtoUrl && typeof window !== 'undefined') {
-        window.location.href = response.mailtoUrl;
-      }
-    } catch {
-      setSubmitError('Unable to prepare email enquiry right now. Please try again.');
+    } catch (err) {
+      setSubmitError(
+        err?.message ||
+          `Unable to send your enquiry right now. Please try again or email ${SALES_ENQUIRY_EMAIL}.`
+      );
     } finally {
       setSubmitting(false);
     }
@@ -132,23 +145,24 @@ export default function RfqForm({
           <CheckCircle2 className="w-6 h-6 text-[#20B34B] shrink-0 mt-0.5" />
           <div>
             <h4 className="text-base font-bold text-[#073B8C]">
-              Enquiry Prepared for {result.recipientEmail}
+              Enquiry Sent Successfully
             </h4>
             <p className="mt-1.5 text-sm text-[#4A5B70] leading-relaxed">
               {result.message}
             </p>
             <div className="mt-4 bg-white rounded-xl border border-[#DCE4EF] p-4 text-xs text-[#4A5B70] space-y-1">
               <div>
-                <strong className="text-[#073B8C]">To:</strong>{' '}
-                {result.recipientEmail}
+                <strong className="text-[#073B8C]">Recipients:</strong>{' '}
+                {result.recipients?.join(', ') ||
+                  `${SALES_ENQUIRY_EMAIL}, ${MANAGEMENT_ENQUIRY_EMAIL}`}
               </div>
               <div>
                 <strong className="text-[#073B8C]">Contact:</strong>{' '}
                 {result.payload.contactName} ({result.payload.companyName})
               </div>
               <div>
-                <strong className="text-[#073B8C]">Category:</strong>{' '}
-                {result.payload.productCategory}
+                <strong className="text-[#073B8C]">Product:</strong>{' '}
+                {result.payload.productName || result.payload.productCategory}
               </div>
               <div>
                 <strong className="text-[#073B8C]">Quantity:</strong>{' '}
@@ -156,13 +170,6 @@ export default function RfqForm({
               </div>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a
-                href={result.mailtoUrl}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#16865B] hover:bg-[#126947] text-white text-sm font-bold transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                <span>Open Email App ({result.recipientEmail})</span>
-              </a>
               <button
                 type="button"
                 onClick={() => {
@@ -193,6 +200,17 @@ export default function RfqForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+      {/* Honeypot field for spam bots */}
+      <input
+        type="text"
+        name="website"
+        value={form.website}
+        onChange={handleChange}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       {submitError && (
         <div
           role="alert"
@@ -251,7 +269,7 @@ export default function RfqForm({
             htmlFor={`${idPrefix}-email`}
             className="block text-xs font-bold uppercase tracking-wide text-[#073B8C] mb-1.5"
           >
-            Email Address
+            Email Address <span className="text-red-600">*</span>
           </label>
           <input
             id={`${idPrefix}-email`}
@@ -272,7 +290,7 @@ export default function RfqForm({
             htmlFor={`${idPrefix}-phone`}
             className="block text-xs font-bold uppercase tracking-wide text-[#073B8C] mb-1.5"
           >
-            Phone / WhatsApp
+            Phone Number <span className="text-red-600">*</span>
           </label>
           <input
             id={`${idPrefix}-phone`}
@@ -288,6 +306,45 @@ export default function RfqForm({
               {errors.phoneOrWhatsapp}
             </p>
           )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label
+            htmlFor={`${idPrefix}-country`}
+            className="block text-xs font-bold uppercase tracking-wide text-[#073B8C] mb-1.5"
+          >
+            Country <span className="text-red-600">*</span>
+          </label>
+          <input
+            id={`${idPrefix}-country`}
+            name="country"
+            value={form.country}
+            onChange={handleChange}
+            placeholder="e.g., India, UAE, Singapore"
+            className={fieldCls(Boolean(errors.country))}
+          />
+          {errors.country && (
+            <p className="mt-1 text-xs text-red-600">{errors.country}</p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor={`${idPrefix}-location`}
+            className="block text-xs font-bold uppercase tracking-wide text-[#073B8C] mb-1.5"
+          >
+            Delivery City / Port
+          </label>
+          <input
+            id={`${idPrefix}-location`}
+            name="deliveryLocation"
+            value={form.deliveryLocation}
+            onChange={handleChange}
+            placeholder="City or destination port"
+            className={fieldCls(false)}
+          />
         </div>
       </div>
 
@@ -390,23 +447,6 @@ export default function RfqForm({
             className={fieldCls(false)}
           />
         </div>
-
-        <div>
-          <label
-            htmlFor={`${idPrefix}-location`}
-            className="block text-xs font-bold uppercase tracking-wide text-[#073B8C] mb-1.5"
-          >
-            Delivery Location
-          </label>
-          <input
-            id={`${idPrefix}-location`}
-            name="deliveryLocation"
-            value={form.deliveryLocation}
-            onChange={handleChange}
-            placeholder="City / Port / Country"
-            className={fieldCls(false)}
-          />
-        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -477,12 +517,12 @@ export default function RfqForm({
           disabled={submitting}
           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0D7A8A] hover:bg-[#096573] disabled:opacity-65 text-white text-sm font-bold transition-colors cursor-pointer"
         >
-          <span>{submitting ? 'Preparing Email...' : submitLabel}</span>
+          <span>{submitting ? 'Sending Enquiry...' : submitLabel}</span>
           <Send className="w-4 h-4" />
         </button>
 
         <span className="text-xs text-[#64748B]">
-          Opens your email app addressed directly to Sales@rexonglobal.in
+          Sent directly to {SALES_ENQUIRY_EMAIL} &amp; {MANAGEMENT_ENQUIRY_EMAIL}
         </span>
       </div>
     </form>

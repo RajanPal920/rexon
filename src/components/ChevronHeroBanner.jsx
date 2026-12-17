@@ -111,7 +111,7 @@ export default function ChevronHeroBanner({
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-8 sm:py-14 lg:py-20 lg:min-h-[470px] flex items-center">
+      <div className="relative z-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-8 sm:py-14 lg:py-20 lg:min-h-[700px] xl:min-h-[700px] flex items-center">
         <div className="w-full lg:w-[46%] xl:w-[45%]">
           {/* Breadcrumb */}
           <motion.nav

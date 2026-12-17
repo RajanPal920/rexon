@@ -11,6 +11,7 @@ import catGaugesImg from '../assets/images/cat-gauges.webp';
 import catChemicalsImg from '../assets/images/cat-chemicals.jpg';
 import catPrvImg from '../assets/images/cat-prv.webp';
 import catRuptureDisksImg from '../assets/images/cat-rupture-disks.webp';
+import wearTearCategoryImg from '../assets/products/wear-tear/wear-tear-category.webp';
 
 import collageIsoTankImg from '../assets/images/collage-iso-tank.webp';
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
@@ -266,6 +267,34 @@ export const PRODUCTS_SECTION = {
         'Pre-assembled rupture discs with PTFE gaskets',
         'Disc mounting holders & telltale accessories',
         'Replacement gaskets & seals for PRV combinations',
+      ],
+    },
+    {
+      id: 'wear-and-tear',
+      slug: 'wear-and-tear-suppliers-in-mumbai',
+      code: 'CAT 09',
+      title: 'Wear & Tear',
+      shortDescription:
+        'ISO tank container wear and tear consumables, protective coatings, insulation, fasteners, rivets, structural frame profiles, corner castings, FRP cladding, and pipe bends.',
+      image: wearTearCategoryImg,
+      imageAlt:
+        'Stainless steel fasteners, rivets, welding rods, grinding wheel, and pipe bend fittings for ISO tank wear and tear maintenance',
+      subcategories: [
+        'Paint',
+        'Scrubber',
+        'Welding Rod',
+        'RFID Seal Provision',
+        'Insulation',
+        'Rivets',
+        'Fasteners',
+        'Grinding Wheel',
+        'SS Tie Rod',
+        'Frame Material',
+        'Casting',
+        'Decals & Logo',
+        'FRP Cladding',
+        'Bends',
+        'Bending',
       ],
     },
   ],

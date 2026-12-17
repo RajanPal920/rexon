@@ -60,9 +60,9 @@ export default function AboutStyleHero({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[580px] lg:min-h-[650px]">
+      <div className="relative z-10 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[630px] lg:min-h-[700px] xl:min-h-[700px]">
         {/* Left Column: Breadcrumb, Bold Display Headline, Intro & Scroll Indicator */}
-        <div className="lg:col-span-5 flex flex-col justify-between px-4 sm:px-8 lg:pl-12 xl:pl-16 lg:pr-8 pt-8 pb-8 sm:py-12 lg:py-14">
+        <div className="lg:col-span-5 flex flex-col justify-between px-4 sm:px-8 lg:pl-12 xl:pl-16 lg:pr-8 pt-10 pb-10 sm:py-14 lg:py-16">
           {/* Breadcrumb Navigation */}
           <motion.nav
             aria-label="Breadcrumb"
@@ -115,9 +115,8 @@ export default function AboutStyleHero({
                 return (
                   <span key={lineText} className="block overflow-hidden pb-0.5">
                     <motion.span
-                      className={`block ${
-                        isAccent ? 'text-[#4ADE80]' : 'text-white'
-                      }`}
+                      className={`block ${isAccent ? 'text-[#4ADE80]' : 'text-white'
+                        }`}
                       initial={{ y: '105%', opacity: 0 }}
                       animate={{ y: '0%', opacity: 1 }}
                       transition={{
@@ -179,7 +178,7 @@ export default function AboutStyleHero({
         </div>
 
         {/* Right Column: Masked Photographic Stage + Secondary Layered Parallax Inset */}
-        <div className="lg:col-span-7 relative flex items-stretch min-h-[340px] sm:min-h-[440px] lg:min-h-full">
+        <div className="lg:col-span-7 relative flex items-stretch min-h-[380px] sm:min-h-[480px] lg:min-h-full">
           <div className="relative w-full overflow-hidden lg:p-6 xl:p-8 flex items-stretch">
             <motion.div
               key={`stage-${primaryImage}`}
@@ -190,7 +189,7 @@ export default function AboutStyleHero({
                 clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
               }}
               transition={{ duration: 0.9, ease: INDUSTRIAL_EASE }}
-              className="relative w-full h-full min-h-[320px] sm:min-h-[420px] lg:rounded-[28px] overflow-hidden border border-white/20 shadow-[0_24px_54px_rgba(4,16,38,0.45)] bg-[#0D2E54]"
+              className="relative w-full h-full min-h-[360px] sm:min-h-[460px] lg:rounded-[28px] overflow-hidden border border-white/20 shadow-[0_24px_54px_rgba(4,16,38,0.45)] bg-[#0D2E54]"
             >
               <motion.img
                 key={`img-${primaryImage}`}

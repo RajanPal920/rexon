@@ -16,6 +16,7 @@ import {
     ShieldAlert,
     ShieldCheck,
     SlidersHorizontal,
+    Wrench,
 } from 'lucide-react';
 import { INDUSTRIAL_EASE, SectionReveal } from '../components/Reveal';
 import {
@@ -33,6 +34,7 @@ const CATEGORY_ICONS = {
     'cleaning-chemicals': FlaskConical,
     'prv-valves': ShieldAlert,
     'rupture-disks': Disc,
+    'wear-and-tear': Wrench,
 };
 
 export default function CategoryDetailPage({ onRequestQuote }) {
@@ -108,7 +110,7 @@ export default function CategoryDetailPage({ onRequestQuote }) {
             {/* A. HERO */}
             <section className="relative overflow-hidden bg-[#123B68] text-white border-b border-white/15">
                 <div className="rexon-hero-blueprint-dark absolute inset-0 pointer-events-none opacity-85" aria-hidden="true" />
-                <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-18">
+                <div className="relative z-10 max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-18 min-h-[630px] lg:min-h-[700px] xl:min-h-[700px] flex flex-col justify-center">
                     <motion.nav
                         aria-label="Breadcrumb"
                         initial={{ opacity: 0, y: 8 }}
@@ -237,34 +239,51 @@ export default function CategoryDetailPage({ onRequestQuote }) {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                                 {(product.subItems || []).map((sub) => (
-                                    <Link
+                                    <article
                                         key={sub.slug}
-                                        to={`/sub-product/${sub.slug}`}
                                         className="group rounded-xl bg-white border border-[#DCE5F0] hover:border-[#16865B] overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col"
                                     >
-                                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-white p-3 border-b border-[#EDF2F7] flex items-center justify-center">
+                                        <Link
+                                            to={`/sub-product/${sub.slug}`}
+                                            className="relative aspect-[4/3] w-full overflow-hidden bg-white p-3 border-b border-[#EDF2F7] flex items-center justify-center"
+                                        >
                                             <img
                                                 src={sub.image || product.image}
                                                 alt={sub.imageAlt || sub.name}
                                                 loading="lazy"
                                                 className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
                                             />
-                                        </div>
-                                        <div className="p-4 flex flex-col justify-between gap-2 flex-1">
+                                        </Link>
+                                        <div className="p-4 flex flex-col justify-between gap-3 flex-1">
                                             <div>
-                                                <span className="text-sm font-bold text-[#123B68] group-hover:text-[#16865B] transition-colors leading-snug block">
+                                                <Link
+                                                    to={`/sub-product/${sub.slug}`}
+                                                    className="text-sm font-bold text-[#123B68] group-hover:text-[#16865B] transition-colors leading-snug block"
+                                                >
                                                     {sub.name}
-                                                </span>
+                                                </Link>
                                                 <p className="mt-1.5 text-xs text-[#4A5568] leading-relaxed line-clamp-2">
                                                     {sub.shortHighlight}
                                                 </p>
                                             </div>
-                                            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[#16865B]">
-                                                <span>View Details</span>
-                                                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                                            </span>
+                                            <div className="flex items-center justify-between gap-2 pt-1">
+                                                <Link
+                                                    to={`/sub-product/${sub.slug}`}
+                                                    className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[#16865B] hover:text-[#123B68] transition-colors"
+                                                >
+                                                    <span>View Details</span>
+                                                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                                                </Link>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => onRequestQuote?.(product.quoteCategory, sub.name)}
+                                                    className="inline-flex items-center justify-center px-3 py-1.5 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-[11px] font-bold uppercase tracking-wide transition-colors cursor-pointer"
+                                                >
+                                                    Get a Quote
+                                                </button>
+                                            </div>
                                         </div>
-                                    </Link>
+                                    </article>
                                 ))}
                             </div>
                         </div>
@@ -354,8 +373,8 @@ export default function CategoryDetailPage({ onRequestQuote }) {
                             const RelIcon = CATEGORY_ICONS[rel.categoryId] || CircleDot;
                             return (
                                 <article key={rel.slug} className="group h-full flex flex-col bg-white rounded-[14px] border border-[#DCE5F0] overflow-hidden shadow-[0_6px_22px_rgba(18,59,104,0.06)] hover:shadow-[0_20px_44px_rgba(18,59,104,0.12)] hover:-translate-y-1 transition-all duration-300">
-                                    <Link to={`/product/${rel.slug}`} className="relative h-52 w-full overflow-hidden bg-[#F4F7FB] block">
-                                        <img src={rel.image} alt={rel.imageAlt} loading="lazy" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                                    <Link to={`/product/${rel.slug}`} className="relative h-56 w-full overflow-hidden bg-white p-4 border-b border-[#EDF2F7] flex items-center justify-center">
+                                        <img src={rel.image} alt={rel.imageAlt} loading="lazy" className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500" />
                                         <div className={`absolute top-0 left-0 w-12 h-12 z-10 pointer-events-none ${isGreen ? 'bg-[#16865B]' : 'bg-[#123B68]'}`} style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} aria-hidden="true" />
                                     </Link>
                                     <div className="relative px-6 pb-6 pt-0 flex flex-col flex-1 bg-white">

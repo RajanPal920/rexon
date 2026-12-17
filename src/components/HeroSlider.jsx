@@ -102,7 +102,7 @@ export default function HeroSlider({ onRequestQuote }) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[600px] sm:min-h-[650px] lg:min-h-[670px] xl:min-h-[720px]">
+      <div className="relative z-10 w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[630px] lg:min-h-[700px] xl:min-h-[700px]">
         {/* LEFT COLUMN: Editorial Typography, Controls & Progress */}
         <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between px-4 sm:px-8 lg:pl-10 xl:pl-16 lg:pr-8 pt-8 pb-7 sm:py-11 lg:py-12">
           {/* Top Slide Telemetry Bar */}
@@ -334,7 +334,7 @@ export default function HeroSlider({ onRequestQuote }) {
 
         {/* RIGHT COLUMN: Asymmetric Diagonal Masked Industrial Photographic Stage */}
         <div className="lg:col-span-6 xl:col-span-6 relative flex items-stretch">
-          <div className="relative w-full h-[320px] sm:h-[420px] lg:h-full overflow-hidden">
+          <div className="relative w-full h-[360px] sm:h-[460px] lg:h-full overflow-hidden">
             {/* Subtle Teal/Navy Diagonal Structural Seam on Desktop */}
             <div
               className="rexon-hero-diagonal-accent hidden lg:block absolute inset-0 z-20 bg-gradient-to-b from-[#073B8C] to-[#0D7A8A] pointer-events-none"

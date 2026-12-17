@@ -21,7 +21,6 @@ const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const CategoryDetailPage = lazy(() => import('./pages/CategoryDetailPage'));
 const SubProductDetailPage = lazy(() => import('./pages/SubProductDetailPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
-const MaterialPage = lazy(() => import('./pages/MaterialPage'));
 const CertificatePage = lazy(() => import('./pages/CertificatePage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
@@ -54,11 +53,6 @@ const ROUTE_SEO = {
     title: 'REXON | Our Products — ISO Tank Container Spare Parts & Chemicals',
     description:
       'Browse REXON ISO tank container spare parts including gaskets, flanges, valves, siphon tubes, gauges, PRVs, rupture disks, and cleaning chemicals.',
-  },
-  '/material': {
-    title: 'REXON | Material & Compatibility Guide — ISO Tank Equipment',
-    description:
-      'Reference sealing materials (PTFE, EPDM, NBR, FKM), stainless steel fittings, and chemical cleaning SDS guidance for ISO tank equipment.',
   },
   '/certificates': {
     title: 'REXON | Certificates — Statutory GST Registration Documentation',
@@ -272,17 +266,11 @@ export default function App() {
               />
               <Route
                 path="/material"
-                element={
-                  <MaterialPage
-                    onRequestQuote={(categoryTitle) =>
-                      openQuoteModal(categoryTitle)
-                    }
-                  />
-                }
+                element={<Navigate to="/services" replace />}
               />
               <Route
                 path="/materials"
-                element={<Navigate to="/material" replace />}
+                element={<Navigate to="/services" replace />}
               />
               <Route
                 path="/certificates"

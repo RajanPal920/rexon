@@ -12,6 +12,22 @@ import whyValveDetailImg from '../assets/images/why-valve-detail.jpg';
 import whyGaugeDetailImg from '../assets/images/why-gauge-detail.jpg';
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
 import temperatureGaugeRexonImg from '../assets/products/gauges/temperature-gauge-rexon.webp';
+import wearTearCategoryImg from '../assets/products/wear-tear/wear-tear-category.webp';
+import wtPaintImg from '../assets/products/wear-tear/paint.webp';
+import wtScrubberImg from '../assets/products/wear-tear/scrubber.webp';
+import wtWeldingRodImg from '../assets/products/wear-tear/welding-rod.webp';
+import wtRfidSealImg from '../assets/products/wear-tear/rfid-seal-provision.webp';
+import wtInsulationImg from '../assets/products/wear-tear/insulation.webp';
+import wtRivetsImg from '../assets/products/wear-tear/rivets.webp';
+import wtFastenersImg from '../assets/products/wear-tear/fasteners.webp';
+import wtGrindingWheelImg from '../assets/products/wear-tear/grinding-wheel.webp';
+import wtSsTieRodImg from '../assets/products/wear-tear/ss-tie-rod.webp';
+import wtFrameMaterialImg from '../assets/products/wear-tear/frame-material.webp';
+import wtCastingImg from '../assets/products/wear-tear/casting.webp';
+import wtDecalsLogoImg from '../assets/products/wear-tear/decals-logo.webp';
+import wtFrpCladdingImg from '../assets/products/wear-tear/frp-cladding.webp';
+import wtBendsImg from '../assets/products/wear-tear/bends.webp';
+import wtBendingImg from '../assets/products/wear-tear/bending.webp';
 
 // subproduct images
 
@@ -47,6 +63,9 @@ import rexonAlkaforceImg from '../assets/products/chemicals/rexon-alkaforce.jpg'
 import rexonHardliftImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
 import rexonScalecutImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
 import rexonUltrasmtllImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
+
+import picklingPassivationImg from "../assets/products/chemicals/rexon-alkaforce.jpg"
+import neutralizationSolutionImg from "../assets/products/chemicals/rexon-alkaforce.jpg"
 
 
 // valves
@@ -901,13 +920,13 @@ const CATEGORY_BLUEPRINTS = [
         name: 'REXON ALKAFORCE',
         image: rexonAlkaforceImg,
         shortHighlight:
-          'High-alkalinity depot-grade cleaner built for routine interior spinner-head tank washing cycles.',
+          'Heavy-duty alkaline cleaner removing stubborn oil, grease, fatty residues, and general oily contamination from chemical tankers.',
         purpose:
-          'Assists commercial cleaning bays with efficient turnaround of empty returned ISO tanks.',
+          'Cleans tank interiors, pipelines, valves, and associated equipment for reliable turnaround.',
         applicationFocus:
-          'Automated high-pressure rotary wash racks at container depots.',
+          'Chemical tanker cleaning where oily and greasy residues require effective removal.',
         seoDescription:
-          'REXON ALKAFORCE ISO tank cleaning chemical supplied in Mumbai by REXON.',
+          'REXON ALKAFORCE heavy-duty alkaline cleaner for ISO tank containers supplied in Mumbai by REXON.',
       },
       {
         slug: 'rexon-hardlift-suppliers-in-mumbai',
@@ -922,18 +941,19 @@ const CATEGORY_BLUEPRINTS = [
         seoDescription:
           'REXON HARDLIFT industrial tank degreasing and residue-removal product supplied in Mumbai by REXON.',
       },
+
       {
         slug: 'rexon-scalecut-suppliers-in-mumbai',
         name: 'REXON SCALECUT',
         image: rexonScalecutImg,
         shortHighlight:
-          'Specialty scale-removal formulation addressing difficult industrial stains, mineral scale, and passivation care.',
+          'Acid-based cleaner formulated to remove compatible mineral deposits, inorganic scale, and alkaline residues from industrial surfaces.',
         purpose:
-          'Addresses non-standard tank cleaning challenges following technical assessment.',
+          'Descales compatible tanker surfaces and equipment, subject to material and cargo compatibility checks.',
         applicationFocus:
-          'Specialized depot cleaning bays handling demanding industrial cargoes.',
+          'Tanker descaling and removal of mineral and alkaline deposits on compatible surfaces.',
         seoDescription:
-          'REXON SCALECUT specialty industrial ISO tank cleaning formulation supplied in Mumbai by REXON.',
+          'REXON SCALECUT acid-based descaling cleaner for ISO tank containers supplied in Mumbai by REXON.',
       },
       {
         slug: 'rexon-ultrasmell-suppliers-in-mumbai',
@@ -947,6 +967,32 @@ const CATEGORY_BLUEPRINTS = [
           'Multi-chemical ISO tank fleets requiring strict cross-contamination control.',
         seoDescription:
           'REXON ULTRASMELL cargo-specific ISO tank cleaning product supplied with SDS review in Mumbai by REXON.',
+      },
+      {
+        slug: 'pickling-passivation-suppliers-in-mumbai',
+        name: 'Pickling Passivation',
+        image: picklingPassivationImg,
+        shortHighlight:
+          'Two-stage chemical treatment removing free iron, surface contaminants, and restoring the passive chrome-oxide layer on stainless steel.',
+        purpose:
+          'Restores corrosion resistance and clean surface finish on stainless steel tank interiors, pipelines, and fittings after fabrication or weld repairs.',
+        applicationFocus:
+          'New-build tanks, repaired weld zones, and stainless steel tank interiors requiring passivation.',
+        seoDescription:
+          'Pickling passivation chemicals for ISO tank container stainless steel surfaces supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'neutralization-solution-suppliers-in-mumbai',
+        name: 'Neutralization Solution',
+        image: neutralizationSolutionImg,
+        shortHighlight:
+          'Balanced neutralizing solution to bring residual acidic or alkaline wash water back to safe pH before discharge.',
+        purpose:
+          'Neutralizes acidic or alkaline cleaning residues so wash effluent meets safe discharge limits and protects downstream equipment.',
+        applicationFocus:
+          'Depot wash bays neutralizing spent acid/alkaline cleaners after tank cleaning cycles.',
+        seoDescription:
+          'Neutralization solutions for ISO tank cleaning wash effluent supplied in Mumbai by REXON.',
       },
     ],
   },
@@ -1165,6 +1211,255 @@ const CATEGORY_BLUEPRINTS = [
           'Post-inspection reassembly at repair workshops and tank depots.',
         seoDescription:
           'Replacement gaskets and seals for ISO tank PRV and rupture disc combinations supplied in Mumbai by REXON.',
+      },
+    ],
+  },
+  {
+    id: 'wear-and-tear',
+    slug: 'wear-and-tear-suppliers-in-mumbai',
+    name: 'Wear & Tear',
+    quoteCategory: 'Wear & Tear',
+    image: wearTearCategoryImg,
+    imageAlt:
+      'Industrial stainless fasteners, blind rivets, welding rods, grinding discs, and pipe bends for ISO tank wear and tear maintenance',
+    gallery: [
+      {
+        src: wearTearCategoryImg,
+        alt: 'ISO tank container wear and tear maintenance hardware and consumables',
+      },
+    ],
+    shortDescription:
+      'Industrial wear and tear consumables, marine coatings, thermal insulation, stainless fasteners, welding rods, structural frame materials, corner castings, FRP cladding, and pipe bends.',
+    seo: {
+      title:
+        'Wear & Tear ISO Tank Maintenance Supplies in Mumbai | REXON Global',
+      description:
+        'REXON supplies ISO tank container wear and tear consumables including paint, scrubbers, welding rods, RFID seal provisions, insulation, rivets, fasteners, grinding wheels, tie rods, frame material, castings, decals, FRP cladding, and pipe bends in Mumbai.',
+    },
+    overview: {
+      intro:
+        'Routine ISO tank container turnaround, 2.5-year / 5-year statutory refurbishment, and depot repair lines rely on durable structural hardware, surface protection, and workshop consumables.',
+      purpose:
+        'Provides consolidated B2B sourcing for cladding, thermal insulation, stainless fasteners, corner castings, welding/grinding consumables, decals, and custom bent pipework.',
+      variantsNote:
+        'Dimensions, stainless steel grades (SS304 / SS316), coating specifications, and structural profile sizes must be verified against tank workshop repair drawings.',
+    },
+    specifications: [
+      { label: 'Equipment Focus', value: 'ISO Tank Refurbishment, Frame & Cladding Repair' },
+      { label: 'Product Scope', value: '15 dedicated wear, structural & consumable product lines' },
+      { label: 'Material Options', value: 'SS304 / SS316 stainless steel, Corten/structural steel, FRP & mineral wool' },
+      {
+        label: 'Required RFQ Details',
+        value: 'Item name, grade/dimension, quantity, and tank frame or shell drawing reference',
+      },
+      { label: 'Location Coverage', value: 'Supplied from Kalamboli, Navi Mumbai' },
+    ],
+    applications: [
+      'ISO tank depot turnaround repairs, cladding replacement, and exterior repainting',
+      'Structural frame straightening, corner casting replacement, and tie-rod assembly',
+      'Workshop welding, grinding, surface preparation, and tank interior scrubbing',
+      'Fleet re-branding with durable hazard placards, decals, and RFID seal provisions',
+    ],
+    relatedSlugs: [
+      'flanges-fittings-connections-suppliers-in-mumbai',
+      'gaskets-sealing-products-suppliers-in-mumbai',
+      'valves-associated-parts-suppliers-in-mumbai',
+    ],
+    subProducts: [
+      {
+        slug: 'paint-suppliers-in-mumbai',
+        name: 'Paint',
+        image: wtPaintImg,
+        shortHighlight:
+          'Marine-grade and chemical-resistant industrial protective coatings for ISO tank frames and outer shells.',
+        purpose:
+          'Protects structural carbon steel frames and exterior tank surfaces against marine salt spray, weather, and chemical spills.',
+        applicationFocus:
+          'ISO tank frame touch-ups, full depot repainting, and corrosion barrier priming.',
+        seoDescription:
+          'Industrial protective paint and marine coatings for ISO tank containers supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'scrubber-suppliers-in-mumbai',
+        name: 'Scrubber',
+        image: wtScrubberImg,
+        shortHighlight:
+          'Heavy-duty industrial abrasive scrubber pads and stainless-bristle brushes for tank interior and surface prep.',
+        purpose:
+          'Removes stubborn cargo residues, scale, and oxidation cleanly without contaminating stainless tank shells.',
+        applicationFocus:
+          'ISO tank cleaning bays, pre-inspection buffing, and manual weld-seam cleaning.',
+        seoDescription:
+          'Industrial tank cleaning scrubbers and stainless wire brushes supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'welding-rod-suppliers-in-mumbai',
+        name: 'Welding Rod',
+        image: wtWeldingRodImg,
+        shortHighlight:
+          'Stainless steel TIG filler rods and flux-coated electrodes matched to ISO tank shell and frame repair welding.',
+        purpose:
+          'Delivers clean, corrosion-resistant weld joints across SS316L shells, cladding brackets, and carbon-steel frames.',
+        applicationFocus:
+          'Certified tank repair workshops, nozzle re-welding, and structural frame fabrication.',
+        seoDescription:
+          'Stainless steel TIG and arc welding rods for ISO tank repair supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'rfid-seal-provision-suppliers-in-mumbai',
+        name: 'RFID Seal Provision',
+        image: wtRfidSealImg,
+        shortHighlight:
+          'Stainless steel RFID security seal brackets, tamper-evident seal lugs, and mounting provisions for tank closures.',
+        purpose:
+          'Enables secure customs/cargo sealing and RFID asset tracking across manlids and discharge valve boxes.',
+        applicationFocus:
+          'ISO tank manlid latches, bottom outlet spill boxes, and top airline enclosures.',
+        seoDescription:
+          'ISO tank RFID seal mounting provisions and security seal brackets supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'insulation-suppliers-in-mumbai',
+        name: 'Insulation',
+        image: wtInsulationImg,
+        shortHighlight:
+          'Thermal mineral wool and rockwool insulation rolls and slabs for heated and temperature-controlled ISO tanks.',
+        purpose:
+          'Minimizes heat loss during steam/glycol heating and shields temperature-sensitive cargoes from ambient swings.',
+        applicationFocus:
+          'Tank barrel thermal jacketing beneath FRP or stainless outer cladding.',
+        seoDescription:
+          'Industrial rockwool and mineral wool thermal insulation for ISO tanks supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'rivets-suppliers-in-mumbai',
+        name: 'Rivets',
+        image: wtRivetsImg,
+        shortHighlight:
+          'Corrosion-resistant stainless steel blind pop rivets and structural rivets for cladding and nameplates.',
+        purpose:
+          'Provides vibration-proof mechanical fastening for outer cladding bands, data plates, and walkway brackets.',
+        applicationFocus:
+          'FRP/aluminum cladding re-sheeting and tank identification plate mounting.',
+        seoDescription:
+          'Stainless steel blind rivets and structural rivets for ISO tank cladding supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'fasteners-suppliers-in-mumbai',
+        name: 'Fasteners',
+        image: wtFastenersImg,
+        shortHighlight:
+          'SS304 and SS316 hex bolts, swing bolts, stud bolts, hex nuts, flat washers, and spring lock washers.',
+        purpose:
+          'Secures flanges, manway covers, valve assemblies, and external frame walkways under marine service.',
+        applicationFocus:
+          'General tank maintenance, flange bolting, and valve kit overhauls.',
+        seoDescription:
+          'SS316 and SS304 stainless steel industrial fasteners, bolts, nuts, and washers supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'grinding-wheel-suppliers-in-mumbai',
+        name: 'Grinding Wheel',
+        image: wtGrindingWheelImg,
+        shortHighlight:
+          'Contaminant-free industrial cutting discs and depressed-center grinding wheels for stainless and structural steel.',
+        purpose:
+          'Supports clean weld dressing, bevel preparation, and damaged frame member cut-out without iron contamination.',
+        applicationFocus:
+          'Tank repair workshops, pipework beveling, and frame refurbishment.',
+        seoDescription:
+          'Industrial stainless steel cutting and grinding wheels supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'ss-tie-rod-suppliers-in-mumbai',
+        name: 'SS Tie Rod',
+        image: wtSsTieRodImg,
+        shortHighlight:
+          'Precision-threaded stainless steel tie rods with matching hex nuts and washers for tank structural assemblies.',
+        purpose:
+          'Maintains axial tension across cladding retention bands, saddle supports, and valve box mountings.',
+        applicationFocus:
+          'Tank barrel clamping rings, support saddles, and frame tensioning.',
+        seoDescription:
+          'Stainless steel threaded tie rods and hardware supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'frame-material-suppliers-in-mumbai',
+        name: 'Frame Material',
+        image: wtFrameMaterialImg,
+        shortHighlight:
+          'Structural square/rectangular hollow sections, corner diagonals, and gusset steel profiles for tank frames.',
+        purpose:
+          'Restores ISO container stacking strength, racking rigidity, and dimensional geometry after impact damage.',
+        applicationFocus:
+          '20ft ISO tank frame rail, cross-member, and corner post structural repairs.',
+        seoDescription:
+          'ISO tank structural steel frame profiles and hollow sections supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'casting-suppliers-in-mumbai',
+        name: 'Casting',
+        image: wtCastingImg,
+        shortHighlight:
+          'Heavy-duty ISO 1161 standard container corner castings for top and bottom corner structural assemblies.',
+        purpose:
+          'Provides certified twistlock lifting, lashing, and stacking load-bearing points on tank frames.',
+        applicationFocus:
+          'ISO tank frame corner replacement and heavy container refurbishment.',
+        seoDescription:
+          'ISO container corner castings for ISO tank frames supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'decals-and-logo-suppliers-in-mumbai',
+        name: 'Decals & Logo',
+        image: wtDecalsLogoImg,
+        shortHighlight:
+          'Weatherproof vinyl safety decals, IMDG hazard placards, weight/capacity stencils, and custom fleet logos.',
+        purpose:
+          'Ensures clear regulatory tank identification, hazard communication, and operator branding on outer cladding.',
+        applicationFocus:
+          'Post-repainting tank re-labeling, statutory decal replacement, and fleet branding.',
+        seoDescription:
+          'ISO tank safety decals, hazard placards, and custom fleet vinyl logos supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'frp-cladding-suppliers-in-mumbai',
+        name: 'FRP Cladding',
+        image: wtFrpCladdingImg,
+        shortHighlight:
+          'High-gloss UV-stabilized Fiberglass Reinforced Plastic (FRP) outer cladding sheets and end-cap sections.',
+        purpose:
+          'Shields mineral wool insulation from moisture ingress, UV degradation, and minor mechanical impact.',
+        applicationFocus:
+          'Insulated ISO tank outer barrel re-cladding and panel patch repairs.',
+        seoDescription:
+          'FRP outer cladding panels and tank insulation jacketing supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'bends-suppliers-in-mumbai',
+        name: 'Bends',
+        image: wtBendsImg,
+        shortHighlight:
+          'Seamless and welded SS316L 90-degree and 45-degree butt-weld pipe bends and long-radius elbows.',
+        purpose:
+          'Provides smooth directional flow transitions in discharge manifolds, steam heating coils, and airline piping.',
+        applicationFocus:
+          'ISO tank bottom discharge lines, vapour return piping, and heating loops.',
+        seoDescription:
+          'Stainless steel butt-weld pipe bends and elbows for ISO tanks supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'bending-suppliers-in-mumbai',
+        name: 'Bending',
+        image: wtBendingImg,
+        shortHighlight:
+          'Custom-formed stainless steel bent tubes, siphon/pigtail loops, and precision pipe bending sub-assemblies.',
+        purpose:
+          'Delivers ready-to-fit formed pipe sections matching tank internal dip tubes, steam manifolds, and instrument loops.',
+        applicationFocus:
+          'Custom ISO tank pipework fabrication, steam coil sections, and instrument pigtails.',
+        seoDescription:
+          'Custom stainless steel pipe and tube bending assemblies for ISO tanks supplied in Mumbai by REXON.',
       },
     ],
   },
