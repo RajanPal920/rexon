@@ -10,8 +10,8 @@ import heroFittingsValvesImg from '../assets/images/hero-fittings-valves.webp';
 import heroChemicalsWarehouseImg from '../assets/images/hero-chemicals-warehouse.webp';
 import whyValveDetailImg from '../assets/images/why-valve-detail.jpg';
 import whyGaugeDetailImg from '../assets/images/why-gauge-detail.jpg';
-import collageComponentsImg from '../assets/images/collage-components.jpg';
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
+import temperatureGaugeRexonImg from '../assets/products/gauges/temperature-gauge-rexon.webp';
 
 // subproduct images
 
@@ -34,6 +34,32 @@ import bottom6HoleImg from '../assets/products/gaskets/6-hole-bottom-envelop.jpg
 import bottom8HoleImg from '../assets/products/gaskets/8-hole-bottom-envelop.jpg';
 import tankValveEnvelop3Img from "../assets/products/gaskets/tank-to-valve-envelop-3-inch.jpg"
 import tankValveEnvelop35Img from "../assets/products/gaskets/tank-to-valve-envelop-3.5-inch.jpg"
+
+
+// pvr
+
+import catPrvthreadedImg from "../assets/products/pvr/prv-threaded-type.webp"
+import catPrvflangedImg from "../assets/products/pvr/prv-flanged-type.webp"
+
+// chemical
+
+import rexonAlkaforceImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
+import rexonHardliftImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
+import rexonScalecutImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
+import rexonUltrasmtllImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
+
+
+// valves
+
+import topDischargeValveImg from '../assets/products/valves/top-discharge-valve.jpg';
+import airlineValveImg from '../assets/products/valves/airline-valve.jpg';
+
+
+// valve internal parts
+import bottomValveORingImg from "../assets/products/valves/bottom-valve-oring.jpg"
+import bottomValveImg from "../assets/products/valves/bottom-outlet-valve.jpg"
+
+
 const VERIFICATION_NOTE =
   'Final component selection, dimensional fit, and chemical suitability must be confirmed against equipment manufacturer specifications and actual operating conditions.';
 
@@ -56,10 +82,6 @@ const CATEGORY_BLUEPRINTS = [
       {
         src: catGasketsImg,
         alt: 'Industrial gaskets and elastomeric sealing components',
-      },
-      {
-        src: collageComponentsImg,
-        alt: 'Precision machined stainless steel NW sealing seats and rings',
       },
     ],
     shortDescription:
@@ -564,69 +586,56 @@ const CATEGORY_BLUEPRINTS = [
     ],
     subProducts: [
       {
-        slug: 'bottom-outlet-valve-parts-suppliers-in-mumbai',
-        name: 'Bottom Outlet Valve Parts',
-        image: whyValveDetailImg,
+        slug: 'bottom-valve-o-ring-suppliers-in-mumbai',
+        name: 'Bottom Valve O-Ring',
+        image: bottomValveORingImg,
         shortHighlight:
-          'Internal foot-valve stems, springs, seats, shear pins, and spindle overhaul components.',
+          'Precision-molded O-ring seals for bottom outlet and foot-valve spindle assemblies.',
         purpose:
-          'Maintains primary internal shutoff integrity at the bottom discharge sump.',
+          'Prevents product leakage and maintains vacuum-tight integrity at the bottom discharge valve.',
         applicationFocus:
-          '45-degree and 90-degree ISO tank foot-valve maintenance workshops.',
+          'Foot-valve overhaul, seal replacement, and routine statutory testing.',
         seoDescription:
-          'ISO tank bottom outlet and foot-valve replacement parts supplied in Mumbai by REXON.',
+          'Bottom valve O-ring seals for ISO tank containers supplied in Mumbai by REXON.',
       },
       {
-        slug: 'butterfly-valve-parts-suppliers-in-mumbai',
-        name: 'Butterfly Valve Parts',
-        image: whyValveDetailImg,
+        slug: 'bottom-valve-suppliers-in-mumbai',
+        name: 'Bottom Valve',
+        image: bottomValveImg,
         shortHighlight:
-          'Wafer & clamped butterfly valve discs, notch plates, handles, bushes, and seal kits.',
+          'Complete bottom outlet foot-valve assemblies for 45-degree and 90-degree discharge configurations.',
         purpose:
-          'Provides secondary manual closure control along tank discharge branches and top lines.',
+          'Provides primary shutoff at the tank bottom sump for safe product discharge.',
         applicationFocus:
-          '3-inch discharge manifolds and top air/vapour return lines.',
+          'Standard 20ft ISO tank containers and tank container refurbishment workshops.',
         seoDescription:
-          'ISO tank butterfly valve assemblies, handles, discs, and parts supplied in Mumbai by REXON.',
+          'ISO tank bottom outlet foot valves supplied in Mumbai by REXON.',
       },
       {
-        slug: 'ball-valve-parts-suppliers-in-mumbai',
-        name: 'Ball Valve Parts',
-        image: catValvesImg,
+        slug: 'airline-valve-suppliers-in-mumbai',
+        name: 'Airline Valve',
+        image: airlineValveImg,
         shortHighlight:
-          'Industrial ball valve units, seats, gland packing seals, and locking handle hardware.',
+          'Top-mounted air inlet valves for controlled pressurization and venting during tank unloading.',
         purpose:
-          'Delivers quarter-turn shutoff reliability across auxiliary tank ports and CIP lines.',
+          'Regulates air or nitrogen admission into the tank dome for safe pneumatic discharge.',
         applicationFocus:
-          'Airline inlet manifolds, top discharge branches, and sampling lines.',
+          'Top dome air inlet ports on ISO tank containers.',
         seoDescription:
-          'ISO tank industrial ball valves and replacement seat kits supplied in Mumbai by REXON.',
+          'ISO tank airline valves for controlled pressurization supplied in Mumbai by REXON.',
       },
       {
-        slug: 'air-line-pneumatic-accessories-suppliers-in-mumbai',
-        name: 'Air Line / Pneumatic Accessories',
-        image: catValvesImg,
+        slug: 'top-discharge-valve-suppliers-in-mumbai',
+        name: 'Top Discharge Valve',
+        image: topDischargeValveImg,
         shortHighlight:
-          'Airline valves, pressure inlet fittings, couplers, and venting/nitrogen blanketing spares.',
+          'Top-mounted discharge valve assemblies for overhead product transfer and CIP line isolation.',
         purpose:
-          'Supports controlled pressurization and pneumatic line isolation during unloading.',
+          'Enables controlled top discharge of cargo and isolation of CIP/vapour return lines.',
         applicationFocus:
-          'Top dome air inlet ports and pneumatic remote-closure accessories.',
+          'Top discharge branches, CIP lines, and vapour return manifolds on ISO tanks.',
         seoDescription:
-          'ISO tank air line and pneumatic valve accessories supplied in Mumbai by REXON.',
-      },
-      {
-        slug: 'valve-repair-kits-and-seals-suppliers-in-mumbai',
-        name: 'Valve Repair Kits and Seals',
-        image: catGasketsImg,
-        shortHighlight:
-          'Pre-grouped O-rings, PTFE seats, stem packings, and wear bushes for valve refurbishment.',
-        purpose:
-          'Simplifies depot inventory by bundling wear seals needed for scheduled valve strip-downs.',
-        applicationFocus:
-          'Periodic statutory testing and fleet maintenance turnaround bays.',
-        seoDescription:
-          'ISO tank valve repair kits, stem packings, and seal sets supplied in Mumbai by REXON.',
+          'ISO tank top discharge valves for overhead product transfer supplied in Mumbai by REXON.',
       },
     ],
   },
@@ -782,7 +791,7 @@ const CATEGORY_BLUEPRINTS = [
       {
         slug: 'temperature-gauges-and-thermometers-suppliers-in-mumbai',
         name: 'Temperature Gauges / Thermometers',
-        image: catGaugesImg,
+        image: temperatureGaugeRexonImg,
         shortHighlight:
           'Bimetallic and contact dial thermometers indicating internal cargo bulk temperature.',
         purpose:
@@ -818,19 +827,19 @@ const CATEGORY_BLUEPRINTS = [
         seoDescription:
           'Pressure and temperature gauge accessories and protective fittings supplied in Mumbai by REXON.',
       },
-      {
-        slug: 'instrument-connection-parts-suppliers-in-mumbai',
-        name: 'Instrument Connection Parts',
-        image: heroFittingsValvesImg,
-        shortHighlight:
-          'Threaded thermowell pockets, reducer bushings, and swivel adapters for instruments.',
-        purpose:
-          'Matches gauge stem threads cleanly into standardized tank instrumentation ports.',
-        applicationFocus:
-          'Workshop retrofits and instrument replacement across mixed fleets.',
-        seoDescription:
-          'ISO tank instrument connection adapters, thermowells, and mounting parts supplied in Mumbai by REXON.',
-      },
+      // {
+      //   slug: 'instrument-connection-parts-suppliers-in-mumbai',
+      //   name: 'Instrument Connection Parts',
+      //   image: heroFittingsValvesImg,
+      //   shortHighlight:
+      //     'Threaded thermowell pockets, reducer bushings, and swivel adapters for instruments.',
+      //   purpose:
+      //     'Matches gauge stem threads cleanly into standardized tank instrumentation ports.',
+      //   applicationFocus:
+      //     'Workshop retrofits and instrument replacement across mixed fleets.',
+      //   seoDescription:
+      //     'ISO tank instrument connection adapters, thermowells, and mounting parts supplied in Mumbai by REXON.',
+      // },
     ],
   },
   {
@@ -888,56 +897,56 @@ const CATEGORY_BLUEPRINTS = [
     ],
     subProducts: [
       {
-        slug: 'tank-cleaning-chemicals-suppliers-in-mumbai',
-        name: 'Tank Cleaning Chemicals',
-        image: catChemicalsImg,
+        slug: 'rexon-alkaforce-suppliers-in-mumbai',
+        name: 'REXON ALKAFORCE',
+        image: rexonAlkaforceImg,
         shortHighlight:
-          'Depot-grade cleaning agents supporting routine interior spinner-head tank washing cycles.',
+          'High-alkalinity depot-grade cleaner built for routine interior spinner-head tank washing cycles.',
         purpose:
           'Assists commercial cleaning bays with efficient turnaround of empty returned ISO tanks.',
         applicationFocus:
           'Automated high-pressure rotary wash racks at container depots.',
         seoDescription:
-          'ISO tank cleaning chemicals for commercial wash bays supplied in Mumbai by REXON.',
+          'REXON ALKAFORCE ISO tank cleaning chemical supplied in Mumbai by REXON.',
       },
       {
-        slug: 'degreasing-and-residue-removal-products-suppliers-in-mumbai',
-        name: 'Degreasing & Residue-Removal Products',
-        image: heroChemicalsWarehouseImg,
+        slug: 'rexon-hardlift-suppliers-in-mumbai',
+        name: 'REXON HARDLIFT',
+        image: rexonHardliftImg,
         shortHighlight:
-          'Heavy-duty alkaline and solvent-assisted cleaners tackling oil, grease, and hydrocarbon films.',
+          'Heavy-duty degreasing and residue-removal formulation tackling oil, grease, and hydrocarbon films.',
         purpose:
           'Breaks down stubborn viscous residues inside vessels and external valve boxes.',
         applicationFocus:
           'Depot wash bays cleaning lube oils, tars, and industrial greases.',
         seoDescription:
-          'Industrial tank degreasing and residue-removal cleaning products supplied in Mumbai by REXON.',
+          'REXON HARDLIFT industrial tank degreasing and residue-removal product supplied in Mumbai by REXON.',
       },
       {
-        slug: 'specialty-cleaning-formulations-suppliers-in-mumbai',
-        name: 'Specialty Cleaning Formulations',
-        image: catChemicalsImg,
+        slug: 'rexon-scalecut-suppliers-in-mumbai',
+        name: 'REXON SCALECUT',
+        image: rexonScalecutImg,
         shortHighlight:
-          'Targeted formulations addressing difficult industrial stains, scale, and passivation care.',
+          'Specialty scale-removal formulation addressing difficult industrial stains, mineral scale, and passivation care.',
         purpose:
           'Addresses non-standard tank cleaning challenges following technical assessment.',
         applicationFocus:
           'Specialized depot cleaning bays handling demanding industrial cargoes.',
         seoDescription:
-          'Specialty industrial ISO tank cleaning formulations supplied in Mumbai by REXON.',
+          'REXON SCALECUT specialty industrial ISO tank cleaning formulation supplied in Mumbai by REXON.',
       },
       {
-        slug: 'cargo-specific-cleaning-products-suppliers-in-mumbai',
-        name: 'Cargo-Specific Cleaning Products',
-        image: heroChemicalsWarehouseImg,
+        slug: 'rexon-ultrasmell-suppliers-in-mumbai',
+        name: 'REXON ULTRASMELL',
+        image: rexonUltrasmtllImg,
         shortHighlight:
-          'Tailored chemical cleaning support screened strictly against prior cargo and SDS guidance.',
+          'Cargo-specific cleaning product screened strictly against prior cargo and SDS guidance.',
         purpose:
           'Helps wash operators identify suitable cleaners matched to specific cargo histories.',
         applicationFocus:
           'Multi-chemical ISO tank fleets requiring strict cross-contamination control.',
         seoDescription:
-          'Cargo-specific ISO tank cleaning chemical solutions supplied with SDS review in Mumbai by REXON.',
+          'REXON ULTRASMELL cargo-specific ISO tank cleaning product supplied with SDS review in Mumbai by REXON.',
       },
     ],
   },
@@ -999,30 +1008,30 @@ const CATEGORY_BLUEPRINTS = [
     ],
     subProducts: [
       {
-        slug: 'spring-loaded-pressure-and-vacuum-relief-valves-suppliers-in-mumbai',
-        name: 'Spring-Loaded Pressure & Vacuum Relief Valves',
-        image: catPrvImg,
+        slug: 'prv-threaded-type-suppliers-in-mumbai',
+        name: 'PRV Threaded Type',
+        image: catPrvthreadedImg,
         shortHighlight:
-          'Top-mounted stainless spring-loaded safety valves relieving both excess pressure and vacuum.',
+          'Threaded-connection spring-loaded pressure & vacuum relief valves for quick, leak-tight mounting on ISO tank vessels.',
         purpose:
-          'Protects tank vessel structure against thermal pressure buildup or rapid unloading vacuum.',
+          'Protects tank containers against overpressure and vacuum buildup, with screw-in threaded mounting for fast installation and replacement.',
         applicationFocus:
-          'Primary safety vents on standard 20ft ISO tank containers.',
+          'ISO tank containers and vessels with threaded relief valve ports; depot servicing and valve replacement.',
         seoDescription:
-          'Spring-loaded pressure and vacuum relief valves for ISO tank containers supplied in Mumbai by REXON.',
+          'PRV Threaded Type pressure and vacuum relief valves for ISO tank containers supplied in Mumbai by REXON.',
       },
       {
-        slug: 'super-maxi-standard-tank-relief-assemblies-suppliers-in-mumbai',
-        name: 'Super-Maxi / Standard Tank Relief Assemblies',
-        image: catPrvImg,
+        slug: 'prv-flange-type-suppliers-in-mumbai',
+        name: 'PRV Flange Type',
+        image: catPrvflangedImg,
         shortHighlight:
-          'Complete flanged relief valve assemblies matched to standard ISO tank relief pads.',
+          'Flanged-connection spring-loaded pressure & vacuum relief valves engineered for standard ISO tank relief pads.',
         purpose:
-          'Allows direct swap-out installation during urgent depot turnaround or valve damage.',
+          'Protects tank vessel structure against thermal pressure buildup or rapid unloading vacuum, with bolted flange mounting for a secure, serviceable seal.',
         applicationFocus:
-          'Container leasing fleets and major repair/testing workshops.',
+          'Standard 20ft ISO tank containers with flanged relief valve pads; leasing fleets and major repair/testing workshops.',
         seoDescription:
-          'Super-maxi and standard ISO tank pressure relief valve assemblies supplied in Mumbai by REXON.',
+          'PRV Flange Type pressure and vacuum relief valves for ISO tank containers supplied in Mumbai by REXON.',
       },
       {
         slug: 'flame-arrestor-gauze-and-protective-accessories-suppliers-in-mumbai',
@@ -1065,10 +1074,6 @@ const CATEGORY_BLUEPRINTS = [
       {
         src: catRuptureDisksImg,
         alt: 'Stainless steel Rupture Disks and holder assembly',
-      },
-      {
-        src: collageComponentsImg,
-        alt: 'Precision machined stainless steel sealing rings and flanged seats',
       },
     ],
     shortDescription:
@@ -1138,7 +1143,7 @@ const CATEGORY_BLUEPRINTS = [
       {
         slug: 'disc-mounting-holders-and-telltale-accessories-suppliers-in-mumbai',
         name: 'Disc Mounting Holders & Telltale Accessories',
-        image: collageComponentsImg,
+        image: catRuptureDisksImg,
         shortHighlight:
           'Machined disc holders, backing rings, and telltale indicator port hardware.',
         purpose:

@@ -119,13 +119,13 @@ export default function ProductsSection() {
                   <Link
                     to={detailPath}
                     aria-label={product.title}
-                    className="relative h-[220px] sm:h-[235px] xl:h-[245px] w-full overflow-hidden bg-[#F4F7FB] block"
+                    className="relative h-[230px] sm:h-[245px] xl:h-[255px] w-full overflow-hidden bg-white p-4 border-b border-[#EDF2F7] flex items-center justify-center"
                   >
                     <img
                       src={product.image}
                       alt={product.imageAlt}
                       loading="lazy"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     />
 
                     {/* Geometric Upper-Left Diagonal Corner Accent */}

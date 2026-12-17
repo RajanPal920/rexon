@@ -199,21 +199,13 @@ export default function ProductsPage({ onRequestQuote }) {
                       <Link
                         to={detailPath}
                         aria-label={product.title}
-                        className="relative h-64 sm:h-84 w-full overflow-hidden bg-[#F4F7FB] block"
+                        className="relative aspect-[4/3] w-full overflow-hidden bg-white p-4 border-b border-[#EDF2F7] flex items-center justify-center"
                       >
                         <img
                           src={product.image}
                           alt={product.imageAlt}
                           loading="lazy"
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                        />
-                        <div
-                          className={`absolute top-0 left-0 w-12 h-12 z-10 pointer-events-none ${isGreen ? 'bg-[#16865B]' : 'bg-[#123B68]'
-                            }`}
-                          style={{
-                            clipPath: 'polygon(0 0, 100% 0, 0 100%)',
-                          }}
-                          aria-hidden="true"
+                          className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                         />
                       </Link>
 

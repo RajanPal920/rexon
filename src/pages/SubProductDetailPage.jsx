@@ -185,8 +185,8 @@ export default function SubProductDetailPage({ onRequestQuote }) {
 
                         <div className="lg:col-span-6">
                             <div className="rounded-2xl bg-white p-2.5 sm:p-3 border border-white/20 shadow-[0_22px_50px_rgba(4,16,38,0.42)]">
-                                <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#F4F7FB]">
-                                    <img src={selectedImage.src} alt={selectedImage.alt} loading="eager" className="w-full h-full object-cover object-center" />
+                                <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-white p-3 sm:p-4 flex items-center justify-center">
+                                    <img src={selectedImage.src} alt={selectedImage.alt} loading="eager" className="w-full h-full object-contain object-center" />
                                 </div>
                                 {galleryItems.length > 1 && (
                                     <div className="mt-2.5 flex items-center gap-2.5">
@@ -196,10 +196,10 @@ export default function SubProductDetailPage({ onRequestQuote }) {
                                                 type="button"
                                                 onClick={() => setActiveGalleryIdx(idx)}
                                                 aria-label={`View image ${idx + 1} for ${product.name}`}
-                                                className={`w-20 h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${activeGalleryIdx === idx ? 'border-[#16865B] shadow-xs' : 'border-[#DCE5F0] opacity-75 hover:opacity-100'
+                                                className={`w-20 h-16 rounded-lg overflow-hidden bg-white p-1 border-2 transition-all cursor-pointer flex items-center justify-center ${activeGalleryIdx === idx ? 'border-[#16865B] shadow-xs' : 'border-[#DCE5F0] opacity-75 hover:opacity-100'
                                                     }`}
                                             >
-                                                <img src={imgItem.src} alt={imgItem.alt} className="w-full h-full object-cover object-center" />
+                                                <img src={imgItem.src} alt={imgItem.alt} className="w-full h-full object-contain object-center" />
                                             </button>
                                         ))}
                                     </div>

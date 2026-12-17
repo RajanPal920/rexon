@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -20,6 +20,9 @@ export default function HeroSlider({ onRequestQuote }) {
   const [isHovered, setIsHovered] = useState(false);
   const [progress, setProgress] = useState(0);
 
+  const currentRef = useRef(0);
+  const progressRef = useRef(0);
+
   const total = HERO_SLIDES.length;
   const activeSlide = HERO_SLIDES[current];
   const prevSlide = HERO_SLIDES[previous];
@@ -28,25 +31,26 @@ export default function HeroSlider({ onRequestQuote }) {
   const goToSlide = useCallback(
     (nextIdx) => {
       const normalized = ((nextIdx % total) + total) % total;
-      setCurrent((curr) => {
-        if (normalized !== curr) {
-          setPrevious(curr);
-        }
-        return normalized;
-      });
+      const prevIdx = currentRef.current;
+      if (normalized !== prevIdx) {
+        setPrevious(prevIdx);
+        currentRef.current = normalized;
+        setCurrent(normalized);
+      }
+      progressRef.current = 0;
       setProgress(0);
     },
     [total]
   );
 
   const handleNext = useCallback(
-    () => goToSlide(current + 1),
-    [current, goToSlide]
+    () => goToSlide(currentRef.current + 1),
+    [goToSlide]
   );
 
   const handlePrev = useCallback(
-    () => goToSlide(current - 1),
-    [current, goToSlide]
+    () => goToSlide(currentRef.current - 1),
+    [goToSlide]
   );
 
   useEffect(() => {
@@ -59,24 +63,20 @@ export default function HeroSlider({ onRequestQuote }) {
       const delta = now - lastTick;
       lastTick = now;
 
-      setProgress((prev) => {
-        const next = prev + (delta / AUTOPLAY_MS) * 100;
-        if (next >= 100) {
-          setCurrent((curr) => {
-            setPrevious(curr);
-            return (curr + 1) % total;
-          });
-          return 0;
-        }
-        return next;
-      });
+      const next = progressRef.current + (delta / AUTOPLAY_MS) * 100;
+      if (next >= 100) {
+        goToSlide(currentRef.current + 1);
+      } else {
+        progressRef.current = next;
+        setProgress(next);
+      }
 
       rafId = requestAnimationFrame(frame);
     };
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [isPaused, total]);
+  }, [isPaused, goToSlide]);
 
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowRight') handleNext();

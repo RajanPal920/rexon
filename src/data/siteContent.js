@@ -13,7 +13,6 @@ import catPrvImg from '../assets/images/cat-prv.webp';
 import catRuptureDisksImg from '../assets/images/cat-rupture-disks.webp';
 
 import collageIsoTankImg from '../assets/images/collage-iso-tank.webp';
-import collageComponentsImg from '../assets/images/collage-components.jpg';
 import collagePipeworkImg from '../assets/images/collage-pipework.jpg';
 
 import whyIsoTankImg from '../assets/images/why-iso-tank.webp';
@@ -300,9 +299,9 @@ export const ABOUT_DATA = {
       caption: 'ISO Tank Equipment Focus',
     },
     secondaryTop: {
-      src: collageComponentsImg,
-      alt: 'Precision machined stainless steel metallic sealing rings and components',
-      caption: 'Sealing & Machined Components',
+      src: heroFittingsValvesImg,
+      alt: 'Stainless steel ISO tank fittings, flanges, and precision valves',
+      caption: 'Valves & Machined Fittings',
     },
     secondaryBottom: {
       src: collagePipeworkImg,
