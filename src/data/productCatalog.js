@@ -28,6 +28,9 @@ import wtDecalsLogoImg from '../assets/products/wear-tear/decals-logo.webp';
 import wtFrpCladdingImg from '../assets/products/wear-tear/frp-cladding.webp';
 import wtBendsImg from '../assets/products/wear-tear/bends.webp';
 import wtBendingImg from '../assets/products/wear-tear/bending.webp';
+import wtSafetyShoesImg from '../assets/products/wear-tear/safety-shoes.webp';
+import wtSafetyGlovesImg from '../assets/products/wear-tear/safety-gloves.webp';
+import wtBoilerSuitImg from '../assets/products/wear-tear/boiler-suit.webp';
 
 // subproduct images
 
@@ -1460,6 +1463,45 @@ const CATEGORY_BLUEPRINTS = [
           'Custom ISO tank pipework fabrication, steam coil sections, and instrument pigtails.',
         seoDescription:
           'Custom stainless steel pipe and tube bending assemblies for ISO tanks supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'safety-shoes-suppliers-in-mumbai',
+        name: 'Safety Shoes',
+        image: wtSafetyShoesImg,
+        shortHighlight:
+          'Heavy-duty industrial steel-toe safety footwear with oil- and slip-resistant soles for tank depot and workshop teams.',
+        purpose:
+          'Protects technicians and depot operators against impact, compression, chemical splashes, and slippery yard surfaces.',
+        applicationFocus:
+          'ISO tank cleaning bays, repair workshops, port terminals, and chemical handling zones.',
+        seoDescription:
+          'Industrial steel-toe safety shoes and protective work boots for ISO tank depots supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'safety-gloves-suppliers-in-mumbai',
+        name: 'Safety Gloves',
+        image: wtSafetyGlovesImg,
+        shortHighlight:
+          'Industrial protective safety gloves engineered for abrasion, cut, thermal, and chemical-handling protection.',
+        purpose:
+          'Safeguards hands during valve servicing, gasket replacement, welding preparation, and tank cleaning operations.',
+        applicationFocus:
+          'Tank maintenance workshops, chemical cleaning bays, and flange/fitting assembly.',
+        seoDescription:
+          'Industrial safety work gloves for tank container maintenance and chemical handling supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'boiler-suit-suppliers-in-mumbai',
+        name: 'Boiler Suit',
+        image: wtBoilerSuitImg,
+        shortHighlight:
+          'Full-body industrial protective coverall (boiler suit) for tank entry, cleaning, painting, and workshop maintenance.',
+        purpose:
+          'Provides durable full-body barrier protection against industrial soils, sparks, cleaning agents, and mechanical grime.',
+        applicationFocus:
+          'ISO tank interior cleaning, spray painting booths, welding bays, and depot inspections.',
+        seoDescription:
+          'Industrial protective boiler suit coveralls for ISO tank depots and workshops supplied in Mumbai by REXON.',
       },
     ],
   },
