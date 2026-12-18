@@ -74,13 +74,13 @@
   background-size: 40px 40px;
 }
 
-/* Marquee: Continuous LEFT TO RIGHT */
+/* Marquee: Continuous RIGHT TO LEFT */
 @keyframes rexon-marquee-ltr {
   0% {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
