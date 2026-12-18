@@ -124,7 +124,7 @@ export default function CertificatePage({ onRequestQuote }) {
                     {/* View Certificate & Download Certificate Actions */}
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
                       <a
-                        href={activeCert.pdfUrl}
+                        href={activeCert.imageUrl || activeCert.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#123B68] hover:bg-[#0D2E54] text-white text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] transition-colors shadow-xs min-h-[48px]"
@@ -134,7 +134,7 @@ export default function CertificatePage({ onRequestQuote }) {
                       </a>
 
                       <a
-                        href={activeCert.pdfUrl}
+                        href={activeCert.imageUrl || activeCert.pdfUrl}
                         download={activeCert.downloadFilename}
                         className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#16865B] hover:bg-[#126947] text-white text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] transition-colors shadow-xs min-h-[48px]"
                       >
@@ -147,12 +147,25 @@ export default function CertificatePage({ onRequestQuote }) {
 
                 {/* First Page Only — Uncropped Original Document Preview */}
                 <div className="p-4 sm:p-6 lg:p-8 bg-[#F4F8FC]">
-                  <GstPdfPreview
-                    key={activeCert.id}
-                    pdfUrl={activeCert.pdfUrl}
-                    previewLabel={activeCert.previewLabel}
-                    onSelectPageFullView={setLightboxPage}
-                  />
+                  {activeCert.imageUrl ? (
+                    <div
+                      onClick={() => setLightboxPage({ imageDataUrl: activeCert.imageUrl })}
+                      className="cursor-zoom-in rounded-xl overflow-hidden border border-[#DCE5F0] bg-white shadow-sm"
+                    >
+                      <img
+                        src={activeCert.imageUrl}
+                        alt={activeCert.sectionHeading}
+                        className="w-full h-auto max-h-[720px] object-contain mx-auto"
+                      />
+                    </div>
+                  ) : (
+                    <GstPdfPreview
+                      key={activeCert.id}
+                      pdfUrl={activeCert.pdfUrl}
+                      previewLabel={activeCert.previewLabel}
+                      onSelectPageFullView={setLightboxPage}
+                    />
+                  )}
                 </div>
               </div>
             </div>

@@ -1,3 +1,5 @@
+import gstCertificateAiImg from '../assets/images/gst-certificate-ai.webp';
+
 /**
  * Verified statutory & compliance certificate metadata sourced verbatim
  * from Page 1 of the official PDF documents in /public/documents/.
@@ -6,8 +8,8 @@ const GST_CERTIFICATE = {
   id: 'gst',
   tabLabel: 'GST Registration',
   shortTag: 'FORM GST REG-06',
-  pdfUrl: '/documents/rexon-gst-registration-certificate.pdf',
-  downloadFilename: 'REXON-GST-Registration-Certificate-27AAECO6612K1Z9.pdf',
+  imageUrl: gstCertificateAiImg,
+  downloadFilename: 'REXON-GST-Registration-Certificate-27AAECO6612K1Z9.webp',
   sectionHeading: 'GST REGISTRATION CERTIFICATE',
   formTitle: 'Government of India — Form GST REG-06 [See Rule 10(1)]',
   shortDescription:

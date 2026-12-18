@@ -37,18 +37,18 @@ import rd80mmImg from '../assets/products/rupture-disks/rupture-disk-80mm.webp';
 // subproduct images
 
 // Gaskets & Sealing Products — sub-product images
-import fvButterImg from '../assets/products/gaskets/fv-butter-gasket.jpg';
-import prlButterImg from '../assets/products/gaskets/prl-butter-gasket.jpg';
+import fvButterImg from '../assets/products/gaskets/butterfly-gasket.webp';
+import prlButterImg from '../assets/products/gaskets/butterfly-gasket.webp';
 import ptfeTop3Img from '../assets/products/gaskets/ptfe-top-3-inch.jpg';
 import ptfeBottom35Img from '../assets/products/gaskets/ptfe-bottom-3-5-inch.jpg';
 import ptfeBottom4Img from '../assets/products/gaskets/ptfe-bottom-4-inch.jpg';
-import dripCapImg from '../assets/products/gaskets/drip-cap.jpg';
+import dripCapImg from '../assets/products/gaskets/drip-cap-gasket.webp';
 import prvPtfegImg from '../assets/products/gaskets/prv-ptfe-gasket.jpg';
-import fvAirlineImg from '../assets/products/gaskets/fv-airline-top.jpg';
-import prlAirlineImg from '../assets/products/gaskets/prl-top-airline.jpg';
+import fvAirlineImg from '../assets/products/gaskets/airline-top-gasket.webp';
+import prlAirlineImg from '../assets/products/gaskets/airline-bottom-gasket.webp';
 import ballValveBottomImg from '../assets/products/gaskets/ball-valve-bottom-gas.jpg';
 import ballValveTopImg from '../assets/products/gaskets/ball-valve-top-gas.jpg';
-import envelopPvrImg from '../assets/products/gaskets/envelop-prv-gasket.jpg';
+import envelopPvrImg from '../assets/products/gaskets/prv-envelop-gasket.webp';
 import tankValveEnvelopImg from '../assets/products/gaskets/tank-to-valve-envelop.jpg';
 import bottom4HoleImg from '../assets/products/gaskets/4-hole-bottom-envelop.jpg';
 import bottom6HoleImg from '../assets/products/gaskets/6-hole-bottom-envelop.jpg';
@@ -433,6 +433,19 @@ const CATEGORY_BLUEPRINTS = [
         seoDescription:
           'Source 3.5 inch Tank to Valve Envelop Gaskets for ISO tank containers in Mumbai from REXON. Dependable sealing for tank-to-valve joints.',
       },
+      {
+        slug: 'bottom-valve-o-ring-suppliers-in-mumbai',
+        name: 'Bottom Valve O-Ring',
+        image: bottomValveORingImg,
+        shortHighlight:
+          'Precision-molded O-ring seals for bottom outlet and foot-valve spindle assemblies.',
+        purpose:
+          'Prevents product leakage and maintains vacuum-tight integrity at the bottom discharge valve.',
+        applicationFocus:
+          'Foot-valve overhaul, seal replacement, and routine statutory testing.',
+        seoDescription:
+          'Bottom valve O-ring seals for ISO tank containers supplied in Mumbai by REXON.',
+      },
     ],
   },
   {
@@ -610,19 +623,6 @@ const CATEGORY_BLUEPRINTS = [
       'flanges-fittings-connections-suppliers-in-mumbai',
     ],
     subProducts: [
-      {
-        slug: 'bottom-valve-o-ring-suppliers-in-mumbai',
-        name: 'Bottom Valve O-Ring',
-        image: bottomValveORingImg,
-        shortHighlight:
-          'Precision-molded O-ring seals for bottom outlet and foot-valve spindle assemblies.',
-        purpose:
-          'Prevents product leakage and maintains vacuum-tight integrity at the bottom discharge valve.',
-        applicationFocus:
-          'Foot-valve overhaul, seal replacement, and routine statutory testing.',
-        seoDescription:
-          'Bottom valve O-ring seals for ISO tank containers supplied in Mumbai by REXON.',
-      },
       {
         slug: 'bottom-valve-suppliers-in-mumbai',
         name: 'Bottom Valve',
