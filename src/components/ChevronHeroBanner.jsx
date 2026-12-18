@@ -106,7 +106,7 @@ export default function ChevronHeroBanner({
         <img
           src={bgImage}
           alt=""
-          className="w-full h-full object-cover object-left opacity-[0.15] mix-blend-luminosity scale-105"
+          className="w-full h-full object-cover object-left opacity-[0.09] mix-blend-luminosity scale-105"
         />
       </div>
 

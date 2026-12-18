@@ -263,10 +263,9 @@ export const PRODUCTS_SECTION = {
       imageAlt:
         'Stainless steel scored Rupture Disks with PTFE sealing gasket and holder flange',
       subcategories: [
-        'Metallic bursting / rupture discs',
-        'Pre-assembled rupture discs with PTFE gaskets',
-        'Disc mounting holders & telltale accessories',
-        'Replacement gaskets & seals for PRV combinations',
+        '65 mm 8.04 barg @ 20 deg C',
+        '80 mm 4.84 barg @ 20 deg C',
+        '80 mm 8.04 barg @ 20 deg C',
       ],
     },
     {

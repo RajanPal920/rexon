@@ -31,6 +31,8 @@ import wtBendingImg from '../assets/products/wear-tear/bending.webp';
 import wtSafetyShoesImg from '../assets/products/wear-tear/safety-shoes.webp';
 import wtSafetyGlovesImg from '../assets/products/wear-tear/safety-gloves.webp';
 import wtBoilerSuitImg from '../assets/products/wear-tear/boiler-suit.webp';
+import rd65mmImg from '../assets/products/rupture-disks/rupture-disk-65mm.webp';
+import rd80mmImg from '../assets/products/rupture-disks/rupture-disk-80mm.webp';
 
 // subproduct images
 
@@ -64,10 +66,11 @@ import catPrvflangedImg from "../assets/products/pvr/prv-flanged-type.webp"
 
 import rexonAlkaforceImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
 import rexonHardliftImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
-import rexonScalecutImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
-import rexonUltrasmtllImg from '../assets/products/chemicals/rexon-alkaforce.jpg';
+import rexonScalecutImg from '../assets/products/chemicals/rexon-scalecut.webp';
+import rexonUltrasmtllImg from '../assets/products/chemicals/rexon-ultrasmell.webp';
+import rexonWaxliftImg from '../assets/products/chemicals/rexon-waxlift.webp';
 
-import picklingPassivationImg from "../assets/products/chemicals/rexon-alkaforce.jpg"
+import picklingPassivationImg from '../assets/products/chemicals/pickling-passivation.webp';
 import neutralizationSolutionImg from "../assets/products/chemicals/rexon-alkaforce.jpg"
 
 
@@ -931,19 +934,19 @@ const CATEGORY_BLUEPRINTS = [
         seoDescription:
           'REXON ALKAFORCE heavy-duty alkaline cleaner for ISO tank containers supplied in Mumbai by REXON.',
       },
-      {
-        slug: 'rexon-hardlift-suppliers-in-mumbai',
-        name: 'REXON HARDLIFT',
-        image: rexonHardliftImg,
-        shortHighlight:
-          'Heavy-duty degreasing and residue-removal formulation tackling oil, grease, and hydrocarbon films.',
-        purpose:
-          'Breaks down stubborn viscous residues inside vessels and external valve boxes.',
-        applicationFocus:
-          'Depot wash bays cleaning lube oils, tars, and industrial greases.',
-        seoDescription:
-          'REXON HARDLIFT industrial tank degreasing and residue-removal product supplied in Mumbai by REXON.',
-      },
+      // {
+      //   slug: 'rexon-hardlift-suppliers-in-mumbai',
+      //   name: 'REXON HARDLIFT',
+      //   image: rexonHardliftImg,
+      //   shortHighlight:
+      //     'Heavy-duty degreasing and residue-removal formulation tackling oil, grease, and hydrocarbon films.',
+      //   purpose:
+      //     'Breaks down stubborn viscous residues inside vessels and external valve boxes.',
+      //   applicationFocus:
+      //     'Depot wash bays cleaning lube oils, tars, and industrial greases.',
+      //   seoDescription:
+      //     'REXON HARDLIFT industrial tank degreasing and residue-removal product supplied in Mumbai by REXON.',
+      // },
 
       {
         slug: 'rexon-scalecut-suppliers-in-mumbai',
@@ -983,6 +986,19 @@ const CATEGORY_BLUEPRINTS = [
           'New-build tanks, repaired weld zones, and stainless steel tank interiors requiring passivation.',
         seoDescription:
           'Pickling passivation chemicals for ISO tank container stainless steel surfaces supplied in Mumbai by REXON.',
+      },
+      {
+        slug: 'rexon-waxlift-suppliers-in-mumbai',
+        name: 'REXON WAXLIFT',
+        image: rexonWaxliftImg,
+        shortHighlight:
+          'Specialized wax and heavy oil emulsifier formulated to loosen and remove paraffin, wax, and oily films.',
+        purpose:
+          'Emulsifies stubborn wax, paraffin, and heavy hydrocarbon residues from ISO tank interiors.',
+        applicationFocus:
+          'ISO tank cleaning depots handling wax, heavy oils, and viscous industrial cargoes.',
+        seoDescription:
+          'REXON WAXLIFT wax and heavy oil emulsifier for ISO tank cleaning supplied in Mumbai.',
       },
       {
         slug: 'neutralization-solution-suppliers-in-mumbai',
@@ -1164,56 +1180,43 @@ const CATEGORY_BLUEPRINTS = [
     ],
     subProducts: [
       {
-        slug: 'metallic-bursting-and-rupture-discs-suppliers-in-mumbai',
-        name: 'Metallic Bursting / Rupture Discs',
-        image: catRuptureDisksImg,
+        slug: 'rupture-disk-65mm-8-04-barg-suppliers-in-mumbai',
+        name: '65 mm 8.04 barg @ 20 deg C',
+        image: rd65mmImg,
         shortHighlight:
-          'Scored metallic bursting discs engineered for rapid overpressure release under tank limits.',
+          '65 mm stainless steel ISO tank rupture disk rated at 8.04 barg @ 20 deg C.',
         purpose:
-          'Delivers instantaneous non-reclosing pressure relief or corrosive vapour isolation.',
+          'Provides fail-safe non-reclosing overpressure protection and primary PRV isolation.',
         applicationFocus:
-          'Portable ISO chemical tank containers with beneath-PRV safety housings.',
+          '65 mm (2.5-inch) ISO tank container relief and safety valve assemblies.',
         seoDescription:
-          'Metallic ISO tank bursting and rupture discs supplied in Mumbai by REXON.',
+          '65 mm 8.04 barg @ 20 deg C ISO tank rupture disk supplied in Mumbai by REXON.',
       },
       {
-        slug: 'pre-assembled-rupture-discs-with-ptfe-gaskets-suppliers-in-mumbai',
-        name: 'Pre-Assembled Rupture Discs with PTFE Gaskets',
-        image: catRuptureDisksImg,
+        slug: 'rupture-disk-80mm-4-84-barg-suppliers-in-mumbai',
+        name: '80 mm 4.84 barg @ 20 deg C',
+        image: rd80mmImg,
         shortHighlight:
-          'Factory-mated stainless rupture discs fitted with PTFE enveloping gaskets for direct seating.',
+          '80 mm stainless steel ISO tank rupture disk rated at 4.84 barg @ 20 deg C.',
         purpose:
-          'Reduces installation error and improves peripheral seal tightness inside bolted flanges.',
+          'Protects lower-MAWP tank containers and beneath-PRV housings against overpressure.',
         applicationFocus:
-          'Field and depot disc replacement between companion relief flanges.',
+          '80 mm (3-inch) ISO tank container relief manifolds and chemical tank fleets.',
         seoDescription:
-          'Pre-assembled ISO tank rupture discs with PTFE gaskets supplied in Mumbai by REXON.',
+          '80 mm 4.84 barg @ 20 deg C ISO tank rupture disk supplied in Mumbai by REXON.',
       },
       {
-        slug: 'disc-mounting-holders-and-telltale-accessories-suppliers-in-mumbai',
-        name: 'Disc Mounting Holders & Telltale Accessories',
-        image: catRuptureDisksImg,
+        slug: 'rupture-disk-80mm-8-04-barg-suppliers-in-mumbai',
+        name: '80 mm 8.04 barg @ 20 deg C',
+        image: rd65mmImg,
         shortHighlight:
-          'Machined disc holders, backing rings, and telltale indicator port hardware.',
+          '80 mm stainless steel ISO tank rupture disk rated at 8.04 barg @ 20 deg C.',
         purpose:
-          'Secures bursting discs cleanly while supporting telltale interspace pressure checking.',
+          'Delivers reliable high-pressure bursting protection and corrosive vapour isolation.',
         applicationFocus:
-          'PRV-plus-rupture-disc combination assemblies requiring interspace monitoring.',
+          '80 mm (3-inch) high-pressure ISO tank relief and beneath-PRV assemblies.',
         seoDescription:
-          'ISO tank rupture disc holders and telltale mounting accessories supplied in Mumbai by REXON.',
-      },
-      {
-        slug: 'replacement-gaskets-and-seals-for-prv-combinations-suppliers-in-mumbai',
-        name: 'Replacement Gaskets & Seals for PRV Combinations',
-        image: catGasketsImg,
-        shortHighlight:
-          'Seat seals and companion flange gaskets matching stacked rupture disc and PRV spools.',
-        purpose:
-          'Restores leak-free flange integrity whenever a burst or test-removed disc is replaced.',
-        applicationFocus:
-          'Post-inspection reassembly at repair workshops and tank depots.',
-        seoDescription:
-          'Replacement gaskets and seals for ISO tank PRV and rupture disc combinations supplied in Mumbai by REXON.',
+          '80 mm 8.04 barg @ 20 deg C ISO tank rupture disk supplied in Mumbai by REXON.',
       },
     ],
   },

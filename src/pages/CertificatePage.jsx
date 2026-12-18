@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Download,
@@ -14,8 +13,12 @@ import heroIsoTerminalBg from '../assets/images/hero-iso-terminal.webp';
 import heroCertificateAssuranceImg from '../assets/images/hero-certificate-assurance.webp';
 
 export default function CertificatePage({ onRequestQuote }) {
-  const { gstCertificate } = CERTIFICATES_PAGE_DATA;
+  const { certificates } = CERTIFICATES_PAGE_DATA;
+  const [activeId, setActiveId] = useState(certificates[0].id);
   const [lightboxPage, setLightboxPage] = useState(null);
+
+  const activeCert =
+    certificates.find((cert) => cert.id === activeId) || certificates[0];
 
   useEffect(() => {
     if (!lightboxPage) return undefined;
@@ -28,9 +31,16 @@ export default function CertificatePage({ onRequestQuote }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxPage]);
 
+  const handleSelectCertificate = (id) => {
+    setActiveId(id);
+    document
+      .getElementById('certificate-showcase')
+      ?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <div className="bg-white text-[#142238]">
-      {/* A. CERTIFICATE PAGE HERO HEADER — Exact Reference Chevron Banner Design */}
+      {/* A. CERTIFICATE PAGE HERO HEADER */}
       <ChevronHeroBanner
         breadcrumbLabel={CERTIFICATES_PAGE_DATA.breadcrumbLabel}
         headingAccent={CERTIFICATES_PAGE_DATA.headingAccent}
@@ -46,20 +56,47 @@ export default function CertificatePage({ onRequestQuote }) {
         }}
         bgImage={heroIsoTerminalBg}
         heroImage={heroCertificateAssuranceImg}
-        heroImageAlt="Official corporate compliance presentation folder with blank assurance sheet on an executive desk"
+        heroImageAlt="Official corporate compliance presentation folder with GST Registration Certificate on an executive desk"
         heroImageWidth={1152}
         heroImageHeight={864}
         heroImagePosition="object-center"
       />
 
-      {/* B, C, D. GST REGISTRATION CERTIFICATE SHOWCASE (FIRST PAGE PREVIEW ONLY) */}
+      {/* B. OFFICIAL CERTIFICATES SHOWCASE (INTERACTIVE TABS + PAGE 1 PREVIEW + DETAILS) */}
       <section
         id="certificate-showcase"
         className="pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 bg-[#F8FAFD]"
       >
-        <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          {/* Certificate Switcher Tabs */}
+          <div
+            className="flex flex-wrap items-center gap-2.5 bg-white p-2.5 rounded-2xl border border-[#DCE5F0] shadow-xs"
+            role="tablist"
+            aria-label="Select official company certificate"
+          >
+            {certificates.map((cert) => {
+              const isSelected = cert.id === activeCert.id;
+              return (
+                <button
+                  key={cert.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveId(cert.id)}
+                  className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#123B68] text-white shadow-sm'
+                      : 'bg-[#F4F8FC] text-[#123B68] hover:bg-[#EAF6EF] hover:text-[#16865B]'
+                  }`}
+                >
+                  {cert.tabLabel}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Primary Column: First Page of Uploaded GST Certificate Card (always visible on mount) */}
+            {/* Primary Column: Selected Certificate Card */}
             <div className="lg:col-span-8">
               <div className="rounded-2xl bg-white border border-[#DCE5F0] shadow-[0_18px_46px_rgba(18,59,104,0.08)] overflow-hidden">
                 {/* Navy & Green Brand Top Strip */}
@@ -74,20 +111,20 @@ export default function CertificatePage({ onRequestQuote }) {
                     <div>
                       <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#16865B]">
                         <FileCheck2 className="w-4 h-4" />
-                        <span>{gstCertificate.formTitle}</span>
+                        <span>{activeCert.formTitle}</span>
                       </div>
                       <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#123B68] tracking-tight uppercase">
-                        {gstCertificate.sectionHeading}
+                        {activeCert.sectionHeading}
                       </h2>
                       <p className="mt-2 text-sm sm:text-base text-[#3D4E65] leading-relaxed font-medium max-w-2xl">
-                        {gstCertificate.shortDescription}
+                        {activeCert.shortDescription}
                       </p>
                     </div>
 
                     {/* View Certificate & Download Certificate Actions */}
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
                       <a
-                        href={gstCertificate.pdfUrl}
+                        href={activeCert.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#123B68] hover:bg-[#0D2E54] text-white text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] transition-colors shadow-xs min-h-[48px]"
@@ -97,8 +134,8 @@ export default function CertificatePage({ onRequestQuote }) {
                       </a>
 
                       <a
-                        href={gstCertificate.pdfUrl}
-                        download={gstCertificate.downloadFilename}
+                        href={activeCert.pdfUrl}
+                        download={activeCert.downloadFilename}
                         className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#16865B] hover:bg-[#126947] text-white text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] transition-colors shadow-xs min-h-[48px]"
                       >
                         <Download className="w-4 h-4" />
@@ -111,15 +148,16 @@ export default function CertificatePage({ onRequestQuote }) {
                 {/* First Page Only — Uncropped Original Document Preview */}
                 <div className="p-4 sm:p-6 lg:p-8 bg-[#F4F8FC]">
                   <GstPdfPreview
-                    pdfUrl={gstCertificate.pdfUrl}
-                    previewLabel={gstCertificate.previewLabel}
+                    key={activeCert.id}
+                    pdfUrl={activeCert.pdfUrl}
+                    previewLabel={activeCert.previewLabel}
                     onSelectPageFullView={setLightboxPage}
                   />
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Verified Details Visible on Page 1 (always visible on mount) */}
+            {/* Right Column: Verified Details Visible on Page 1 */}
             <div className="lg:col-span-4 lg:sticky lg:top-28">
               <div className="rounded-2xl bg-white border border-[#DCE5F0] shadow-[0_14px_38px_rgba(18,59,104,0.07)] overflow-hidden">
                 <div className="bg-[#052459] px-6 py-5 text-white border-b-4 border-[#16865B]">
@@ -130,12 +168,12 @@ export default function CertificatePage({ onRequestQuote }) {
                     Registration Details
                   </h3>
                   <p className="mt-1 text-xs sm:text-sm text-[#D4E2F4] font-medium">
-                    Exact particulars displayed on Form GST REG-06
+                    Verified particulars from {activeCert.shortTag}
                   </p>
                 </div>
 
                 <div className="p-6 divide-y divide-[#E7EEF6]">
-                  {gstCertificate.visibleDetails.map((field) => (
+                  {activeCert.visibleDetails.map((field) => (
                     <div key={field.label} className="py-3.5 first:pt-0 last:pb-0">
                       <dt className="text-xs font-bold uppercase tracking-[0.08em] text-[#16865B]">
                         {field.label}
@@ -153,13 +191,13 @@ export default function CertificatePage({ onRequestQuote }) {
 
                 <div className="px-6 py-5 bg-[#F4F8FC] border-t border-[#DCE5F0] space-y-4">
                   <p className="text-xs text-[#54657C] leading-relaxed font-medium">
-                    {gstCertificate.footnote}
+                    {activeCert.footnote}
                   </p>
 
                   <div className="pt-1 flex flex-col gap-2.5">
                     <a
-                      href={gstCertificate.pdfUrl}
-                      download={gstCertificate.downloadFilename}
+                      href={activeCert.pdfUrl}
+                      download={activeCert.downloadFilename}
                       className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#16865B] hover:bg-[#126947] text-white text-sm font-bold uppercase tracking-wide transition-colors"
                     >
                       <Download className="w-4 h-4" />
@@ -177,6 +215,66 @@ export default function CertificatePage({ onRequestQuote }) {
               </div>
             </div>
           </div>
+
+          {/* All Available Certificates Quick-Access Grid */}
+          <div className="pt-4">
+            <div className="mb-6">
+              <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#16865B]">
+                COMPLETE COMPLIANCE ARCHIVE
+              </span>
+              <h3 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#123B68] uppercase">
+                All Official Registrations &amp; Certificates
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {certificates.map((cert) => {
+                const isSelected = cert.id === activeCert.id;
+                return (
+                  <article
+                    key={cert.id}
+                    className={`rounded-2xl bg-white border p-5 flex flex-col justify-between gap-4 shadow-xs transition-all ${
+                      isSelected
+                        ? 'border-[#16865B] ring-2 ring-[#16865B]/15'
+                        : 'border-[#DCE5F0] hover:border-[#123B68]'
+                    }`}
+                  >
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase text-[#16865B]">
+                        <FileCheck2 className="w-3.5 h-3.5" />
+                        <span>{cert.shortTag}</span>
+                      </span>
+                      <h4 className="mt-2 text-base font-bold text-[#123B68] uppercase leading-snug">
+                        {cert.sectionHeading}
+                      </h4>
+                      <p className="mt-2 text-xs text-[#4A5568] leading-relaxed line-clamp-3">
+                        {cert.shortDescription}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EDF2F7]">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectCertificate(cert.id)}
+                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full bg-[#123B68] hover:bg-[#16865B] text-white text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer"
+                      >
+                        Preview
+                      </button>
+                      <a
+                        href={cert.pdfUrl}
+                        download={cert.downloadFilename}
+                        className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-full border border-[#DCE5F0] hover:border-[#123B68] text-[#123B68] text-xs font-bold uppercase tracking-wide transition-colors"
+                        aria-label={`Download ${cert.tabLabel} PDF`}
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>PDF</span>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -192,7 +290,7 @@ export default function CertificatePage({ onRequestQuote }) {
             className="fixed inset-0 z-[80] bg-[#041634]/85 backdrop-blur-xs flex flex-col p-3 sm:p-6"
             role="dialog"
             aria-modal="true"
-            aria-label="Full-size GST Certificate preview"
+            aria-label="Full-size Certificate preview"
           >
             {/* Top Toolbar */}
             <div
@@ -205,7 +303,7 @@ export default function CertificatePage({ onRequestQuote }) {
 
               <div className="flex items-center gap-2.5">
                 <a
-                  href={gstCertificate.pdfUrl}
+                  href={activeCert.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#052459] text-xs font-bold uppercase tracking-wide hover:bg-[#EAF6EF] transition-colors"
@@ -214,8 +312,8 @@ export default function CertificatePage({ onRequestQuote }) {
                   <span>Open Original PDF</span>
                 </a>
                 <a
-                  href={gstCertificate.pdfUrl}
-                  download={gstCertificate.downloadFilename}
+                  href={activeCert.pdfUrl}
+                  download={activeCert.downloadFilename}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#16865B] text-white text-xs font-bold uppercase tracking-wide hover:bg-[#126947] transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
