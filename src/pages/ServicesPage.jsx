@@ -8,6 +8,7 @@ import {
   PackageCheck,
   SearchCheck,
   SlidersHorizontal,
+  Wrench,
 } from 'lucide-react';
 import AboutStyleHero from '../components/AboutStyleHero';
 import { SectionReveal } from '../components/Reveal';
@@ -21,6 +22,7 @@ const SERVICE_ICONS = [
   ClipboardList,
   SlidersHorizontal,
   FileText,
+  Wrench,
 ];
 
 const CARD_THEMES = {
@@ -219,7 +221,9 @@ export default function ServicesPage({ onRequestQuote }) {
                   className={
                     isFeaturedWide
                       ? 'md:col-span-2 lg:col-span-7'
-                      : service.span === 'lg:col-span-5'
+                      : service.span === 'lg:col-span-12'
+                        ? 'md:col-span-2 lg:col-span-12'
+                        : service.span === 'lg:col-span-5'
                         ? 'md:col-span-2 lg:col-span-5'
                         : 'md:col-span-1 lg:col-span-4'
                   }

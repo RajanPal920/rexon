@@ -127,6 +127,23 @@ export const SERVICES_PAGE_DATA = {
         tone: 'blue',
         span: 'lg:col-span-4',
       },
+      {
+        id: 'depot-technical-consultancy',
+        number: '06',
+        title: 'ISO Tank Depot Technical & Operations Consultancy',
+        tag: 'DEPOT ADVISORY',
+        description:
+          'We provide end-to-end technical, engineering, and operational advisory for greenfield and existing ISO tank container depots.',
+        detail:
+          'From yard layout design, automated cleaning bay engineering, and Effluent Treatment Plant (ETP) planning to Maintenance & Repair (M&R) standardization and 2.5/5-year statutory test readiness, we help depot operators maximize turnaround efficiency while maintaining strict compliance with ITCO, IMDG, and environmental standards.',
+        image: aboutStoryTankImg,
+        width: 1024,
+        height: 708,
+        imageAlt:
+          'ISO tank container depot yard and technical operations consultancy',
+        tone: 'green',
+        span: 'lg:col-span-12',
+      },
     ],
   },
   industriesHeader: {
